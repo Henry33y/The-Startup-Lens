@@ -17,6 +17,14 @@
   --font-sans: var(--font-montserrat), sans-serif;
   --font-mono: var(--font-montserrat), monospace;
   --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-lens-cream: #F2EFE7;
+  --color-lens-navy: #08111A;
+  --color-lens-navy-card: #0E1A26;
+  --color-lens-pine: #07130F;
+  --color-lens-pine-card: #0D1C16;
+  --color-lens-charcoal: #17120C;
 }
 
 :root {
@@ -297,5 +305,225 @@ body {
   .animate-africa-drift-3,
   .animate-africa-lens-focal {
     animation: none !important;
+  }
+}
+
+/* The landing page runs a dark palette while the rest of the site stays light.
+   Scoping the inverted tokens with :has keeps the fixed navbar and footer in
+   sync without a client theme provider or a hydration flash. */
+html:has(.lens-theme-dark) {
+  color-scheme: dark;
+  --color-tsl-black: #050505;
+  --color-tsl-black-soft: #0A0A0A;
+  --color-tsl-surface: #101010;
+  --color-tsl-surface-border: #232323;
+  --color-tsl-surface-elevated: #171717;
+  --color-tsl-white: #F7F7F5;
+  --color-tsl-white-soft: #B9B9B4;
+  --color-tsl-grey: #85857F;
+  --color-tsl-dark-grey: #242422;
+  --color-tsl-blue: #00D4FF;
+  --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
+}
+
+/* Marquee rows are duplicated in markup; translating exactly half the track
+   creates a seamless loop without JS measuring element widths. */
+@keyframes lens-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes lens-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lens-marquee-left {
+  animation: lens-marquee-left 58s linear infinite;
+}
+
+.lens-marquee-right {
+  animation: lens-marquee-right 70s linear infinite;
+}
+
+.lens-marquee-left:hover,
+.lens-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@keyframes lens-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lens-rise {
+  animation: lens-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lens-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.lens-float {
+  animation: lens-float 7s ease-in-out infinite;
+}
+
+.lens-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+/* A flat hairline travels across the product frame like a lens focusing.
+   Motion comes from position only, never from glow or shadow. */
+@keyframes lens-scan {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.lens-scan {
+  animation: lens-scan 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Audio bars breathe on their own clock so the waveform reads as a recording
+   rather than a static chart. Delay and duration come from inline variables. */
+@keyframes lens-wave {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.lens-wave-bar {
+  transform-origin: center;
+  animation: lens-wave var(--lens-wave-duration, 1.8s) ease-in-out infinite;
+  animation-delay: var(--lens-wave-delay, 0s);
+}
+
+@keyframes lens-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.lens-blink {
+  animation: lens-blink 2.4s ease-in-out infinite;
+}
+
+/* The closing wordmark mixes filled type with a drawn contour, so "Lens"
+   reads as an outline of the thing itself rather than another filled word. */
+.lens-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  transition: -webkit-text-stroke-color 0.4s ease;
+}
+
+.lens-wordmark:hover .lens-wordmark-outline,
+.lens-wordmark:focus-visible .lens-wordmark-outline {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.65);
+}
+
+/* Letters lift in a slow wave on hover or keyboard focus. The per-letter
+   order arrives as a custom property, so one rule drives the whole stagger. */
+.lens-wordmark-letter {
+  display: inline-block;
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.4s ease,
+    opacity 0.4s ease;
+  transition-delay: calc(var(--letter-order, 0) * 18ms);
+}
+
+.lens-wordmark:hover .lens-wordmark-letter,
+.lens-wordmark:focus-visible .lens-wordmark-letter {
+  transform: translateY(-0.08em);
+}
+
+/* Accent rules draw themselves in on hover instead of relying on a glow. */
+.lens-draw-x {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .lens-draw-x {
+  transform: scaleX(1);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-marquee-left,
+  .lens-marquee-right,
+  .lens-rise,
+  .lens-float,
+  .lens-scan,
+  .lens-wave-bar,
+  .lens-blink {
+    animation: none !important;
+  }
+
+  .lens-draw-x,
+  .lens-wordmark-letter,
+  .lens-wordmark-outline {
+    transition: none;
   }
 }

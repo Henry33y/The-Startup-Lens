@@ -1,0 +1,96 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Play } from "lucide-react";
+import {
+  WAVEFORM_DELAY_CYCLE,
+  WAVEFORM_DELAY_STEP_SECONDS,
+  WAVEFORM_DURATION_SECONDS,
+  WAVEFORM_HEIGHTS,
+  WAVEFORM_PLAYED_BARS,
+} from "@/components/landing/lenses/data/waveform-heights";
+import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+
+export default function FounderDropPanel() {
+  const drop = DEMO_FOUNDER_DROPS[0];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center gap-3">
+        <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10">
+          <Image
+            src={drop.avatarUrl}
+            alt={drop.founderName}
+            fill
+            sizes="44px"
+            className="object-cover"
+          />
+        </div>
+        <div>
+          <p className="text-sm font-medium text-white/85">
+            {drop.founderName}
+          </p>
+          <p className="text-[10px] text-white/35">
+            {drop.founderRole} · {drop.startupName}
+          </p>
+        </div>
+        <span className="ml-auto rounded-full border border-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
+          {drop.duration}
+        </span>
+      </div>
+
+      <div className="rounded-2xl border border-tsl-blue/15 bg-tsl-blue/[0.05] p-5 sm:p-6">
+        <span className="font-display text-4xl leading-none text-tsl-blue/40">
+          &ldquo;
+        </span>
+        <p className="mt-2 font-inter text-lg font-medium leading-snug tracking-[-0.02em] text-white/90 sm:text-xl">
+          {drop.quote}
+        </p>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <Link
+          href={`/founder-drops/${drop.slug}`}
+          aria-label={`Listen to ${drop.title}`}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-tsl-blue text-black transition-transform hover:scale-105"
+        >
+          <Play className="ml-0.5 h-4 w-4 fill-current" />
+        </Link>
+        <div className="flex h-11 flex-1 items-center gap-[3px]">
+          {WAVEFORM_HEIGHTS.map((height, index) => (
+            <span
+              key={index}
+              className={`lens-wave-bar w-full rounded-full ${
+                index < WAVEFORM_PLAYED_BARS ? "bg-tsl-blue/70" : "bg-white/15"
+              }`}
+              style={
+                {
+                  height: `${height}%`,
+                  "--lens-wave-delay": `${
+                    (index % WAVEFORM_DELAY_CYCLE) * WAVEFORM_DELAY_STEP_SECONDS
+                  }s`,
+                  "--lens-wave-duration": `${WAVEFORM_DURATION_SECONDS}s`,
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+        <span className="shrink-0 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+          Founder drop
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-white/5 pt-4">
+        <p className="font-inter text-xs text-tsl-grey">
+          &ldquo;{drop.title}&rdquo;
+        </p>
+        <Link
+          href="/founder-drops"
+          className="group inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
+        >
+          All drops
+          <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+      </div>
+    </div>
+  );
+}

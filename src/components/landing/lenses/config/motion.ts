@@ -1,0 +1,2 @@
+export const TAB_TRANSITION_SECONDS = 0.4;
+export const TAB_TRANSITION_OFFSET = 32;
