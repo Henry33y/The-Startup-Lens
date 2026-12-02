@@ -11,7 +11,11 @@ export default function InsideSection() {
 
   return (
     <section className="relative bg-lens-cream py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div
+        className="lens-split-wedge pointer-events-none absolute inset-0 bg-lens-cream-deep"
+        aria-hidden="true"
+      />
+      <div className="relative mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionIntro
             surface="light"

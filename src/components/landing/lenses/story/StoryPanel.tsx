@@ -7,8 +7,8 @@ export default function StoryPanel() {
   const story = DEMO_STORIES[0];
 
   return (
-    <div className="space-y-5">
-      <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-white/[0.07]">
+    <div className="space-y-6">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
         <Image
           src={story.coverImageUrl}
           alt={story.title}
@@ -17,7 +17,7 @@ export default function StoryPanel() {
           className="object-cover"
         />
         <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-          <span className="rounded-full border border-tsl-blue/30 bg-[#090909] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
+          <span className="rounded-full bg-[#090909] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
             Featured story
           </span>
           <span className="flex items-center gap-1 rounded-full bg-[#090909] px-2.5 py-1 text-[10px] text-white/60">
@@ -31,7 +31,7 @@ export default function StoryPanel() {
         <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
           {story.author.name} · {story.category}
         </p>
-        <h3 className="mt-2 font-inter text-xl font-semibold leading-snug tracking-[-0.03em] text-tsl-white sm:text-2xl">
+        <h3 className="mt-2 font-inter text-2xl font-semibold leading-snug tracking-[-0.03em] text-tsl-white sm:text-3xl">
           {story.title}
         </h3>
         <p className="mt-3 line-clamp-2 font-inter text-sm leading-relaxed text-tsl-grey">
@@ -39,19 +39,19 @@ export default function StoryPanel() {
         </p>
       </div>
 
-      <div className="flex items-center justify-between border-t border-white/5 pt-4">
+      <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/10">
+          <div className="relative h-10 w-10 overflow-hidden rounded-full">
             <Image
               src={story.author.avatarUrl}
               alt={story.author.name}
               fill
-              sizes="32px"
+              sizes="40px"
               className="object-cover"
             />
           </div>
           <div>
-            <p className="text-[11px] font-medium text-white/80">
+            <p className="text-[12px] font-medium text-white/80">
               {story.author.name}
             </p>
             <p className="text-[10px] text-white/35">{story.author.role}</p>

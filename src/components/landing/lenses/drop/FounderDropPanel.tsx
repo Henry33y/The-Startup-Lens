@@ -16,7 +16,7 @@ export default function FounderDropPanel() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="relative h-11 w-11 overflow-hidden rounded-full border border-white/10">
+        <div className="relative h-11 w-11 overflow-hidden rounded-full">
           <Image
             src={drop.avatarUrl}
             alt={drop.founderName}
@@ -33,12 +33,12 @@ export default function FounderDropPanel() {
             {drop.founderRole} · {drop.startupName}
           </p>
         </div>
-        <span className="ml-auto rounded-full border border-white/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
+        <span className="ml-auto rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
           {drop.duration}
         </span>
       </div>
 
-      <div className="rounded-2xl border border-tsl-blue/15 bg-tsl-blue/[0.05] p-5 sm:p-6">
+      <div className="rounded-3xl bg-tsl-blue/[0.05] p-6 sm:p-8">
         <span className="font-display text-4xl leading-none text-tsl-blue/40">
           &ldquo;
         </span>
@@ -79,7 +79,7 @@ export default function FounderDropPanel() {
         </span>
       </div>
 
-      <div className="flex items-center justify-between border-t border-white/5 pt-4">
+      <div className="flex items-center justify-between gap-4">
         <p className="font-inter text-xs text-tsl-grey">
           &ldquo;{drop.title}&rdquo;
         </p>

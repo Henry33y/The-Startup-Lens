@@ -10,7 +10,7 @@ export default function BuildLogPanel() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-white/10">
+        <div className="relative h-10 w-10 overflow-hidden rounded-full">
           <Image
             src={builder.avatarUrl}
             alt={builder.displayName}
@@ -75,7 +75,7 @@ export default function BuildLogPanel() {
 
       <Link
         href={`/builders/${builder.username}`}
-        className="group inline-flex items-center gap-1.5 border-t border-white/5 pt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
+        className="group inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
       >
         Follow this build
         <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

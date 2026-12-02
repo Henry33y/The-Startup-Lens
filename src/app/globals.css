@@ -20,8 +20,10 @@
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-lens-cream: #F2EFE7;
+  --color-lens-cream-deep: #E8E2D3;
   --color-lens-navy: #08111A;
   --color-lens-navy-card: #0E1A26;
+  --color-lens-navy-deep: #0C1826;
   --color-lens-pine: #07130F;
   --color-lens-pine-card: #0D1C16;
   --color-lens-charcoal: #17120C;
@@ -488,6 +490,12 @@ html:has(.lens-theme-dark) {
 .lens-wordmark:hover .lens-wordmark-letter,
 .lens-wordmark:focus-visible .lens-wordmark-letter {
   transform: translateY(-0.08em);
+}
+
+/* A hard diagonal split lets two solid section tones meet along a slash.
+   Clip path keeps the edge crisp without introducing a gradient. */
+.lens-split-wedge {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 /* Accent rules draw themselves in on hover instead of relying on a glow. */

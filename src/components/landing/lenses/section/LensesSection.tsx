@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen } from "lucide-react";
 import {
   DEFAULT_LENS_VIEW,
   LENS_VIEWS,
@@ -45,47 +44,25 @@ export default function LensesSection() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="relative rounded-[32px] border border-white/10 bg-white/[0.02] p-1.5">
-
-              <div className="relative min-h-[540px] overflow-hidden rounded-[26px] border border-white/5 bg-[#090909] p-5 sm:p-7">
-                <div className="flex items-center justify-between border-b border-white/5 pb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-tsl-blue/10 text-tsl-blue">
-                      <BookOpen className="h-3 w-3" />
-                    </span>
-                    <span className="font-display text-sm font-semibold tracking-tight text-tsl-white">
-                      The Lens
-                    </span>
-                    <span className="text-[10px] text-tsl-grey/60">
-                      / field notes
-                    </span>
-                  </div>
-                  <span className="flex items-center gap-1.5 rounded-full border border-tsl-blue/20 bg-tsl-blue/[0.07] px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tsl-blue">
-                    <span className="h-1 w-1 rounded-full bg-tsl-blue" />
-                    Live build
-                  </span>
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeView}
-                    initial={{ opacity: 0, x: TAB_TRANSITION_OFFSET }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -TAB_TRANSITION_OFFSET }}
-                    transition={{
-                      duration: TAB_TRANSITION_SECONDS,
-                      ease: "easeOut",
-                    }}
-                    className="pt-5"
-                    role="tabpanel"
-                    aria-label={activeConfig.label}
-                  >
-                    {activeView === "story" && <StoryPanel />}
-                    {activeView === "log" && <BuildLogPanel />}
-                    {activeView === "drop" && <FounderDropPanel />}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+            <div className="relative min-h-[540px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeView}
+                  initial={{ opacity: 0, x: TAB_TRANSITION_OFFSET }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -TAB_TRANSITION_OFFSET }}
+                  transition={{
+                    duration: TAB_TRANSITION_SECONDS,
+                    ease: "easeOut",
+                  }}
+                  role="tabpanel"
+                  aria-label={activeConfig.label}
+                >
+                  {activeView === "story" && <StoryPanel />}
+                  {activeView === "log" && <BuildLogPanel />}
+                  {activeView === "drop" && <FounderDropPanel />}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>
