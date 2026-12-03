@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
+import HighlightText from "@/components/landing/shared/highlight/HighlightText";
 import { INSIDE_FEATURES } from "@/components/landing/inside/data/features";
 import InsideCard from "@/components/landing/inside/cards/components/InsideCard";
 import { useInsideRail } from "@/components/landing/inside/state/useInsideRail";
@@ -24,7 +25,7 @@ export default function InsideSection() {
               <>
                 Powerful ways in.
                 <br />
-                <span className="text-tsl-black/35">All in one lens.</span>
+                <HighlightText>All in one lens.</HighlightText>
               </>
             }
             description="Six ways to follow the work, built to be read in minutes and revisited as the story develops."

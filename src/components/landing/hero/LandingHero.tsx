@@ -1,6 +1,7 @@
 import Image from "next/image";
 import LandingButton from "@/components/landing/shared/LandingButton";
 import HeroBadge from "@/components/landing/hero/badge/HeroBadge";
+import RotatingHeadline from "@/components/landing/hero/headline/RotatingHeadline";
 import SideRays from "@/components/landing/hero/rays/components/SideRays";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
 import HeroProductFrame from "./HeroProductFrame";
@@ -40,14 +41,12 @@ export default function LandingHero() {
       <div className="relative z-10 mx-auto flex w-full max-w-container flex-col items-center px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <HeroBadge />
 
-        <h1
-          className="lens-rise mt-7 max-w-5xl font-inter text-[clamp(2.85rem,7.2vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-tsl-white"
+        <div
+          className="lens-rise mt-7 w-full max-w-5xl"
           style={{ animationDelay: HERO_HEADLINE_DELAY }}
         >
-          See what&apos;s being built
-          <br />
-          <span className="text-tsl-grey">before the headlines.</span>
-        </h1>
+          <RotatingHeadline />
+        </div>
 
         <p
           className="lens-rise mt-7 max-w-2xl font-inter text-lg leading-relaxed text-tsl-white-soft/75 sm:text-xl"

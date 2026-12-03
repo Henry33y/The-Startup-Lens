@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/landing/shared/Reveal";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
+import HighlightText from "@/components/landing/shared/highlight/HighlightText";
 import { PROCESS_STEPS } from "@/components/landing/process/data/process-steps";
 
 const STEP_INDEX_DIGITS = 2;
@@ -17,9 +18,9 @@ export default function ProcessSection() {
               <>
                 Before the success story.
                 <br />
-                <span className="text-tsl-grey">
+                <HighlightText>
                   Follow the process, not just the outcome.
-                </span>
+                </HighlightText>
               </>
             }
             description="One builder, five checkpoints. The Lens keeps the messy middle on the record so the outcome has context."
