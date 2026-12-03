@@ -129,7 +129,6 @@ export default function SignUpPage() {
   return (
     <AuthSplitLayout mode="signup">
       <div className="space-y-5">
-        {/* Header */}
         <div className="space-y-1.5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-900">
             CREATE YOUR ACCOUNT
@@ -139,7 +138,6 @@ export default function SignUpPage() {
           </p>
         </div>
 
-        {/* Error Feedback Banner */}
         {error && (
           <div className="p-3.5 rounded-xl bg-red-50 border border-red-200/80 flex items-start space-x-2.5 text-xs text-red-600 font-sans">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
@@ -147,9 +145,7 @@ export default function SignUpPage() {
           </div>
         )}
 
-        {/* Form */}
         <form onSubmit={handleSignup} className="space-y-3.5">
-          {/* Name Fields (2-Column Grid) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
@@ -179,7 +175,6 @@ export default function SignUpPage() {
             </div>
           </div>
 
-          {/* Email Field */}
           <div className="space-y-1">
             <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
               EMAIL ADDRESS
@@ -194,7 +189,6 @@ export default function SignUpPage() {
             />
           </div>
 
-          {/* Sector / What are you building */}
           <div className="space-y-1">
             <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
               WHAT ARE YOU BUILDING?
@@ -212,7 +206,6 @@ export default function SignUpPage() {
             </select>
           </div>
 
-          {/* Password Field */}
           <div className="space-y-1">
             <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
               PASSWORD (MIN 6 CHARS)
@@ -237,7 +230,6 @@ export default function SignUpPage() {
             </div>
           </div>
 
-          {/* Terms Agreement Checkbox */}
           <div className="flex items-start space-x-2 pt-1">
             <input
               type="checkbox"
@@ -258,14 +250,11 @@ export default function SignUpPage() {
             </label>
           </div>
 
-          {/* Primary Submit Button */}
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group relative w-full py-3.5 bg-slate-900 text-white font-display font-bold text-xs uppercase tracking-widest rounded-xl overflow-hidden transition-all duration-300 flex items-center justify-center space-x-2 shadow-sm hover:shadow-[0_0_25px_rgba(2,132,199,0.35)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+            className="group relative mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#00D4FF] hover:text-[#0A0A0A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {/* Horizontal sweep accent layer (distinct from Join the Lens vertical bottom slide) */}
-            <span className="absolute inset-0 bg-gradient-to-r from-[#0284C7] to-[#0369a1] transition-transform duration-500 ease-out -translate-x-full group-hover:translate-x-0 pointer-events-none" />
 
             {loading ? (
               <span className="relative z-10 flex items-center justify-center space-x-2">
@@ -281,22 +270,20 @@ export default function SignUpPage() {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="relative flex items-center justify-center my-3">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-slate-200" />
           </div>
-          <span className="relative px-3 bg-white text-[10px] font-mono uppercase tracking-widest text-slate-400">
+          <span className="relative bg-[#F4F0E6] px-3 text-[10px] font-mono uppercase tracking-widest text-slate-400">
             OR
           </span>
         </div>
 
-        {/* Google Social Auth */}
         <button
           type="button"
           onClick={handleGoogleSignUp}
           disabled={loading || googleLoading}
-          className="group w-full py-3 px-4 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl text-xs font-mono uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-3 active:scale-[0.99] shadow-sm hover:shadow disabled:opacity-60"
+          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-black/15 px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-800 transition-colors duration-200 hover:border-black/30 hover:bg-black/5 active:scale-[0.99] disabled:opacity-60"
         >
           {googleLoading ? (
             <>
@@ -311,7 +298,6 @@ export default function SignUpPage() {
           )}
         </button>
 
-        {/* Switcher Link */}
         <div className="text-center pt-1">
           <span className="text-xs text-slate-500 font-sans">Already building? </span>
           <Link

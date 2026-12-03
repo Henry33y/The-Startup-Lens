@@ -299,3 +299,35 @@ body {
     animation: none !important;
   }
 }
+
+/* Auth pages morph the form card and editorial copy across the diagonal when
+   switching between login and signup. Suppress the old/new crossfade so the
+   moving card never shows both forms stacked at once. */
+::view-transition-group(auth-form),
+::view-transition-group(auth-copy) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(auth-form),
+::view-transition-old(auth-copy) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(auth-form),
+::view-transition-new(auth-copy) {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes auth-view-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: auth-view-blur;
+  animation-duration: 620ms;
+}
