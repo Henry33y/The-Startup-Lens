@@ -407,30 +407,6 @@ html:has(.lens-theme-dark) {
   );
 }
 
-/* A flat hairline travels across the product frame like a lens focusing.
-   Motion comes from position only, never from glow or shadow. */
-@keyframes lens-scan {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-  }
-  70%,
-  100% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-}
-
-.lens-scan {
-  animation: lens-scan 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
 /* Audio bars breathe on their own clock so the waveform reads as a recording
    rather than a static chart. Delay and duration come from inline variables. */
 @keyframes lens-wave {
@@ -523,7 +499,6 @@ html:has(.lens-theme-dark) {
   .lens-marquee-right,
   .lens-rise,
   .lens-float,
-  .lens-scan,
   .lens-wave-bar,
   .lens-blink {
     animation: none !important;

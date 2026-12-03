@@ -1,11 +1,28 @@
 import Image from "next/image";
 import LandingButton from "@/components/landing/shared/LandingButton";
 import HeroBadge from "@/components/landing/hero/badge/HeroBadge";
+import SideRays from "@/components/landing/hero/rays/components/SideRays";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
 import HeroProductFrame from "./HeroProductFrame";
 
+const RAYS = {
+  origin: "top-right",
+  rayColor1: "#00D4FF",
+  rayColor2: "#7C9CFF",
+  speed: 1.1,
+  intensity: 1.9,
+  spread: 3.4,
+  density: 4.5,
+  sharpness: 0.55,
+  falloff: 1.25,
+  glow: 0.7,
+  opacity: 0.75,
+  followMouse: true,
+  mouseInfluence: 0.7,
+  intro: true,
+} as const;
+
 const HERO_AVATARS = DEMO_BUILDERS.slice(0, 4);
-const HERO_HAIRLINES = [0, 1, 2, 3, 4];
 
 const HERO_HEADLINE_DELAY = "80ms";
 const HERO_COPY_DELAY = "180ms";
@@ -15,14 +32,9 @@ const HERO_FRAME_DELAY = "420ms";
 
 export default function LandingHero() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-32 sm:pt-40 lg:pt-44">
-      <div
-        className="pointer-events-none absolute inset-0 mx-auto flex max-w-container justify-between px-6 sm:px-10 lg:px-16 xl:px-20"
-        aria-hidden="true"
-      >
-        {HERO_HAIRLINES.map((line) => (
-          <span key={line} className="h-full w-px bg-white/[0.045]" />
-        ))}
+    <section className="relative isolate overflow-hidden pb-24 pt-32 sm:pt-40 lg:pt-44">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <SideRays {...RAYS} />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-container flex-col items-center px-6 text-center sm:px-10 lg:px-16 xl:px-20">

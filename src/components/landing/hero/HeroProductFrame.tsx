@@ -51,12 +51,6 @@ export default function HeroProductFrame() {
       className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8"
     >
       <div className="relative overflow-hidden rounded-[28px] bg-[#0A0A0A]">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="lens-scan h-full w-full">
-            <div className="h-full w-px bg-tsl-blue/25" />
-          </div>
-        </div>
-
         <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-5 sm:px-6">
           <div className="flex items-baseline gap-2">
             <span className="font-display text-sm font-semibold tracking-tight text-tsl-white">
