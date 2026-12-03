@@ -1,4 +1,5 @@
 import LandingHero from "@/components/landing/hero/LandingHero";
+import ContinentLensSection from "@/components/landing/continent/section/ContinentLensSection";
 import HubProof from "@/components/landing/proof/section/HubProof";
 import ManifestoSection from "@/components/landing/manifesto/section/ManifestoSection";
 import LensesSection from "@/components/landing/lenses/section/LensesSection";
@@ -16,6 +17,7 @@ export default function MarketingHomePage() {
   return (
     <main id="top" className="lens-theme-dark bg-tsl-black text-tsl-white">
       <LandingHero />
+      <ContinentLensSection />
       <HubProof />
       <ManifestoSection />
       <LensesSection />
