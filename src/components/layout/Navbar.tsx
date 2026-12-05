@@ -19,7 +19,10 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isDarkPage = pathname === "/" || pathname.startsWith("/stories");
+  const isDarkPage =
+    pathname === "/" ||
+    pathname.startsWith("/stories") ||
+    pathname.startsWith("/builders");
 
   useEffect(() => {
     const handleScroll = () => {

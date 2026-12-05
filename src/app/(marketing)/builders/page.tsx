@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
-import BuildersDirectoryClient from "@/components/builders/BuildersDirectoryClient";
+import BuildersMasthead from "@/components/builders/hero/BuildersMasthead";
+import BuildersDirectory from "@/components/builders/directory/BuildersDirectory";
+import BuildersCTA from "@/components/builders/cta/BuildersCTA";
 
 export const metadata: Metadata = {
   title: "Builders on Radar | The Startup Lens",
@@ -31,10 +33,30 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BuildersPage() {
+interface BuildersPageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value[0] ?? "";
+  return value ?? "";
+}
+
+export default async function BuildersPage({ searchParams }: BuildersPageProps) {
+  const params = await searchParams;
+
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white">
-      <BuildersDirectoryClient initialBuilders={DEMO_BUILDERS} />
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <BuildersMasthead builders={DEMO_BUILDERS} />
+      <BuildersDirectory
+        builders={DEMO_BUILDERS}
+        initialFilters={{
+          query: firstValue(params.q),
+          stage: firstValue(params.stage),
+          country: firstValue(params.country),
+        }}
+      />
+      <BuildersCTA />
     </main>
   );
 }

@@ -1,287 +1,292 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, MapPin, ShieldCheck, ArrowUpRight, Globe, Sparkles, Layers, Quote } from "lucide-react";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
-import { DEMO_JOURNEYS } from "@/data/demo/journeys";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Layers,
+  MapPin,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import Reveal from "@/components/shared/motion/Reveal";
+import JourneyTimeline from "@/components/builders/detail/timeline/JourneyTimeline";
+import { getBuilderProfile } from "@/components/builders/detail/model/builderProfile";
 
 interface BuilderProfilePageProps {
   params: Promise<{ username: string }>;
 }
 
-function normalizeUsername(str: string): string {
-  return str.toLowerCase().replace(/[-_]/g, "");
-}
-
-export default async function BuilderProfilePage({ params }: BuilderProfilePageProps) {
+export default async function BuilderProfilePage({
+  params,
+}: BuilderProfilePageProps) {
   const { username } = await params;
-  const normalized = normalizeUsername(username);
-
-  const builder =
-    DEMO_BUILDERS.find((b) => normalizeUsername(b.username) === normalized) ||
-    DEMO_BUILDERS.find((b) => normalizeUsername(b.displayName) === normalized) ||
-    DEMO_BUILDERS[0]; // fallback to first builder if test username
-
-  if (!builder) {
-    notFound();
-  }
-
-  const startup = DEMO_STARTUPS.find(
-    (s) => s.id === builder.startupIds[0] || s.name.toLowerCase() === builder.startupName.toLowerCase()
-  );
-
-  const builderJourneys = DEMO_JOURNEYS.filter((j) => j.builderId === builder.id);
-  const journeysToDisplay = builderJourneys.length > 0 ? builderJourneys : DEMO_JOURNEYS;
-
-  const founderDrop = DEMO_FOUNDER_DROPS.find(
-    (fd) => fd.founderName.toLowerCase() === builder.displayName.toLowerCase()
-  );
-
-  const otherBuilders = DEMO_BUILDERS.filter((b) => b.id !== builder.id).slice(0, 3);
+  const {
+    builder,
+    builderIndex,
+    startup,
+    journeys,
+    founderDrop,
+    relatedBuilders,
+    joinedDate,
+    stats,
+  } = getBuilderProfile(username);
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24">
-      <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-12">
-        {/* Navigation Breadcrumb */}
-        <Link
-          href="/builders"
-          className="inline-flex items-center space-x-2 text-xs font-mono text-tsl-grey hover:text-tsl-blue transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>BACK TO ALL BUILDERS</span>
-        </Link>
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <div className="mx-auto w-full max-w-container px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-40 lg:px-16 xl:px-20">
+        <Reveal>
+          <Link
+            href="/builders"
+            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to all builders
+          </Link>
+        </Reveal>
 
-        {/* Builder Hero Header */}
-        <div className="surface-card p-8 sm:p-12 border border-tsl-dark-grey relative overflow-hidden">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <div className="relative w-24 h-24 sm:w-28 sm:h-28 overflow-hidden border-2 border-tsl-dark-grey">
-                <Image
-                  src={builder.avatarUrl}
-                  alt={builder.displayName}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
+        <Reveal delay={0.06}>
+          <header className="mt-10 border-b border-tsl-dark-grey/60 pb-10">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[28px] bg-tsl-surface sm:h-36 sm:w-36">
+                  <Image
+                    src={builder.avatarUrl}
+                    alt={builder.displayName}
+                    fill
+                    priority
+                    unoptimized
+                    sizes="(max-width: 640px) 112px, 144px"
+                    className="object-cover"
+                  />
+                </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center space-x-3">
-                  <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-tsl-white">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+                    <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
+                    Builder profile /{" "}
+                    {String(builderIndex + 1).padStart(2, "0")}
+                  </p>
+
+                  <h1 className="mt-4 flex flex-wrap items-center gap-3 font-inter text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-tsl-white">
                     {builder.displayName}
+                    {builder.featured && (
+                      <ShieldCheck
+                        className="h-7 w-7 shrink-0 text-tsl-blue sm:h-9 sm:w-9"
+                        aria-label="Verified builder"
+                      />
+                    )}
                   </h1>
-                  {builder.featured && (
-                    <span title="Verified Builder">
-                      <ShieldCheck className="w-6 h-6 text-tsl-blue" />
-                    </span>
-                  )}
-                </div>
 
-                <div className="text-sm font-mono text-tsl-blue">
-                  {builder.role} @ <span className="text-tsl-white font-bold">{builder.startupName}</span>
-                </div>
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-tsl-grey">
+                    {builder.role} <span className="text-tsl-grey/40">/</span>{" "}
+                    <span className="text-tsl-blue">{builder.startupName}</span>
+                  </p>
 
-                <div className="flex items-center space-x-4 text-xs font-mono text-tsl-grey pt-1">
-                  <span className="flex items-center space-x-1">
-                    <MapPin className="w-3.5 h-3.5 text-tsl-blue" />
-                    <span>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="h-3 w-3 text-tsl-blue" />
                       {builder.city ? `${builder.city}, ` : ""}
                       {builder.country}
                     </span>
-                  </span>
-                  <span className="px-2.5 py-0.5 bg-tsl-black border border-tsl-dark-grey text-tsl-blue uppercase font-bold">
-                    STAGE: {builder.stage.toUpperCase()}
-                  </span>
+                    <span className="text-tsl-grey/40">/</span>
+                    <span>Joined {joinedDate}</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Quick Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
               <Link
                 href="/signup"
-                className="px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors text-center"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white"
               >
-                CONNECT WITH BUILDER
+                Connect with builder
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
-          </div>
-        </div>
+          </header>
+        </Reveal>
 
-        {/* Main Profile Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Bio, Skills, Startup */}
-          <div className="lg:col-span-5 space-y-8">
-            {/* Bio Card */}
-            <div className="surface-card p-6 sm:p-8 space-y-4 border border-tsl-dark-grey">
-              <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue uppercase tracking-widest">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>BUILDER BIO</span>
+        <Reveal delay={0.1}>
+          <dl className="grid grid-cols-3 border-b border-tsl-dark-grey/60">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`py-7 ${
+                  index === 0
+                    ? "pr-4"
+                    : "border-l border-tsl-dark-grey/60 px-4 sm:px-6"
+                }`}
+              >
+                <dt className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+                  {stat.label}
+                </dt>
+                <dd className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
+                  {stat.value}
+                </dd>
               </div>
-              <p className="text-tsl-white-soft text-base font-sans leading-relaxed">
-                {builder.bio}
-              </p>
+            ))}
+          </dl>
+        </Reveal>
 
-              <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
-                <div className="text-xs font-mono text-tsl-grey uppercase">CORE DOMAINS & SKILLS:</div>
-                <div className="flex flex-wrap gap-2">
-                  {builder.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 bg-tsl-black border border-tsl-dark-grey text-xs font-mono text-tsl-white-soft"
-                    >
-                      #{skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+        <div className="mt-14 grid gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-4">
+            <Reveal>
+              <div className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-8">
+                <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-tsl-blue">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Builder bio
+                </p>
 
-            {/* Associated Startup Card */}
-            {startup && (
-              <div className="surface-card p-6 sm:p-8 space-y-4 border border-tsl-dark-grey group">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue uppercase tracking-widest">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>PRIMARY VENTURE</span>
+                <p className="mt-4 font-inter text-base leading-relaxed text-tsl-white-soft/80">
+                  {builder.bio}
+                </p>
+
+                <div className="mt-6 border-t border-tsl-dark-grey/60 pt-5">
+                  <p className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+                    Core domains
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {builder.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-white-soft"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
-                  <span className="px-2 py-0.5 bg-tsl-black text-[10px] font-mono text-tsl-blue border border-tsl-dark-grey uppercase">
-                    {startup.category}
-                  </span>
                 </div>
+              </div>
+            </Reveal>
 
-                <div className="space-y-2">
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
+            {startup && (
+              <Reveal delay={0.04}>
+                <div className="group rounded-[28px] bg-[#0B0B0B] p-6 sm:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-tsl-blue">
+                      <Layers className="h-3.5 w-3.5" />
+                      Primary venture
+                    </p>
+                    <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
+                      {startup.category}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-4 font-display text-2xl font-bold uppercase tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
                     {startup.name}
-                  </h3>
-                  <p className="text-xs font-mono text-tsl-blue">{startup.tagline}</p>
-                  <p className="text-sm text-tsl-grey font-sans line-clamp-3">
+                  </h2>
+                  <p className="mt-1.5 font-inter text-xs text-tsl-blue">
+                    {startup.tagline}
+                  </p>
+                  <p className="mt-4 line-clamp-3 font-inter text-sm leading-relaxed text-tsl-white-soft/75">
                     {startup.description}
                   </p>
-                </div>
 
-                <div className="pt-4 border-t border-tsl-dark-grey/60">
                   <Link
                     href={`/startups/${startup.slug}`}
-                    className="w-full inline-flex items-center justify-between px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono uppercase tracking-wider text-tsl-white group-hover:border-tsl-blue group-hover:text-tsl-blue transition-all"
+                    className="mt-6 flex items-center justify-between gap-4 rounded-full bg-white/[0.04] px-4 py-2.5 text-[9px] uppercase tracking-[0.16em] text-tsl-white transition-colors duration-300 hover:bg-tsl-blue hover:text-tsl-black"
                   >
-                    <span>EXPLORE {startup.name.toUpperCase()} PROFILE</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    Explore {startup.name} profile
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             )}
 
-            {/* Founder Drop Quote Card */}
             {founderDrop && (
-              <div className="surface-card p-6 sm:p-8 space-y-4 border border-tsl-dark-grey bg-tsl-surface/50">
-                <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue uppercase tracking-widest">
-                  <Quote className="w-3.5 h-3.5" />
-                  <span>FOUNDER DROP // RAW SIGNAL</span>
+              <Reveal delay={0.08}>
+                <div className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-8">
+                  <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-tsl-blue">
+                    <Quote className="h-3.5 w-3.5" />
+                    Founder drop / raw signal
+                  </p>
+
+                  <blockquote className="mt-4 border-l-2 border-tsl-blue pl-4 font-inter text-sm italic leading-relaxed text-tsl-white-soft/75">
+                    &ldquo;{founderDrop.quote}&rdquo;
+                  </blockquote>
+
+                  <Link
+                    href={`/founder-drops/${founderDrop.slug}`}
+                    className="mt-5 inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-tsl-blue transition-colors hover:text-tsl-white"
+                  >
+                    Watch full lesson ({founderDrop.duration})
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
                 </div>
-                <blockquote className="text-sm font-sans italic text-tsl-white-soft leading-relaxed border-l-2 border-tsl-blue pl-4 py-1">
-                  &ldquo;{founderDrop.quote}&rdquo;
-                </blockquote>
-                <Link
-                  href={`/founder-drops/${founderDrop.slug}`}
-                  className="inline-flex items-center space-x-1.5 text-xs font-mono text-tsl-blue hover:text-tsl-white transition-colors"
-                >
-                  <span>WATCH FULL LESSON ({founderDrop.duration})</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+              </Reveal>
             )}
           </div>
 
-          {/* Right Column: Timeline & Journey */}
-          <div className="lg:col-span-7 space-y-8">
-            <div className="surface-card p-6 sm:p-8 space-y-8 border border-tsl-dark-grey">
-              <div className="flex items-center justify-between border-b border-tsl-dark-grey/60 pb-4">
+          <Reveal delay={0.06} className="lg:col-span-8">
+            <div className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-8 lg:p-10">
+              <div className="flex flex-col gap-3 border-b border-tsl-dark-grey/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <div className="text-xs font-mono text-tsl-blue uppercase tracking-widest">
-                    CHRONOLOGY
-                  </div>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white">
-                    LIVING BUILD JOURNEY
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                    Chronology
+                  </p>
+                  <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
+                    Living build journey
                   </h2>
                 </div>
-                <span className="text-xs font-mono text-tsl-grey">
-                  {journeysToDisplay.length} MILESTONES
-                </span>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+                  {journeys.length} milestones
+                </p>
               </div>
 
-              {/* Timeline Items */}
-              <div className="relative border-l-2 border-tsl-dark-grey/80 ml-3 pl-6 sm:pl-8 space-y-8">
-                {journeysToDisplay.map((entry) => (
-                  <div key={entry.id} className="relative group">
-                    {/* Node Dot */}
-                    <div className="absolute top-1 -left-[31px] sm:-left-[39px] w-5 h-5 rounded-full bg-tsl-surface border-2 border-tsl-blue flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <div className="w-1.5 h-1.5 rounded-full bg-tsl-blue" />
-                    </div>
-
-                    <div className="bg-tsl-surface p-5 space-y-2 border border-tsl-dark-grey/60 group-hover:border-tsl-blue/50 transition-colors">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-tsl-blue uppercase">
-                          {entry.date}
-                        </span>
-                        <span className="text-[10px] font-mono text-tsl-grey uppercase px-2 py-0.5 bg-tsl-black border border-tsl-dark-grey">
-                          {entry.type}
-                        </span>
-                      </div>
-
-                      <h4 className="font-display text-lg font-bold uppercase text-tsl-white">
-                        {entry.title}
-                      </h4>
-
-                      <p className="text-xs sm:text-sm text-tsl-white-soft/80 font-sans leading-relaxed">
-                        {entry.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <JourneyTimeline entries={journeys} />
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        {/* Other Builders Grid */}
-        <div className="pt-12 border-t border-tsl-dark-grey/60 space-y-6">
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white">
-              DISCOVER MORE BUILDERS
-            </h3>
+        <Reveal className="mt-14 border-t border-tsl-dark-grey/60 pt-10">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                Keep scanning
+              </p>
+              <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
+                More builders
+              </h2>
+            </div>
             <Link
               href="/builders"
-              className="text-xs font-mono text-tsl-blue hover:text-tsl-white transition-colors"
+              className="group inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-tsl-blue transition-colors hover:text-tsl-white"
             >
-              VIEW ALL &rarr;
+              View all
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {otherBuilders.map((b) => (
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {relatedBuilders.map((other) => (
               <Link
-                key={b.id}
-                href={`/builders/${b.username}`}
-                className="surface-card p-5 border border-tsl-dark-grey hover:border-tsl-blue transition-colors group flex items-center space-x-4"
+                key={other.id}
+                href={`/builders/${other.username}`}
+                className="group flex items-center gap-4 rounded-[22px] bg-[#0B0B0B] p-4 transition-transform duration-500 ease-out hover:-translate-y-1"
               >
-                <div className="relative w-12 h-12 overflow-hidden border border-tsl-dark-grey shrink-0">
-                  <Image src={b.avatarUrl} alt={b.displayName} fill className="object-cover" />
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-tsl-surface">
+                  <Image
+                    src={other.avatarUrl}
+                    alt={other.displayName}
+                    fill
+                    unoptimized
+                    sizes="48px"
+                    className="object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-display text-base font-bold uppercase text-tsl-white group-hover:text-tsl-blue transition-colors truncate">
-                    {b.displayName}
-                  </div>
-                  <div className="text-xs font-mono text-tsl-grey truncate">
-                    {b.role} @ {b.startupName}
-                  </div>
+                  <p className="truncate font-display text-sm font-bold uppercase tracking-[-0.01em] text-tsl-white transition-colors group-hover:text-tsl-blue">
+                    {other.displayName}
+                  </p>
+                  <p className="truncate text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
+                    {other.role} / {other.startupName}
+                  </p>
                 </div>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-tsl-grey transition-colors group-hover:text-tsl-blue" />
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </main>
   );

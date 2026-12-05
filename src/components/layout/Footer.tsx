@@ -40,7 +40,10 @@ const FOOTER_COLUMNS = [
 
 export default function Footer() {
   const pathname = usePathname();
-  const isDarkPage = pathname === "/" || pathname.startsWith("/stories");
+  const isDarkPage =
+    pathname === "/" ||
+    pathname.startsWith("/stories") ||
+    pathname.startsWith("/builders");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
