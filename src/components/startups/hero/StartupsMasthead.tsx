@@ -2,10 +2,16 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import HighlightText from "@/components/shared/highlight/HighlightText";
+import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 import type { StoryStartup } from "@/data/startupsStoryData";
 
 const HERO_IMAGE = "/logos/pexels-kingjulas-10353711 (1).jpg";
+const ROTATING_PHRASES = [
+  "everyday life.",
+  "the market.",
+  "what's next.",
+];
+const ROTATION_INTERVAL_MS = 3000;
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
 const COPY_DELAY_SECONDS = 0.12;
@@ -61,7 +67,10 @@ export default function StartupsMasthead({
         >
           Ideas shaping
           <br />
-          <HighlightText>everyday life.</HighlightText>
+          <LensRotatingText
+            texts={ROTATING_PHRASES}
+            rotationInterval={ROTATION_INTERVAL_MS}
+          />
         </motion.h1>
 
         <motion.p

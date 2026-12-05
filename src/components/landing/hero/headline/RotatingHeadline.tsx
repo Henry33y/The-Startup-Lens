@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import RotatingText from "@/components/shared/rotating-text/RotatingText";
 import HighlightText from "@/components/shared/highlight/HighlightText";
 import {
   HERO_MESSAGES,
@@ -11,25 +12,21 @@ import {
 } from "@/components/landing/hero/headline/data/messages";
 
 const SLIDE_OFFSET = "105%";
+const LEAD_TEXTS = HERO_MESSAGES.map((message) => message.lead);
+const LEAD_STAGGER_SECONDS = 0.03;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function RotatingHeadline() {
   const reduceMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState(0);
+  const activeIndexRef = useRef(0);
 
-  // Every phrase stays mounted in one grid cell so the hero never reflows when
-  // the copy changes. Each line is clipped separately, which lets the lead and
-  // the highlighted line roll out one after the other instead of as a block.
-  useEffect(() => {
-    if (reduceMotion) return;
-
-    const timer = window.setInterval(() => {
-      setPreviousIndex(activeIndex);
-      setActiveIndex((index) => (index + 1) % HERO_MESSAGES.length);
-    }, MESSAGE_INTERVAL_MS);
-
-    return () => window.clearInterval(timer);
-  }, [activeIndex, reduceMotion]);
+  const handleNext = useCallback((index: number) => {
+    setPreviousIndex(activeIndexRef.current);
+    activeIndexRef.current = index;
+    setActiveIndex(index);
+  }, []);
 
   const linePosition = (index: number) => {
     if (index === activeIndex) return "0%";
@@ -37,48 +34,65 @@ export default function RotatingHeadline() {
     return SLIDE_OFFSET;
   };
 
+  // The top line flips word by word through RotatingText. The blue line keeps
+  // its original masked slide so the highlight block stays visible underneath
+  // the copy instead of flipping away with it.
   return (
-    <h1 className="grid font-inter text-[clamp(2.85rem,7.2vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.055em]">
-      {HERO_MESSAGES.map((message, index) => {
-        const isActive = index === activeIndex;
-
-        return (
-          <span
-            key={message.id}
-            className="col-start-1 row-start-1 block"
-            aria-hidden={!isActive}
-          >
-            <span className="block overflow-hidden pb-[0.08em]">
-              <motion.span
-                className="block text-tsl-white"
-                initial={false}
-                animate={{ y: linePosition(index) }}
-                transition={{
-                  duration: MESSAGE_TRANSITION_SECONDS,
-                  ease: [0.16, 1, 0.3, 1] as const,
-                }}
-              >
-                {message.lead}
-              </motion.span>
+    <h1 className="font-inter text-[clamp(2.85rem,7.2vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-tsl-white">
+      <div className="relative">
+        <div className="invisible grid" aria-hidden="true">
+          {HERO_MESSAGES.map((message) => (
+            <span
+              key={message.id}
+              className="col-start-1 row-start-1 block"
+            >
+              {message.lead}
             </span>
+          ))}
+        </div>
 
-            <span className="block overflow-hidden">
+        <div className="absolute inset-0">
+          <RotatingText
+            texts={LEAD_TEXTS}
+            splitBy="words"
+            effect="blur"
+            blur={8}
+            initial={{ opacity: 0, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 0 }}
+            auto={!reduceMotion}
+            rotationInterval={MESSAGE_INTERVAL_MS}
+            onNext={handleNext}
+            staggerFrom="first"
+            staggerDuration={LEAD_STAGGER_SECONDS}
+          />
+        </div>
+      </div>
+
+      <div className="overflow-hidden py-[0.14em]">
+        <div className="grid">
+          {HERO_MESSAGES.map((message, index) => {
+            const isActive = index === activeIndex;
+
+            return (
               <motion.span
-                className="block"
+                key={message.id}
+                className="col-start-1 row-start-1 block"
+                aria-hidden={!isActive}
                 initial={false}
                 animate={{ y: linePosition(index) }}
                 transition={{
                   duration: MESSAGE_TRANSITION_SECONDS,
                   delay: MUTED_LINE_DELAY_SECONDS,
-                  ease: [0.16, 1, 0.3, 1] as const,
+                  ease: EASE,
                 }}
               >
                 <HighlightText>{message.muted}</HighlightText>
               </motion.span>
-            </span>
-          </span>
-        );
-      })}
+            );
+          })}
+        </div>
+      </div>
     </h1>
   );
 }

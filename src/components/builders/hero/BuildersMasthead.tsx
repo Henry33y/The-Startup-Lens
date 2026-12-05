@@ -4,9 +4,15 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Builder } from "@/types";
-import HighlightText from "@/components/shared/highlight/HighlightText";
+import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 import RadarScope from "@/components/builders/hero/RadarScope";
 
+const ROTATING_PHRASES = [
+  "on radar.",
+  "in the open.",
+  "on the rise.",
+];
+const ROTATION_INTERVAL_MS = 3000;
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
 const COPY_DELAY_SECONDS = 0.12;
@@ -55,7 +61,10 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
             >
               Builders
               <br />
-              <HighlightText>on radar.</HighlightText>
+              <LensRotatingText
+                texts={ROTATING_PHRASES}
+                rotationInterval={ROTATION_INTERVAL_MS}
+              />
             </motion.h1>
 
             <motion.p

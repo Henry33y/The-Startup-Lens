@@ -1,0 +1,45 @@
+"use client";
+
+import { useReducedMotion } from "framer-motion";
+import RotatingText from "@/components/shared/rotating-text/RotatingText";
+
+const HIGHLIGHT_COLOR = "var(--color-tsl-blue)";
+const HIGHLIGHT_TEXT_COLOR = "#0B0B0C";
+const LETTER_STAGGER_SECONDS = 0.02;
+const DEFAULT_ROTATION_INTERVAL_MS = 3000;
+
+interface LensRotatingTextProps {
+  texts: string[];
+  rotationInterval?: number;
+  className?: string;
+}
+
+// Every masthead uses the same slide, stagger, and blue block. Keeping those
+// defaults here means a new page only has to supply its phrases.
+export default function LensRotatingText({
+  texts,
+  rotationInterval = DEFAULT_ROTATION_INTERVAL_MS,
+  className,
+}: LensRotatingTextProps) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <RotatingText
+      texts={texts}
+      effect="slide"
+      direction="up"
+      highlight
+      auto={!reduceMotion}
+      highlightColor={HIGHLIGHT_COLOR}
+      style={{ color: HIGHLIGHT_TEXT_COLOR }}
+      rotationInterval={rotationInterval}
+      staggerFrom="last"
+      staggerDuration={LETTER_STAGGER_SECONDS}
+      pauseOnHover
+      splitLevelClassName="overflow-hidden pb-1"
+      mainClassName={
+        className ? `text-rotate-lens ${className}` : "text-rotate-lens"
+      }
+    />
+  );
+}

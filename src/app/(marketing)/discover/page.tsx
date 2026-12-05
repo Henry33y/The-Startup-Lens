@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
+import { STORY_STARTUPS } from "@/data/startupsStoryData";
 import { DEMO_STORIES } from "@/data/demo/stories";
-import DiscoveryClient from "@/components/discovery/DiscoveryClient";
+import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import { normalizeDiscoveryState } from "@/components/discovery/index/model/searchDiscovery";
+import DiscoveryMasthead from "@/components/discovery/hero/DiscoveryMasthead";
+import DiscoveryIndex from "@/components/discovery/index/DiscoveryIndex";
+import DiscoveryCTA from "@/components/discovery/cta/DiscoveryCTA";
 
 export const metadata: Metadata = {
-  title: "Discovery | The Startup Lens — Look Closer",
+  title: "The Discovery Index • Look Closer | The Startup Lens",
   description:
-    "Discover the builders, startups, stories and ideas shaping Africa. Explore emerging African founders and raw startup progress before everyone else catches on.",
+    "Search the builders, startups, and stories shaping Africa. One index for emerging founders, early ventures, and the everyday realities behind them.",
   openGraph: {
-    title: "Discovery | The Startup Lens — Look Closer",
+    title: "The Discovery Index • Look Closer | The Startup Lens",
     description:
-      "Discover the builders, startups, stories and ideas shaping Africa. Explore emerging African founders and raw startup progress.",
+      "Search the builders, startups, and stories shaping Africa. One index for the people and ideas worth a closer look.",
     url: "https://thestartuplens.com/discover",
     siteName: "The Startup Lens",
     images: [
@@ -27,21 +31,46 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Discovery | The Startup Lens — Look Closer",
+    title: "The Discovery Index • The Startup Lens",
     description:
-      "Discover the builders, startups, stories and ideas shaping Africa.",
+      "Search the builders, startups, and stories shaping Africa.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };
 
-export default function DiscoverPage() {
+interface DiscoverPageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value[0] ?? "";
+  return value ?? "";
+}
+
+export default async function DiscoverPage({
+  searchParams,
+}: DiscoverPageProps) {
+  const params = await searchParams;
+  const initialState = normalizeDiscoveryState({
+    q: firstValue(params.q),
+    focus: firstValue(params.focus),
+  });
+
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white">
-      <DiscoveryClient
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <DiscoveryMasthead
         builders={DEMO_BUILDERS}
-        startups={DEMO_STARTUPS}
+        startups={STORY_STARTUPS}
         stories={DEMO_STORIES}
       />
+      <DiscoveryIndex
+        builders={DEMO_BUILDERS}
+        startups={STORY_STARTUPS}
+        stories={DEMO_STORIES}
+        drops={DEMO_FOUNDER_DROPS}
+        initialState={initialState}
+      />
+      <DiscoveryCTA />
     </main>
   );
 }
