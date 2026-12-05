@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import {
   buildCountrySummaries,
   buildSectorSummaries,

@@ -1,6 +1,6 @@
 import DiscoveryCard from "@/components/discovery/cards/components/DiscoveryCard";
 import { toStoryEntry } from "@/components/discovery/cards/model/discoveryEntries";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { Story } from "@/types";
 
 const VISIBLE_STORIES = 3;

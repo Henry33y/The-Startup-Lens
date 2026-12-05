@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import AboutScrollProgress from "@/components/about/AboutScrollProgress";
-import AboutHero from "@/components/about/AboutHero";
-import WhatWereNot from "@/components/about/WhatWereNot";
-import WhatWeAre from "@/components/about/WhatWeAre";
-import MissionSection from "@/components/about/MissionSection";
-import VisionSection from "@/components/about/VisionSection";
-import HowWeOperate from "@/components/about/HowWeOperate";
-import LensSection from "@/components/about/LensSection";
-import AboutJoinLens from "@/components/about/AboutJoinLens";
+import AboutMasthead from "@/components/about/hero/AboutMasthead";
+import ProblemStatement from "@/components/about/sections/problem/ProblemStatement";
+import IdentitySection from "@/components/about/sections/identity/IdentitySection";
+import WhatWereNot from "@/components/about/sections/not/WhatWereNot";
+import PrinciplesSection from "@/components/about/sections/principles/PrinciplesSection";
+import HowWeOperate from "@/components/about/sections/operate/HowWeOperate";
+import PlatformPillars from "@/components/about/sections/platform/PlatformPillars";
+import WhyAfrica from "@/components/about/sections/africa/WhyAfrica";
+import AboutCTA from "@/components/about/cta/AboutCTA";
 
 export const metadata: Metadata = {
   title: "The Startup Lens | About",
@@ -41,25 +41,16 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white relative">
-
-      <AboutScrollProgress />
-
-      <AboutHero />
-
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <AboutMasthead />
+      <ProblemStatement />
+      <IdentitySection />
       <WhatWereNot />
-
-      <WhatWeAre />
-
-      <MissionSection />
-
-      <VisionSection />
-
+      <PrinciplesSection />
       <HowWeOperate />
-
-      <LensSection />
-
-      <AboutJoinLens />
+      <PlatformPillars />
+      <WhyAfrica />
+      <AboutCTA />
     </main>
   );
 }

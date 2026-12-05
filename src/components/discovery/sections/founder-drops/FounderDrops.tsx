@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Play } from "lucide-react";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { FounderDrop } from "@/types";
 
 const VISIBLE_DROPS = 3;

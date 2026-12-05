@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { Builder } from "@/types";
 
 const ORDER_MIN_LENGTH = 2;

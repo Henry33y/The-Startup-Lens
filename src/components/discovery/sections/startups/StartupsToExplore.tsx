@@ -1,6 +1,6 @@
 import DiscoveryCard from "@/components/discovery/cards/components/DiscoveryCard";
 import { toStartupEntry } from "@/components/discovery/cards/model/discoveryEntries";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { StoryStartup } from "@/data/startupsStoryData";
 
 const VISIBLE_STARTUPS = 3;

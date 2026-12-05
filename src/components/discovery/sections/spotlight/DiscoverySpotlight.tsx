@@ -5,7 +5,7 @@ import {
   toStoryEntry,
   type DiscoveryEntry,
 } from "@/components/discovery/cards/model/discoveryEntries";
-import SectionHeading from "@/components/discovery/heading/SectionHeading";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { Builder, Story } from "@/types";
 import type { StoryStartup } from "@/data/startupsStoryData";
 
