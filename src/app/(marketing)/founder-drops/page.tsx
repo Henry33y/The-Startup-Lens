@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, ArrowUpRight, Clock, Video } from "lucide-react";
+import { Play, ArrowUpRight, Clock } from "lucide-react";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function FounderDropsPage() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 sm:pt-40 pb-24 sm:pb-32">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-16">
-        {/* Page Header */}
+
         <div className="space-y-6 max-w-3xl">
           <div className="flex items-center space-x-3">
             <span className="w-8 h-[2px] bg-tsl-blue" />
@@ -52,7 +52,6 @@ export default function FounderDropsPage() {
           </p>
         </div>
 
-        {/* Founder Drops Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {DEMO_FOUNDER_DROPS.map((drop) => (
             <Link
@@ -61,7 +60,7 @@ export default function FounderDropsPage() {
               className="surface-card group border border-tsl-dark-grey hover:border-tsl-blue transition-all duration-300 flex flex-col justify-between overflow-hidden"
             >
               <div>
-                {/* Video Thumbnail Header */}
+
                 <div className="relative h-52 w-full bg-tsl-surface overflow-hidden">
                   <Image
                     src={drop.videoThumbnailUrl}
@@ -71,21 +70,18 @@ export default function FounderDropsPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-tsl-black via-tsl-black/30 to-transparent" />
 
-                  {/* Play Button Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-14 h-14 rounded-full bg-tsl-black/80 border border-tsl-blue text-tsl-blue flex items-center justify-center group-hover:scale-110 group-hover:bg-tsl-blue group-hover:text-tsl-black transition-all shadow-[0_0_20px_rgba(0,212,255,0.4)]">
                       <Play className="w-6 h-6 fill-current ml-0.5" />
                     </div>
                   </div>
 
-                  {/* Duration Badge */}
                   <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-tsl-black/90 border border-tsl-dark-grey text-[10px] font-mono text-tsl-blue flex items-center space-x-1">
                     <Clock className="w-3 h-3" />
                     <span>{drop.duration}</span>
                   </div>
                 </div>
 
-                {/* Body Content */}
                 <div className="p-6 space-y-4">
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                     {drop.title}
@@ -97,7 +93,6 @@ export default function FounderDropsPage() {
                 </div>
               </div>
 
-              {/* Founder Footer */}
               <div className="p-6 pt-0 border-t border-tsl-dark-grey/60 mt-4 flex items-center justify-between">
                 <div className="flex items-center space-x-3 pt-4">
                   <div className="relative w-9 h-9 rounded-full overflow-hidden border border-tsl-dark-grey shrink-0">

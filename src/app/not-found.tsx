@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white flex items-center justify-center pt-28 pb-20 px-6 sm:px-10">
       <div className="max-w-2xl w-full text-center space-y-8">
-        {/* Radar Signal Icon */}
+
         <div className="relative mx-auto w-24 h-24 flex items-center justify-center">
           <div className="absolute inset-0 rounded-full border border-tsl-blue/30" />
           <div className="absolute inset-2 rounded-full border border-tsl-blue/50" />
@@ -14,7 +14,6 @@ export default function NotFound() {
           </div>
         </div>
 
-        {/* Header Content */}
         <div className="space-y-3">
           <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue uppercase tracking-widest">
             <span>SIGNAL LOST // ERROR 404</span>
@@ -27,7 +26,6 @@ export default function NotFound() {
           </p>
         </div>
 
-        {/* Quick Nav Destination Chips */}
         <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-4">
           <p className="text-xs font-mono text-tsl-grey uppercase tracking-wider">
             RE-CALIBRATE TO ACTIVE CHANNELS:

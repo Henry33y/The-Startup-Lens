@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, Upload, Sparkles, Building2, BookOpen } from "lucide-react";
+import { CheckCircle2, ArrowRight, Sparkles, Building2, BookOpen } from "lucide-react";
 
 type SubmitType = "startup" | "story";
 
@@ -23,7 +23,7 @@ export default function SubmitPage() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24 px-6 sm:px-10">
       <div className="max-w-2xl mx-auto space-y-12">
-        {/* Header */}
+
         <div className="space-y-4 text-center">
           <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5" />
@@ -63,7 +63,7 @@ export default function SubmitPage() {
           </div>
         ) : (
           <div className="surface-card p-8 sm:p-10 border border-tsl-dark-grey space-y-8">
-            {/* Submission Type Toggle */}
+
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -92,7 +92,6 @@ export default function SubmitPage() {
               </button>
             </div>
 
-            {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
                 <label className="text-xs font-mono uppercase text-tsl-grey">

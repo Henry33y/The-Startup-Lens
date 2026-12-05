@@ -30,14 +30,13 @@ export default function BeliefsSection() {
   return (
     <section className="pt-28 sm:pt-36 lg:pt-44 pb-28 sm:pb-36 lg:pb-44 bg-tsl-black border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             02 / WHAT WE BELIEVE
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20 space-y-4">
           <h2 className="heading-section text-tsl-white">
             THREE FOUNDATIONAL PRINCIPLES.
@@ -47,7 +46,6 @@ export default function BeliefsSection() {
           </p>
         </div>
 
-        {/* 3 Principles Editorial Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
           {BELIEFS.map((belief, idx) => (
             <motion.div
@@ -58,11 +56,11 @@ export default function BeliefsSection() {
               transition={{ duration: 0.6, delay: idx * 0.12 }}
               className="group p-8 sm:p-10 bg-tsl-black-soft border border-tsl-dark-grey hover:border-tsl-blue/50 flex flex-col justify-between transition-all duration-300 relative overflow-hidden"
             >
-              {/* Subtle top accent bar */}
+
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-tsl-dark-grey group-hover:bg-tsl-blue transition-colors duration-300" />
 
               <div className="space-y-6">
-                {/* Number & Indicator */}
+
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-sm font-bold text-tsl-blue tracking-widest">
                     {belief.number}
@@ -70,17 +68,14 @@ export default function BeliefsSection() {
                   <span className="w-2 h-2 rounded-full bg-tsl-dark-grey group-hover:bg-tsl-blue transition-colors duration-300" />
                 </div>
 
-                {/* Title */}
                 <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors duration-300">
                   {belief.title}
                 </h3>
 
-                {/* Tagline */}
                 <p className="font-display text-sm font-semibold uppercase tracking-wide text-tsl-white-soft/90 leading-snug">
                   {belief.tagline}
                 </p>
 
-                {/* Description */}
                 <p className="text-sm text-tsl-grey font-sans leading-relaxed">
                   {belief.description}
                 </p>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Play, Clock, Share2, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowLeft, Play, Clock, ArrowUpRight, Sparkles } from "lucide-react";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
 
@@ -29,7 +29,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24">
       <div className="max-w-4xl mx-auto px-6 sm:px-10 space-y-12">
-        {/* Navigation Breadcrumb */}
+
         <Link
           href="/founder-drops"
           className="inline-flex items-center space-x-2 text-xs font-mono text-tsl-grey hover:text-tsl-blue transition-colors"
@@ -38,7 +38,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           <span>BACK TO ALL FOUNDER DROPS</span>
         </Link>
 
-        {/* Drop Header */}
         <div className="space-y-6">
           <div className="flex items-center space-x-4 text-xs font-mono text-tsl-blue">
             <span className="px-3 py-1 bg-tsl-surface border border-tsl-dark-grey uppercase font-bold">
@@ -54,7 +53,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
             {drop.title}
           </h1>
 
-          {/* Founder Metadata */}
           <div className="flex items-center justify-between pt-6 border-t border-tsl-dark-grey">
             <div className="flex items-center space-x-4">
               <div className="relative w-12 h-12 overflow-hidden border border-tsl-dark-grey">
@@ -80,7 +78,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           </div>
         </div>
 
-        {/* Video Player Display */}
         <div className="relative h-96 sm:h-[480px] w-full bg-tsl-surface border border-tsl-dark-grey overflow-hidden group">
           <Image
             src={drop.videoThumbnailUrl}
@@ -100,7 +97,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           </div>
         </div>
 
-        {/* Highlighted Trench Quote */}
         <div className="surface-card p-8 sm:p-10 border-l-4 border-tsl-blue bg-tsl-surface/60 space-y-4">
           <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5" />
@@ -111,7 +107,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           </blockquote>
         </div>
 
-        {/* Related Drops */}
         <div className="pt-12 border-t border-tsl-dark-grey/60 space-y-6">
           <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white">
             MORE FOUNDER DROPS

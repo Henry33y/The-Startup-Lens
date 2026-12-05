@@ -40,8 +40,7 @@ export default function PlatformVision() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black-soft border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        
-        {/* Section Heading */}
+
         <div className="max-w-3xl mb-14 sm:mb-20 space-y-4">
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -63,10 +62,8 @@ export default function PlatformVision() {
           </motion.p>
         </div>
 
-        {/* Connected Platform Architecture Layout */}
         <div className="relative border border-tsl-dark-grey/80 bg-tsl-black p-6 sm:p-10 lg:p-14">
-          
-          {/* Subtle Grid Crosshair Accents */}
+
           <div className="absolute inset-0 pointer-events-none">
             <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-tsl-dark-grey/40" />
             <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-[1px] bg-tsl-dark-grey/40" />

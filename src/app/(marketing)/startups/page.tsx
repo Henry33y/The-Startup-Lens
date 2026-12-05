@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import StartupsDirectory from "@/components/startups/StartupsDirectory";
+import { STORY_STARTUPS } from "@/data/startupsStoryData";
+import { normalizeStartupFilters } from "@/components/startups/directory/model/filterStartups";
+import StartupsMasthead from "@/components/startups/hero/StartupsMasthead";
+import StartupDirectory from "@/components/startups/directory/StartupDirectory";
+import StartupsCTA from "@/components/startups/cta/StartupsCTA";
 
 export const metadata: Metadata = {
   title: "Startup Directory • The Stories Shaping Africa | The Startup Lens",
@@ -25,15 +29,38 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Startup Directory • The Startup Lens",
-    description: "Discover the human grit and everyday realities behind African startups.",
+    description:
+      "Discover the human grit and everyday realities behind African startups.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };
 
-export default function StartupsPage() {
+interface StartupsPageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  if (Array.isArray(value)) return value[0] ?? "";
+  return value ?? "";
+}
+
+export default async function StartupsPage({ searchParams }: StartupsPageProps) {
+  const params = await searchParams;
+  const initialFilters = normalizeStartupFilters({
+    q: firstValue(params.q),
+    category: firstValue(params.category),
+    country: firstValue(params.country),
+    stage: firstValue(params.stage),
+  });
+
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      <StartupsDirectory />
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <StartupsMasthead startups={STORY_STARTUPS} />
+      <StartupDirectory
+        startups={STORY_STARTUPS}
+        initialFilters={initialFilters}
+      />
+      <StartupsCTA />
     </main>
   );
 }

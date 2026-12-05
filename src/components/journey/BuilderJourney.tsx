@@ -9,14 +9,13 @@ export default function BuilderJourney() {
   return (
     <section className="pt-36 sm:pt-48 lg:pt-56 pb-24 sm:pb-32 bg-tsl-black border-y border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             SIGNATURE FEATURE
           </span>
         </div>
 
-        {/* Header */}
         <div className="max-w-3xl mb-16 space-y-4">
           <h2 className="heading-section text-tsl-white">
             SUCCESS ISN&apos;T THE STARTING POINT.
@@ -26,9 +25,8 @@ export default function BuilderJourney() {
           </p>
         </div>
 
-        {/* Interactive Visual Timeline Grid */}
         <div className="relative border-l-2 border-tsl-dark-grey/80 ml-4 sm:ml-8 pl-6 sm:pl-12 space-y-12 my-8">
-          {/* Animated Blue Vertical Line */}
+
           <div className="absolute top-0 bottom-0 left-[-2px] w-[2px] bg-gradient-to-b from-tsl-blue via-tsl-blue/50 to-transparent pointer-events-none" />
 
           {DEMO_JOURNEYS.map((entry, idx) => (
@@ -40,12 +38,11 @@ export default function BuilderJourney() {
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               className="relative group"
             >
-              {/* Timeline Point Marker */}
+
               <div className="absolute top-1 -left-[31px] sm:-left-[55px] w-5 h-5 rounded-full bg-tsl-surface border-2 border-tsl-blue flex items-center justify-center group-hover:scale-110 transition-transform">
                 <div className="w-1.5 h-1.5 rounded-full bg-tsl-blue" />
               </div>
 
-              {/* Timeline Card */}
               <div className="surface-card p-6 sm:p-8 space-y-3 max-w-3xl">
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono font-bold text-tsl-blue uppercase tracking-wider">
@@ -68,7 +65,6 @@ export default function BuilderJourney() {
           ))}
         </div>
 
-        {/* Timeline Bottom CTA */}
         <div className="pt-12 text-center flex flex-col items-center">
           <p className="text-sm font-mono text-tsl-grey mb-4">
             WANT YOUR BUILDER JOURNEY DOCUMENTED IN REAL-TIME?

@@ -24,7 +24,7 @@ function StrikethroughStatement({ item, idx }: { item: string; idx: number }) {
       onMouseLeave={() => setIsHovered(false)}
       className="relative inline-block w-fit cursor-pointer group py-1 select-none"
     >
-      {/* Statement Text: Crisply visible in both struck and active states */}
+
       <motion.span
         animate={
           isInView
@@ -43,7 +43,6 @@ function StrikethroughStatement({ item, idx }: { item: string; idx: number }) {
         {item}
       </motion.span>
 
-      {/* Editorial Strikethrough Line: Sweeps left-to-right whenever in view, retracts on hover */}
       <motion.span
         animate={{
           scaleX: isInView && !isHovered ? 1 : 0,
@@ -64,8 +63,7 @@ export default function WhatWereNot() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black-soft border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        
-        {/* Section Heading with Scroll Entrance */}
+
         <div className="max-w-3xl mb-14 sm:mb-20">
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -78,7 +76,6 @@ export default function WhatWereNot() {
           </motion.h2>
         </div>
 
-        {/* Reversible Strikethrough Statement List with Enhanced Visibility & Scroll Entrance */}
         <div className="flex flex-col space-y-8 sm:space-y-10 lg:space-y-12 max-w-4xl">
           {NOT_ITEMS.map((item, idx) => (
             <StrikethroughStatement key={item} item={item} idx={idx} />

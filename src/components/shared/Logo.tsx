@@ -32,9 +32,9 @@ export default function Logo({
 
   const content = (
     <div className={cn("relative inline-flex items-center group cursor-pointer", className)}>
-      {/* Brand Lens Motif Ambient Glow on Hover */}
+
       <div className="absolute -inset-1 rounded-full bg-tsl-blue/0 group-hover:bg-tsl-blue/20 blur-md transition-all duration-500 opacity-0 group-hover:opacity-100" />
-      
+
       <div className="relative flex items-center">
         <Image
           src={logoSrc}

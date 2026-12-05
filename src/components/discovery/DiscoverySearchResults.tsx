@@ -25,7 +25,7 @@ export default function DiscoverySearchResults({
   return (
     <section className="py-16 sm:py-24 bg-tsl-black min-h-[60vh]">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Search Header Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-12 border-b border-tsl-dark-grey/50 gap-4">
           <div>
             <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue mb-1">
@@ -48,7 +48,6 @@ export default function DiscoverySearchResults({
           </button>
         </div>
 
-        {/* Empty State */}
         {totalResults === 0 && (
           <div className="py-16 text-center border border-tsl-dark-grey bg-tsl-surface/30 p-8 sm:p-12 max-w-xl mx-auto space-y-4">
             <h3 className="font-display text-xl font-bold uppercase text-tsl-white">
@@ -71,7 +70,7 @@ export default function DiscoverySearchResults({
         )}
 
         <div className="space-y-16">
-          {/* 1. MATCHING BUILDERS */}
+
           {builders.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-tsl-blue font-semibold">
@@ -127,7 +126,6 @@ export default function DiscoverySearchResults({
             </div>
           )}
 
-          {/* 2. MATCHING STARTUPS */}
           {startups.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-tsl-blue font-semibold">
@@ -182,7 +180,6 @@ export default function DiscoverySearchResults({
             </div>
           )}
 
-          {/* 3. MATCHING STORIES */}
           {stories.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-tsl-blue font-semibold">

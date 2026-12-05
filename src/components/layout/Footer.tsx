@@ -40,10 +40,6 @@ const FOOTER_COLUMNS = [
 
 export default function Footer() {
   const pathname = usePathname();
-  const isDarkPage =
-    pathname === "/" ||
-    pathname.startsWith("/stories") ||
-    pathname.startsWith("/builders");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -58,7 +54,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-tsl-dark-grey/60 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
+    <footer className="lens-chrome-dark border-t border-tsl-dark-grey/60 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="pb-12 mb-12 border-b border-tsl-dark-grey/50 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-1 max-w-md">
@@ -100,7 +96,7 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-tsl-dark-grey/40">
           <div className="md:col-span-5 space-y-6">
-            <Logo variant={isDarkPage ? "light" : "dark"} size="lg" />
+            <Logo variant="light" size="lg" />
             <p className="text-tsl-grey text-sm max-w-md leading-relaxed font-sans">
               The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
             </p>

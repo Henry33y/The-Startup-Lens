@@ -48,7 +48,7 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
             </motion.div>
 
             <motion.h1
-              className="mt-10 max-w-4xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.06em] text-tsl-white"
+              className="mt-10 max-w-4xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.22] tracking-[-0.06em] text-tsl-white"
               initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}

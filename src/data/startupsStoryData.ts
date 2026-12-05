@@ -142,7 +142,7 @@ export const STORY_STARTUPS: StoryStartup[] = [
         "When the network cuts at 4pm in Makola, you see five mothers waving their phones in the air. That is not a tech problem—that is bread lost on their dinner tables. We had to build something that never needs permission from a cell tower to record a trade.",
     },
     coverImageUrl:
-      "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&q=80&w=1200",
+      "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&q=80&w=1200",
     founderImageUrl:
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=1000",
     stats: [

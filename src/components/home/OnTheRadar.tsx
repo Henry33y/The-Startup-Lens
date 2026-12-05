@@ -17,14 +17,13 @@ export default function OnTheRadar() {
   return (
     <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-32 bg-tsl-black-soft border-y border-tsl-dark-grey/40 relative">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             ON THE RADAR
           </span>
         </div>
 
-        {/* Header with Title & Tab Switcher */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 space-y-6 md:space-y-0">
           <div>
             <h2 className="heading-section text-tsl-white">
@@ -32,7 +31,6 @@ export default function OnTheRadar() {
             </h2>
           </div>
 
-          {/* Clean Segmented Tab Switcher */}
           <div className="flex items-center bg-tsl-black border border-tsl-dark-grey p-1">
             <button
               type="button"
@@ -59,7 +57,6 @@ export default function OnTheRadar() {
           </div>
         </div>
 
-        {/* Content Preview Grid: Light, Airy, Editorial, Fully Clickable Cards */}
         <AnimatePresence mode="wait">
           {activeTab === "builders" ? (
             <motion.div
@@ -77,7 +74,7 @@ export default function OnTheRadar() {
                   className="group relative p-6 sm:p-7 bg-tsl-surface/60 hover:bg-tsl-surface/90 border border-tsl-dark-grey hover:border-tsl-blue/50 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Top Row: Avatar + Stage/Location + Hover Arrow */}
+
                     <div className="flex items-start justify-between mb-5">
                       <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors">
                         <Image
@@ -103,7 +100,6 @@ export default function OnTheRadar() {
                       </div>
                     </div>
 
-                    {/* Builder Identity */}
                     <div className="space-y-1 mb-3">
                       <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                         {builder.displayName}
@@ -113,13 +109,11 @@ export default function OnTheRadar() {
                       </div>
                     </div>
 
-                    {/* Short Bio */}
                     <p className="text-xs font-sans text-tsl-white-soft/80 line-clamp-2 leading-relaxed">
                       {builder.bio}
                     </p>
                   </div>
 
-                  {/* Clean Editorial Footnote */}
                   <div className="pt-4 mt-6 border-t border-tsl-dark-grey/50 flex items-center justify-between text-[11px] font-mono text-tsl-grey group-hover:text-tsl-blue transition-colors">
                     <span>VIEW BUILD LOGS</span>
                     <span>→</span>
@@ -143,7 +137,7 @@ export default function OnTheRadar() {
                   className="group relative p-6 sm:p-7 bg-tsl-surface/60 hover:bg-tsl-surface/90 border border-tsl-dark-grey hover:border-tsl-blue/50 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    {/* Top Row: Logo + Stage/Location + Hover Arrow */}
+
                     <div className="flex items-start justify-between mb-5">
                       <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors">
                         <Image
@@ -169,7 +163,6 @@ export default function OnTheRadar() {
                       </div>
                     </div>
 
-                    {/* Startup Identity */}
                     <div className="space-y-1 mb-3">
                       <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                         {startup.name}
@@ -179,13 +172,11 @@ export default function OnTheRadar() {
                       </div>
                     </div>
 
-                    {/* Tagline */}
                     <p className="text-xs font-sans text-tsl-white-soft/80 line-clamp-2 leading-relaxed">
                       {startup.tagline}
                     </p>
                   </div>
 
-                  {/* Metrics Row */}
                   <div className="pt-4 mt-6 border-t border-tsl-dark-grey/50 flex items-center justify-between text-[11px] font-mono text-tsl-grey">
                     {startup.metrics ? (
                       <span className="flex items-center space-x-1.5 text-tsl-blue">
@@ -203,7 +194,6 @@ export default function OnTheRadar() {
           )}
         </AnimatePresence>
 
-        {/* Curated Preview Footer Action */}
         <div className="mt-12 pt-6 border-t border-tsl-dark-grey/40 flex justify-center">
           <Link
             href={activeTab === "builders" ? "/builders" : "/startups"}

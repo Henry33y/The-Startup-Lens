@@ -38,8 +38,7 @@ export default function HowWeOperate() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black-soft border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        
-        {/* Section Heading */}
+
         <div className="max-w-3xl mb-16 sm:mb-24">
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -52,13 +51,10 @@ export default function HowWeOperate() {
           </motion.h2>
         </div>
 
-        {/* Editorial Vertical Timeline / Rail */}
         <div ref={containerRef} className="relative max-w-3xl pl-8 sm:pl-12">
-          
-          {/* Base Background Rail Line (Subtle Dark Grey) */}
+
           <div className="absolute left-[7px] sm:left-[11px] top-4 bottom-4 w-[2px] bg-tsl-dark-grey/60 pointer-events-none" />
 
-          {/* Active Scroll-Linked Rail Line (TSL Cyan Glow) */}
           <motion.div
             style={{ scaleY }}
             className="absolute left-[7px] sm:left-[11px] top-4 bottom-4 w-[2px] bg-tsl-blue origin-top pointer-events-none shadow-[0_0_8px_rgba(0,212,255,0.6)]"
@@ -74,14 +70,13 @@ export default function HowWeOperate() {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="relative group"
               >
-                {/* Timeline Node Marker */}
+
                 <div className="absolute -left-[37px] sm:-left-[43px] top-1.5 flex items-center justify-center">
                   <div className="w-4 h-4 rounded-full bg-tsl-black border-2 border-tsl-dark-grey group-hover:border-tsl-blue transition-colors duration-300 flex items-center justify-center">
                     <div className="w-1.5 h-1.5 rounded-full bg-tsl-blue opacity-80 group-hover:opacity-100 group-hover:scale-125 transition-all duration-300" />
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="space-y-3">
                   <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors duration-300">
                     {step.title}

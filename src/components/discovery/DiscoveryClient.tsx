@@ -78,10 +78,9 @@ export default function DiscoveryClient({
 
   return (
     <div className="min-h-screen bg-tsl-black text-tsl-white">
-      {/* 1. HERO */}
+
       <DiscoveryHero />
 
-      {/* 2. DISCOVERY NAVIGATION & SEARCH BAR */}
       <DiscoveryNavAndSearch
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
@@ -89,7 +88,6 @@ export default function DiscoveryClient({
         onSearchChange={setSearchQuery}
       />
 
-      {/* 3. DYNAMIC CONTENT RENDERING */}
       {isSearching ? (
         /* Search Active View */
         <DiscoverySearchResults
@@ -120,28 +118,23 @@ export default function DiscoveryClient({
       ) : (
         /* "ALL" - Balanced Full Editorial Discovery View */
         <div className="space-y-0">
-          {/* 3. TRENDING NOW */}
+
           <TrendingNow
             builder={trendingBuilder}
             startup={trendingStartup}
             story={trendingStory}
           />
 
-          {/* 4. BUILDERS TO WATCH (Light Editorial Rhythm) */}
           <BuildersToWatch builders={builders} />
 
-          {/* 5. UNDER THE LENS (Signature Dark Vertical List) */}
           <UnderTheLens />
 
-          {/* 6. STARTUPS TO EXPLORE */}
           <StartupsToExplore startups={startups} />
 
-          {/* 7. FROM THE LENS */}
           <FromTheLens stories={stories} />
         </div>
       )}
 
-      {/* 8. JOIN THE LENS (Always visible conversion footer) */}
       <DiscoveryJoinLens />
     </div>
   );

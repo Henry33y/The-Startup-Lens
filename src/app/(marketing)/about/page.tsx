@@ -42,31 +42,23 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white relative">
-      {/* Scroll Reading Progress & Mobile Sticky CTA */}
+
       <AboutScrollProgress />
 
-      {/* 1. HERO */}
       <AboutHero />
 
-      {/* 2. WHAT WE'RE NOT */}
       <WhatWereNot />
 
-      {/* 3. WHAT WE ARE */}
       <WhatWeAre />
 
-      {/* 4. OUR MISSION */}
       <MissionSection />
 
-      {/* 5. OUR VISION */}
       <VisionSection />
 
-      {/* 6. HOW WE OPERATE */}
       <HowWeOperate />
 
-      {/* 7. THE LENS */}
       <LensSection />
 
-      {/* 8. JOIN THE LENS */}
       <AboutJoinLens />
     </main>
   );

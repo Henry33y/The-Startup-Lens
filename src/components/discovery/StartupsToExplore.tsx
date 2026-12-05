@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { Startup, Category } from "@/types";
+import { Startup } from "@/types";
 
 interface StartupsToExploreProps {
   startups: Startup[];
@@ -33,14 +33,13 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
   return (
     <section className="py-24 sm:py-32 bg-tsl-black-soft border-b border-tsl-dark-grey/40">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             VENTURE DIRECTORY
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
           <div>
             <h2 className="heading-section text-tsl-white">STARTUPS TO EXPLORE</h2>
@@ -58,7 +57,6 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
           </Link>
         </div>
 
-        {/* Discrete Category Sector Filters */}
         <div className="mb-10 flex items-center space-x-2 sm:space-x-3 overflow-x-auto no-scrollbar pb-2">
           {SECTOR_FILTERS.map((sector) => {
             const isSelected = selectedSector === sector.id;
@@ -79,7 +77,6 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
           })}
         </div>
 
-        {/* Startups Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           {filteredStartups.map((startup) => (
             <Link
@@ -88,7 +85,7 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
               className="group relative flex flex-col justify-between bg-tsl-surface/50 hover:bg-tsl-surface border border-tsl-dark-grey hover:border-tsl-blue/50 p-6 sm:p-7 transition-all duration-300"
             >
               <div className="space-y-5">
-                {/* Top Row: Logo, Stage, Location */}
+
                 <div className="flex items-start justify-between">
                   <div className="relative w-14 h-14 shrink-0 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors">
                     <Image
@@ -114,7 +111,6 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
                   </div>
                 </div>
 
-                {/* Identity & Sector */}
                 <div className="space-y-1">
                   <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                     {startup.name}
@@ -124,13 +120,11 @@ export default function StartupsToExplore({ startups }: StartupsToExploreProps) 
                   </p>
                 </div>
 
-                {/* Short Tagline */}
                 <p className="text-xs sm:text-sm font-sans text-tsl-white-soft/80 leading-relaxed line-clamp-2">
                   {startup.tagline}
                 </p>
               </div>
 
-              {/* Card Footer */}
               <div className="pt-5 mt-6 border-t border-tsl-dark-grey/40 flex items-center justify-between text-xs font-mono text-tsl-grey group-hover:text-tsl-blue transition-colors">
                 <span className="font-semibold uppercase tracking-wider">EXPLORE STARTUP</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

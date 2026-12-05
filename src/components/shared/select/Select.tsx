@@ -17,6 +17,7 @@ interface SelectProps {
   ariaLabel: string;
   icon?: React.ReactNode;
   className?: string;
+  buttonClassName?: string;
 }
 
 const MENU_EASE = [0.16, 1, 0.3, 1] as const;
@@ -29,6 +30,7 @@ export default function Select({
   ariaLabel,
   icon,
   className,
+  buttonClassName,
 }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -130,7 +132,8 @@ export default function Select({
         className={cn(
           "flex w-full cursor-pointer items-center gap-2 rounded-full bg-white/[0.04] py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:bg-white/[0.07] focus-visible:bg-white/[0.08]",
           icon ? "pl-3.5 pr-3.5" : "pl-4 pr-3.5",
-          isOpen && "bg-white/[0.07]"
+          isOpen && "bg-white/[0.07]",
+          buttonClassName
         )}
       >
         {icon && (

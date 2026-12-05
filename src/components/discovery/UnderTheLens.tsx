@@ -93,7 +93,7 @@ export default function UnderTheLens() {
   return (
     <section className="py-24 sm:py-32 bg-tsl-black border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white flex items-center gap-2 font-semibold border-b-2 border-tsl-white pb-1 inline-flex">
             <Eye className="w-4 h-4" />
@@ -101,7 +101,6 @@ export default function UnderTheLens() {
           </span>
         </div>
 
-        {/* Section Header with Subtle Lens Reticle Marker */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-6">
           <div>
             <h2 className="heading-section text-tsl-white">UNDER THE LENS</h2>
@@ -115,12 +114,10 @@ export default function UnderTheLens() {
           </div>
         </div>
 
-        {/* Editorial Vertical List with Dynamic Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Main List Column */}
+
           <div className="lg:col-span-8 divide-y divide-tsl-dark-grey/50 border-y border-tsl-dark-grey/50">
             {UNDER_THE_LENS_ITEMS.map((item) => {
-              const isHovered = hoveredItem?.id === item.id;
               return (
                 <Link
                   key={item.id}
@@ -131,14 +128,13 @@ export default function UnderTheLens() {
                   onBlur={() => setHoveredItem(null)}
                   className="group relative flex flex-col sm:flex-row sm:items-center justify-between py-6 sm:py-8 px-4 sm:px-6 transition-all duration-300 hover:bg-tsl-surface/50 block"
                 >
-                  {/* Left: Index + Name & Description */}
+
                   <div className="flex items-start sm:items-center space-x-4 sm:space-x-8">
-                    {/* Index Number */}
+
                     <span className="font-mono text-sm sm:text-base font-bold text-tsl-blue/80 group-hover:text-tsl-blue transition-colors pt-1 sm:pt-0">
                       {item.index}
                     </span>
 
-                    {/* Title + Shift Transition */}
                     <div className="space-y-1 sm:space-y-1.5 transition-transform duration-300 group-hover:translate-x-2">
                       <div className="flex items-center space-x-3">
                         <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
@@ -154,7 +150,6 @@ export default function UnderTheLens() {
                     </div>
                   </div>
 
-                  {/* Right: Location & Arrow */}
                   <div className="flex items-center justify-between sm:justify-end space-x-4 sm:space-x-6 mt-4 sm:mt-0 pl-8 sm:pl-0">
                     <span className="text-xs font-mono text-tsl-grey">
                       {item.location}
@@ -168,7 +163,6 @@ export default function UnderTheLens() {
             })}
           </div>
 
-          {/* Desktop Preview Panel (Pinned / Floating on Hover) */}
           <div className="hidden lg:block lg:col-span-4 sticky top-36">
             <div className="border border-tsl-dark-grey bg-tsl-black-soft p-6 space-y-4">
               <div className="flex items-center justify-between text-xs font-mono text-tsl-grey pb-3 border-b border-tsl-dark-grey/50">
@@ -179,7 +173,6 @@ export default function UnderTheLens() {
                 <span>{hoveredItem ? hoveredItem.index : "01"} / 06</span>
               </div>
 
-              {/* Preview Image Container */}
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-tsl-dark-grey bg-tsl-surface">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -204,7 +197,6 @@ export default function UnderTheLens() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Sector tag */}
                 <div className="absolute top-3 left-3 z-10">
                   <span className="px-2.5 py-1 bg-tsl-black/90 backdrop-blur-sm border border-tsl-dark-grey text-[10px] font-mono uppercase tracking-wider text-tsl-blue">
                     {hoveredItem ? hoveredItem.sector : UNDER_THE_LENS_ITEMS[0].sector}
@@ -212,7 +204,6 @@ export default function UnderTheLens() {
                 </div>
               </div>
 
-              {/* Preview Metadata */}
               <div className="space-y-2 pt-2">
                 <h4 className="font-display text-lg font-bold uppercase tracking-tight text-tsl-white">
                   {hoveredItem ? hoveredItem.title : UNDER_THE_LENS_ITEMS[0].title}

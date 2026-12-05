@@ -42,14 +42,13 @@ export default function WhatWeDo() {
   return (
     <section className="pt-28 sm:pt-36 lg:pt-44 pb-28 sm:pb-36 lg:pb-44 bg-tsl-black-soft border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             04 / WHAT WE DO
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-24 space-y-4">
           <h2 className="heading-section text-tsl-white">
             FOUR WAYS WE OPERATE.
@@ -59,7 +58,6 @@ export default function WhatWeDo() {
           </p>
         </div>
 
-        {/* 4 Pillars Editorial Grid with Hairline Dividers */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-16 sm:gap-y-20">
           {ACTIONS.map((action, idx) => {
             const Icon = action.icon;
@@ -72,7 +70,7 @@ export default function WhatWeDo() {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="space-y-6 group"
               >
-                {/* Top Index & Icon Row */}
+
                 <div className="flex items-center justify-between pb-4 border-b border-tsl-dark-grey/60 group-hover:border-tsl-blue/50 transition-colors">
                   <div className="flex items-center space-x-3">
                     <span className="font-mono text-sm font-bold text-tsl-blue tracking-widest">
@@ -85,17 +83,14 @@ export default function WhatWeDo() {
                   <Icon className="w-4 h-4 text-tsl-grey group-hover:text-tsl-blue transition-colors" />
                 </div>
 
-                {/* Title */}
                 <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                   {action.title}
                 </h3>
 
-                {/* Summary */}
                 <p className="font-display text-base sm:text-lg font-semibold uppercase tracking-wide text-tsl-white-soft/90 leading-snug">
                   {action.summary}
                 </p>
 
-                {/* Detail */}
                 <p className="text-sm text-tsl-grey font-sans leading-relaxed">
                   {action.detail}
                 </p>

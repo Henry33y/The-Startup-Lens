@@ -328,6 +328,25 @@ html:has(.lens-theme-dark) {
   --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
 }
 
+/* The navbar and footer are dark on every page, including the light pages we
+   have not redesigned yet. They cannot rely on the inverted tsl tokens alone
+   because outside a dark page tsl-black resolves to white. Scoping the dark
+   values to the chrome keeps it dark without flipping the page underneath. */
+.lens-chrome-dark {
+  color-scheme: dark;
+  --color-tsl-black: #050505;
+  --color-tsl-black-soft: #0A0A0A;
+  --color-tsl-surface: #101010;
+  --color-tsl-surface-border: #232323;
+  --color-tsl-surface-elevated: #171717;
+  --color-tsl-white: #F7F7F5;
+  --color-tsl-white-soft: #B9B9B4;
+  --color-tsl-grey: #85857F;
+  --color-tsl-dark-grey: #242422;
+  --color-tsl-blue: #00D4FF;
+  --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
+}
+
 /* Marquee rows are duplicated in markup; translating exactly half the track
    creates a seamless loop without JS measuring element widths. */
 @keyframes lens-marquee-left {
@@ -403,6 +422,25 @@ html:has(.lens-theme-dark) {
     transparent 0%,
     #000 10%,
     #000 90%,
+    transparent 100%
+  );
+}
+
+/* A vertical mask dissolves an image layer into the page background at both
+   edges, so a hero photo never ends as a hard rectangle against the black. */
+.lens-fade-y {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 66%,
     transparent 100%
   );
 }

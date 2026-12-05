@@ -15,14 +15,13 @@ export default function FromTheLens({ stories }: FromTheLensProps) {
   return (
     <section className="py-24 sm:py-32 bg-tsl-black border-b border-tsl-dark-grey/40">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             EDITORIAL DISPATCHES
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
           <div>
             <h2 className="heading-section text-tsl-white">FROM THE LENS</h2>
@@ -40,7 +39,6 @@ export default function FromTheLens({ stories }: FromTheLensProps) {
           </Link>
         </div>
 
-        {/* 3-Card Stories Preview Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           {displayStories.map((story) => (
             <Link
@@ -49,7 +47,7 @@ export default function FromTheLens({ stories }: FromTheLensProps) {
               className="group flex flex-col justify-between bg-tsl-surface/50 hover:bg-tsl-surface border border-tsl-dark-grey hover:border-tsl-blue/50 transition-all duration-300"
             >
               <div>
-                {/* Cover Image with Category Tag */}
+
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface">
                   <Image
                     src={story.coverImageUrl}
@@ -65,7 +63,6 @@ export default function FromTheLens({ stories }: FromTheLensProps) {
                   </div>
                 </div>
 
-                {/* Content */}
                 <div className="p-6 space-y-3">
                   <div className="flex items-center space-x-2 text-xs font-mono text-tsl-grey">
                     <Clock className="w-3.5 h-3.5 text-tsl-blue" />
@@ -84,7 +81,6 @@ export default function FromTheLens({ stories }: FromTheLensProps) {
                 </div>
               </div>
 
-              {/* Action Footer */}
               <div className="p-6 pt-0">
                 <div className="pt-4 border-t border-tsl-dark-grey/40 flex items-center justify-between text-xs font-mono text-tsl-grey group-hover:text-tsl-blue transition-colors">
                   <span className="font-semibold uppercase tracking-wider">READ ARTICLE</span>

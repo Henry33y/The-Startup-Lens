@@ -19,10 +19,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isDarkPage =
-    pathname === "/" ||
-    pathname.startsWith("/stories") ||
-    pathname.startsWith("/builders");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,17 +38,16 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center",
+        "lens-chrome-dark fixed top-0 left-0 right-0 z-50 flex items-center transition-all duration-300",
         isScrolled
-          ? "h-[68px] sm:h-[72px] bg-tsl-black/90 backdrop-blur-md border-b border-tsl-dark-grey/70 shadow-sm"
-          : "h-[80px] sm:h-[88px] bg-transparent"
+          ? "h-[68px] border-b border-tsl-dark-grey/70 bg-tsl-black/90 backdrop-blur-md sm:h-[72px]"
+          : "h-[80px] bg-tsl-black/70 backdrop-blur-md sm:h-[88px]"
       )}
     >
       <nav className="w-full max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between">
-        {/* Brand Logo - Enlarged while strictly maintaining header height */}
-        <Logo variant={isDarkPage ? "light" : "dark"} size="header" />
 
-        {/* Desktop Navigation Links */}
+        <Logo variant="light" size="header" />
+
         <div className="hidden md:flex items-center gap-8 lg:gap-10">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
@@ -77,7 +72,6 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Desktop Primary Action CTA */}
         <div className="hidden md:flex items-center gap-6">
           <Link
             href="/login"
@@ -90,7 +84,7 @@ export default function Navbar() {
             href="/signup"
             className="group relative inline-flex items-center justify-center btn-nav text-xs font-display font-bold uppercase tracking-widest text-tsl-black bg-tsl-white rounded-none overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.45)]"
           >
-            {/* Color fill layer sliding from bottom */}
+
             <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
 
             <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-tsl-black pointer-events-none">
@@ -100,7 +94,6 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Hamburger Button */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -112,7 +105,6 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Drawer Menu Overlay */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-[68px] bg-tsl-black/98 backdrop-blur-xl z-40 flex flex-col justify-between px-6 py-10 border-t border-tsl-dark-grey transition-all duration-300">
           <div className="flex flex-col gap-6">

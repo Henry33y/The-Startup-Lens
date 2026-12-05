@@ -7,8 +7,7 @@ export default function WhyAfrica() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-16 sm:space-y-20">
-        
-        {/* Editorial Documentary Image Break */}
+
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -22,10 +21,9 @@ export default function WhyAfrica() {
             fill
             className="object-cover object-center filter grayscale contrast-110 brightness-90 group-hover:scale-[1.02] transition-transform duration-700 ease-out"
           />
-          {/* Subtle vignette / atmospheric overlay */}
+
           <div className="absolute inset-0 bg-gradient-to-t from-tsl-black via-transparent to-transparent opacity-80 pointer-events-none" />
-          
-          {/* Documentary Caption */}
+
           <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-10">
             <span className="font-mono text-[11px] uppercase tracking-widest text-tsl-white-soft/80 bg-tsl-black/80 px-3 py-1 border border-tsl-dark-grey/60 backdrop-blur-sm">
               ACCRA / LAGOS / NAIROBI / KIGALI
@@ -33,7 +31,6 @@ export default function WhyAfrica() {
           </div>
         </motion.div>
 
-        {/* Section Heading & Narrative */}
         <div className="space-y-10 sm:space-y-12">
           <div className="max-w-3xl">
             <motion.h2
@@ -47,7 +44,6 @@ export default function WhyAfrica() {
             </motion.h2>
           </div>
 
-          {/* Grounded Editorial Narrative */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 max-w-5xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

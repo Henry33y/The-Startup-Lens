@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Shield, Sparkles } from "lucide-react";
+import { ArrowLeft, Shield } from "lucide-react";
 
 export default function AdminDashboardPage() {
   return (

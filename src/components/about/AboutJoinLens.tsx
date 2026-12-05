@@ -7,7 +7,7 @@ import { ArrowUpRight, UserPlus, Compass } from "lucide-react";
 export default function AboutJoinLens() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black relative overflow-hidden">
-      {/* Background Soft Glow */}
+
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-tsl-blue/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 text-center relative z-10">
@@ -18,23 +18,20 @@ export default function AboutJoinLens() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto p-8 sm:p-14 bg-tsl-black-soft border border-tsl-dark-grey relative space-y-6"
         >
-          {/* Headline */}
+
           <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-tsl-white leading-tight">
             YOUR JOURNEY <br />
             <span className="text-tsl-blue">DESERVES TO BE SEEN.</span>
           </h2>
 
-          {/* Supporting Copy */}
           <div className="text-tsl-white-soft/85 text-base sm:text-lg font-sans font-light max-w-xl mx-auto leading-relaxed">
             <p>
               Building something? Document it. Share it. Let people follow the journey from the earliest stages.
             </p>
           </div>
 
-          {/* Dual CTAs */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            
-            {/* Primary CTA: Create Your Builder Profile */}
+
             <Link
               href="/signup"
               className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-white border-2 border-tsl-white hover:border-tsl-blue text-tsl-black font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(0,212,255,0.4)]"
@@ -48,7 +45,6 @@ export default function AboutJoinLens() {
               </span>
             </Link>
 
-            {/* Secondary CTA: Explore The Builders */}
             <Link
               href="/builders"
               className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-surface/90 backdrop-blur-md border-2 border-tsl-dark-grey hover:border-tsl-white text-tsl-white-soft font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300"

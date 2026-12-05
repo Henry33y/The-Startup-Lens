@@ -6,8 +6,7 @@ export default function MissionSection() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black-soft border-b border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        
-        {/* Section Heading */}
+
         <div className="max-w-3xl mb-10 sm:mb-14">
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -20,7 +19,6 @@ export default function MissionSection() {
           </motion.h2>
         </div>
 
-        {/* Primary Mission Statement */}
         <div className="max-w-4xl space-y-6 sm:space-y-8">
           <motion.p
             initial={{ opacity: 0, y: 20 }}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Calendar, MapPin, ArrowUpRight, Sparkles, Radio } from "lucide-react";
+import { Calendar, MapPin, ArrowUpRight, Radio } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Events & Hubs | The Startup Lens",
@@ -81,7 +81,7 @@ export default function EventsPage() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 sm:pt-40 pb-24 sm:pb-32">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-16">
-        {/* Header */}
+
         <div className="space-y-6 max-w-3xl">
           <div className="flex items-center space-x-3">
             <span className="w-8 h-[2px] bg-tsl-blue" />
@@ -97,7 +97,6 @@ export default function EventsPage() {
           </p>
         </div>
 
-        {/* Events Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {EVENTS.map((event) => (
             <div

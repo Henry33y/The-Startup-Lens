@@ -16,14 +16,13 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
   return (
     <section className="py-24 sm:py-32 bg-tsl-black-soft text-tsl-white border-b border-tsl-dark-grey/40">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             BUILDER SPOTLIGHT
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4">
           <div>
             <h2 className="heading-section text-tsl-white">BUILDERS TO WATCH</h2>
@@ -41,9 +40,8 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
           </Link>
         </div>
 
-        {/* Editorial Composition: Featured Left + Grid Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Featured Builder Card (5 cols) */}
+
           {featuredBuilder && (
             <div className="lg:col-span-5 flex">
               <Link
@@ -51,7 +49,7 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                 className="group w-full surface-card border border-tsl-dark-grey hover:border-tsl-blue/50 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md"
               >
                 <div className="space-y-6">
-                  {/* Image with Tag */}
+
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface-elevated border border-tsl-dark-grey/50">
                     <Image
                       src={featuredBuilder.avatarUrl}
@@ -68,7 +66,6 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                     </div>
                   </div>
 
-                  {/* Identity & Location */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="flex items-center space-x-1 text-xs font-mono text-tsl-grey">
@@ -88,12 +85,10 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                     </p>
                   </div>
 
-                  {/* Bio */}
                   <p className="text-sm font-sans text-tsl-white-soft/85 leading-relaxed line-clamp-3">
                     {featuredBuilder.bio}
                   </p>
 
-                  {/* Skills tags */}
                   {featuredBuilder.skills && featuredBuilder.skills.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {featuredBuilder.skills.map((skill) => (
@@ -108,7 +103,6 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                   )}
                 </div>
 
-                {/* Footer Action */}
                 <div className="pt-6 mt-8 border-t border-tsl-dark-grey/50 flex items-center justify-between text-xs font-mono text-tsl-white font-semibold">
                   <span className="uppercase tracking-wider">VIEW PROFILE &amp; JOURNEY</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 text-tsl-blue" />
@@ -117,7 +111,6 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
             </div>
           )}
 
-          {/* Other Builders Grid (7 cols) */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
             {otherBuilders.map((builder) => (
               <Link
@@ -126,7 +119,7 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                 className="group surface-card border border-tsl-dark-grey hover:border-tsl-blue/50 transition-all duration-300 p-6 flex flex-col justify-between shadow-sm hover:shadow-md"
               >
                 <div className="space-y-4">
-                  {/* Avatar & Location Row */}
+
                   <div className="flex items-start justify-between">
                     <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey bg-tsl-surface-elevated">
                       <Image
@@ -149,7 +142,6 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                     </div>
                   </div>
 
-                  {/* Name & Startup */}
                   <div className="space-y-1">
                     <h3 className="font-display text-lg font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                       {builder.displayName}
@@ -159,13 +151,11 @@ export default function BuildersToWatch({ builders }: BuildersToWatchProps) {
                     </p>
                   </div>
 
-                  {/* Bio */}
                   <p className="text-xs font-sans text-tsl-white-soft/85 leading-relaxed line-clamp-2">
                     {builder.bio}
                   </p>
                 </div>
 
-                {/* Footer Action */}
                 <div className="pt-4 mt-6 border-t border-tsl-dark-grey/50 flex items-center justify-between text-[11px] font-mono text-tsl-grey font-semibold group-hover:text-tsl-blue">
                   <span>VIEW PROFILE</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

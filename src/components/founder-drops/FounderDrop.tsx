@@ -13,14 +13,13 @@ export default function FounderDrop() {
   return (
     <section className="pt-36 sm:pt-48 lg:pt-56 pb-24 sm:pb-32 bg-tsl-black-soft border-y border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             RAW UNFILTERED REELS
           </span>
         </div>
 
-        {/* Section Title Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 space-y-4 sm:space-y-0">
           <div>
             <h2 className="heading-section text-tsl-white flex items-center space-x-3">
@@ -38,9 +37,8 @@ export default function FounderDrop() {
           </Link>
         </div>
 
-        {/* Short-form Video Object Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-tsl-black border border-tsl-dark-grey p-6 sm:p-10 relative">
-          {/* Media Player Column */}
+
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] bg-tsl-surface border border-tsl-dark-grey overflow-hidden group">
             <Image
               src={drop.videoThumbnailUrl}
@@ -51,7 +49,6 @@ export default function FounderDrop() {
             />
             <div className="absolute inset-0 bg-tsl-black/40 group-hover:bg-tsl-black/20 transition-all duration-300" />
 
-            {/* Play Trigger Badge */}
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
@@ -63,14 +60,12 @@ export default function FounderDrop() {
               </div>
             </button>
 
-            {/* Duration Tag */}
             <div className="absolute bottom-4 left-4 flex items-center space-x-2 bg-tsl-black/80 backdrop-blur-md px-3 py-1 border border-tsl-dark-grey text-xs font-mono text-tsl-white">
               <Volume2 className="w-3.5 h-3.5 text-tsl-blue" />
               <span>{drop.duration} AUDIO / VIDEO DROP</span>
             </div>
           </div>
 
-          {/* Quote & Founder Meta Column */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6 lg:pl-6">
             <div className="space-y-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-[10px] font-mono text-tsl-blue uppercase tracking-widest">
@@ -86,7 +81,6 @@ export default function FounderDrop() {
               </p>
             </div>
 
-            {/* Founder Identity */}
             <div className="pt-6 border-t border-tsl-dark-grey/60 flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-tsl-dark-grey">

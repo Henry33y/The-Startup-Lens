@@ -24,13 +24,12 @@ export default function AboutScrollProgress() {
 
   return (
     <>
-      {/* Scroll Progress Bar at very top of viewport */}
+
       <motion.div
         className="fixed top-0 left-0 right-0 h-[2px] bg-tsl-blue z-[100] origin-left pointer-events-none shadow-[0_0_8px_rgba(0,212,255,0.6)]"
         style={{ scaleX }}
       />
 
-      {/* Unobtrusive Mobile-Only Sticky CTA (appears after hero) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{

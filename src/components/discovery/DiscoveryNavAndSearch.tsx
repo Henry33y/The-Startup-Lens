@@ -35,7 +35,7 @@ export default function DiscoveryNavAndSearch({
   return (
     <section className="bg-tsl-black border-b border-tsl-dark-grey/50 sticky top-[68px] sm:top-[76px] z-30 backdrop-blur-md bg-tsl-black/95">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
-        {/* Editorial Category Navigation */}
+
         <nav
           aria-label="Discovery categories"
           className="flex items-center space-x-6 sm:space-x-8 overflow-x-auto no-scrollbar py-1"
@@ -55,7 +55,7 @@ export default function DiscoveryNavAndSearch({
                 aria-pressed={isActive}
               >
                 <span>{cat.label}</span>
-                {/* Active Cyan Underline indicator */}
+
                 <span
                   className={`absolute bottom-0 left-0 w-full h-[2px] bg-tsl-blue transition-all duration-300 origin-left ${
                     isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-60"
@@ -66,7 +66,6 @@ export default function DiscoveryNavAndSearch({
           })}
         </nav>
 
-        {/* Minimal Search Input */}
         <div className="relative w-full md:w-80 lg:w-96">
           <div className="relative flex items-center">
             <Search className="absolute left-3.5 w-4 h-4 text-tsl-grey pointer-events-none" />

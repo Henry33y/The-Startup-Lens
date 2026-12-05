@@ -6,14 +6,13 @@ import Image from "next/image";
 export default function LensSection() {
   return (
     <section className="py-24 sm:py-32 lg:py-36 bg-tsl-black border-b border-tsl-dark-grey/40 relative overflow-hidden">
-      {/* Background Soft Ambient Light */}
+
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-tsl-blue/[0.05] rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 relative z-10">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Editorial Explanation (7 cols) */}
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,7 +40,6 @@ export default function LensSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: TSL Logo Brandmark Image (5 cols) */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Mail, MessageSquare, CheckCircle2, ArrowRight, Sparkles, MapPin } from "lucide-react";
+import { CheckCircle2, ArrowRight, MapPin } from "lucide-react";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -18,7 +18,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24 px-6 sm:px-10">
       <div className="max-w-4xl mx-auto space-y-12">
-        {/* Header */}
+
         <div className="space-y-4 max-w-2xl">
           <div className="flex items-center space-x-3">
             <span className="w-8 h-[2px] bg-tsl-blue" />
@@ -35,7 +35,7 @@ export default function ContactPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Direct Info */}
+
           <div className="lg:col-span-5 space-y-6">
             <div className="surface-card p-6 sm:p-8 space-y-6 border border-tsl-dark-grey">
               <div className="space-y-2">
@@ -76,7 +76,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
             {submitted ? (
               <div className="surface-card p-8 sm:p-10 border border-tsl-blue text-center space-y-6 bg-tsl-surface/60">

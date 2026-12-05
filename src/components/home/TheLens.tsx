@@ -14,14 +14,13 @@ export default function TheLens() {
   return (
     <section className="pt-16 sm:pt-20 lg:pt-24 pb-28 sm:pb-36 lg:pb-44 bg-tsl-black relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Centered Section Heading */}
+
         <div className="w-full flex justify-center mb-8 sm:mb-12 pb-2">
           <span className="font-mono text-base sm:text-lg uppercase tracking-widest text-tsl-white font-semibold border-b-2 border-tsl-white pb-1 inline-block">
             THE LENS
           </span>
         </div>
 
-        {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 space-y-4 sm:space-y-0">
           <div>
             <h2 className="heading-section text-tsl-white">WHAT YOU&apos;LL DISCOVER HERE</h2>
@@ -35,9 +34,8 @@ export default function TheLens() {
           </Link>
         </div>
 
-        {/* The Lens Combined Layout: Dominant Story + Supporting Founder Drop */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Dominant Featured Story (8 cols on desktop) */}
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -45,7 +43,7 @@ export default function TheLens() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-8 group bg-tsl-black-soft border border-tsl-dark-grey overflow-hidden hover:border-tsl-blue/40 transition-all duration-500"
           >
-            {/* Story Image */}
+
             <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
               <Image
                 src={story.coverImageUrl}
@@ -72,7 +70,6 @@ export default function TheLens() {
               </div>
             </div>
 
-            {/* Story Text & Action */}
             <div className="p-6 sm:p-8 space-y-4">
               <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-tsl-white leading-snug group-hover:text-tsl-blue transition-colors duration-300">
                 {story.title}
@@ -109,7 +106,6 @@ export default function TheLens() {
             </div>
           </motion.div>
 
-          {/* Supporting Founder Drop (4 cols on desktop) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -135,7 +131,6 @@ export default function TheLens() {
               </p>
             </div>
 
-            {/* Founder Info & Quick Listen */}
             <div className="pt-4 border-t border-tsl-dark-grey/60 flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden border border-tsl-dark-grey">
