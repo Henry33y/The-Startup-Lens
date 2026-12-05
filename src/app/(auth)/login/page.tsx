@@ -116,7 +116,6 @@ export default function LoginPage() {
   return (
     <AuthSplitLayout mode="login">
       <div className="space-y-6">
-        {/* Header */}
         <div className="space-y-2">
           <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-900">
             WELCOME BACK
@@ -126,7 +125,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* Error Feedback Banner */}
         {error && (
           <div className="p-3.5 rounded-xl bg-red-50 border border-red-200/80 flex items-start space-x-2.5 text-xs text-red-600 font-sans">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
@@ -134,7 +132,6 @@ export default function LoginPage() {
           </div>
         )}
 
-        {/* Reset Feedback Banner */}
         {resetSent && (
           <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-start space-x-2.5 text-xs text-emerald-700 font-sans">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
@@ -142,9 +139,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        {/* Form */}
         <form onSubmit={handleLogin} className="space-y-4">
-          {/* Email Field */}
           <div className="space-y-1.5">
             <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
               EMAIL ADDRESS
@@ -159,7 +154,6 @@ export default function LoginPage() {
             />
           </div>
 
-          {/* Password Field */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
@@ -193,7 +187,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Remember Me Checkbox */}
           <div className="flex items-center space-x-2 pt-1">
             <input
               type="checkbox"
@@ -207,14 +200,11 @@ export default function LoginPage() {
             </label>
           </div>
 
-          {/* Primary Submit Button */}
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group relative w-full py-3.5 bg-slate-900 text-white font-display font-bold text-xs uppercase tracking-widest rounded-xl overflow-hidden transition-all duration-300 flex items-center justify-center space-x-2 shadow-sm hover:shadow-[0_0_25px_rgba(2,132,199,0.35)] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+            className="group relative mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#00D4FF] hover:text-[#0A0A0A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {/* Horizontal sweep accent layer (distinct from Join the Lens vertical bottom slide) */}
-            <span className="absolute inset-0 bg-gradient-to-r from-[#0284C7] to-[#0369a1] transition-transform duration-500 ease-out -translate-x-full group-hover:translate-x-0 pointer-events-none" />
 
             {loading ? (
               <span className="relative z-10 flex items-center justify-center space-x-2">
@@ -230,22 +220,20 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="relative flex items-center justify-center my-4">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-slate-200" />
           </div>
-          <span className="relative px-3 bg-white text-[10px] font-mono uppercase tracking-widest text-slate-400">
+          <span className="relative bg-[#F4F0E6] px-3 text-[10px] font-mono uppercase tracking-widest text-slate-400">
             OR
           </span>
         </div>
 
-        {/* Google Social Auth */}
         <button
           type="button"
           onClick={handleGoogleSignIn}
           disabled={loading || googleLoading}
-          className="group w-full py-3 px-4 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl text-xs font-mono uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-3 active:scale-[0.99] shadow-sm hover:shadow disabled:opacity-60"
+          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-black/15 px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-800 transition-colors duration-200 hover:border-black/30 hover:bg-black/5 active:scale-[0.99] disabled:opacity-60"
         >
           {googleLoading ? (
             <>
@@ -260,7 +248,6 @@ export default function LoginPage() {
           )}
         </button>
 
-        {/* Switcher Link */}
         <div className="text-center pt-2">
           <span className="text-xs text-slate-500 font-sans">Need an account? </span>
           <Link
