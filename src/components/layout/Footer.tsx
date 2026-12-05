@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import Logo from "@/components/shared/Logo";
 import { CheckCircle2 } from "lucide-react";
 
-import { cn } from "@/lib/utils";
-
 const FOOTER_COLUMNS = [
   {
     title: "EXPLORE",
@@ -42,6 +40,7 @@ const FOOTER_COLUMNS = [
 
 export default function Footer() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -56,9 +55,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="pt-16 pb-12 transition-colors bg-tsl-black border-t border-tsl-dark-grey/60 text-tsl-white">
+    <footer className="border-t border-tsl-dark-grey/60 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Compact Footer Newsletter Section */}
         <div className="pb-12 mb-12 border-b border-tsl-dark-grey/50 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-1 max-w-md">
             <div className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white">
@@ -97,11 +95,9 @@ export default function Footer() {
           )}
         </div>
 
-        {/* Main Footer Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-tsl-dark-grey/40">
-          {/* Brand & Manifesto Column */}
           <div className="md:col-span-5 space-y-6">
-            <Logo variant="dark" size="lg" />
+            <Logo variant={isHome ? "light" : "dark"} size="lg" />
             <p className="text-tsl-grey text-sm max-w-md leading-relaxed font-sans">
               The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
             </p>
@@ -112,7 +108,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation Columns */}
           <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="space-y-4">
@@ -136,7 +131,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar & Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-tsl-grey space-y-4 sm:space-y-0">
           <p suppressHydrationWarning>© {new Date().getFullYear()} The Startup Lens. Built for African Builders.</p>
           <div className="flex items-center space-x-6">

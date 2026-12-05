@@ -19,6 +19,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,13 +38,13 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center",
         isScrolled
-          ? "h-[68px] sm:h-[72px] bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm"
+          ? "h-[68px] sm:h-[72px] bg-tsl-black/90 backdrop-blur-md border-b border-tsl-dark-grey/70 shadow-sm"
           : "h-[80px] sm:h-[88px] bg-transparent"
       )}
     >
       <nav className="w-full max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between">
         {/* Brand Logo - Enlarged while strictly maintaining header height */}
-        <Logo variant="dark" size="header" />
+        <Logo variant={isHome ? "light" : "dark"} size="header" />
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-8 lg:gap-10">
@@ -107,7 +108,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[68px] bg-white/98 backdrop-blur-xl z-40 flex flex-col justify-between px-6 py-10 border-t border-slate-200 transition-all duration-300">
+        <div className="md:hidden fixed inset-0 top-[68px] bg-tsl-black/98 backdrop-blur-xl z-40 flex flex-col justify-between px-6 py-10 border-t border-tsl-dark-grey transition-all duration-300">
           <div className="flex flex-col gap-6">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;

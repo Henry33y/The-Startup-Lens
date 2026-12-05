@@ -1,47 +1,35 @@
-import Hero from "@/components/hero/Hero";
-import BrandStatement from "@/components/brand/BrandStatement";
-import TheLens from "@/components/home/TheLens";
-import OnTheRadar from "@/components/home/OnTheRadar";
-import BeforeTheSuccessStory from "@/components/home/BeforeTheSuccessStory";
-import AfricaBuilding from "@/components/ecosystem/AfricaBuilding";
-import JoinTheLens from "@/components/cta/JoinTheLens";
-
-function SectionDivider() {
-  return (
-    <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 py-8 sm:py-12 flex items-center justify-center pointer-events-none">
-      <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-tsl-dark-grey/70 to-transparent relative">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-tsl-black border border-tsl-blue/50 rotate-45" />
-      </div>
-    </div>
-  );
-}
+import LandingHero from "@/components/landing/hero/LandingHero";
+import ContinentLensSection from "@/components/landing/continent/section/ContinentLensSection";
+import HubProof from "@/components/landing/proof/section/HubProof";
+import ManifestoSection from "@/components/landing/manifesto/section/ManifestoSection";
+import LensesSection from "@/components/landing/lenses/section/LensesSection";
+import InsideSection from "@/components/landing/inside/section/InsideSection";
+import ProductShowcase from "@/components/landing/product/section/ProductShowcase";
+import ProcessSection from "@/components/landing/process/section/ProcessSection";
+import VoicesSection from "@/components/landing/voices/section/VoicesSection";
+import MomentumSection from "@/components/landing/momentum/section/MomentumSection";
+import PathsSection from "@/components/landing/paths/section/PathsSection";
+import JournalSection from "@/components/landing/journal/section/JournalSection";
+import FaqSection from "@/components/landing/faq/section/FaqSection";
+import ClosingSection from "@/components/landing/closing/ClosingSection";
 
 export default function MarketingHomePage() {
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white">
-      {/* 1. HERO */}
-      <Hero />
-
-      {/* 2. POSITIONING */}
-      <BrandStatement />
-
-      {/* 3. THE LENS (Featured Story + Supporting Founder Drop) */}
-      <TheLens />
-
-      {/* 4. ON THE RADAR (Curated Builders & Startups Preview with Toggle) */}
-      <OnTheRadar />
-
-      {/* 5. BEFORE THE SUCCESS STORY (Compact Visual Timeline) */}
-      <BeforeTheSuccessStory />
-
-      {/* 6. AFRICA IS BUILDING (Continental Momentum & Discovery CTA) */}
-      <AfricaBuilding />
-
-      {/* Spacing & Accent Transition before Final Conversion */}
-      <SectionDivider />
-
-      {/* 7. JOIN THE LENS (Primary Conversion Moment) */}
-      <JoinTheLens />
+    <main id="top" className="lens-theme-dark bg-tsl-black text-tsl-white">
+      <LandingHero />
+      <ContinentLensSection />
+      <HubProof />
+      <ManifestoSection />
+      <LensesSection />
+      <InsideSection />
+      <ProductShowcase />
+      <ProcessSection />
+      <VoicesSection />
+      <MomentumSection />
+      <PathsSection />
+      <JournalSection />
+      <FaqSection />
+      <ClosingSection />
     </main>
   );
 }
