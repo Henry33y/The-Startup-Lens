@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import HighlightText from "@/components/landing/shared/highlight/HighlightText";
+import HighlightText from "@/components/shared/highlight/HighlightText";
 import { INSIDE_FEATURES } from "@/components/landing/inside/data/features";
 import InsideCard from "@/components/landing/inside/cards/components/InsideCard";
 import { useInsideRail } from "@/components/landing/inside/state/useInsideRail";

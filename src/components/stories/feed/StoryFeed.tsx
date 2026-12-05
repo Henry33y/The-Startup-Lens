@@ -1,0 +1,138 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Story, StoryCategory } from "@/types";
+import StoryCard from "@/components/stories/cards/StoryCard";
+import {
+  CATEGORY_TABS,
+  type FilterCategory,
+} from "@/components/stories/feed/data/categories";
+
+interface StoryFeedProps {
+  stories: Story[];
+}
+
+const ACTIVE_PILL_ID = "stories-active-filter";
+const FILTER_TRANSITION_SECONDS = 0.28;
+const FILTER_OFFSET_PX = 14;
+const PILL_SPRING = { type: "spring", stiffness: 420, damping: 38 } as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+export default function StoryFeed({ stories }: StoryFeedProps) {
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>("all");
+
+  const filteredStories = useMemo(() => {
+    if (activeCategory === "all") return stories;
+    return stories.filter(
+      (story) => story.category === (activeCategory as StoryCategory)
+    );
+  }, [stories, activeCategory]);
+
+  return (
+    <section className="relative pb-24 sm:pb-32">
+      <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="border-b border-tsl-dark-grey/60 pb-8">
+          <nav
+            aria-label="Story Categories"
+            className="no-scrollbar -mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0"
+          >
+            <div className="flex w-max items-center gap-2">
+              {CATEGORY_TABS.map((tab) => {
+                const isActive = activeCategory === tab.id;
+
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveCategory(tab.id)}
+                    className={`relative rounded-full px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      isActive
+                        ? "text-tsl-black"
+                        : "text-tsl-grey hover:bg-white/[0.04] hover:text-tsl-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId={ACTIVE_PILL_ID}
+                        transition={PILL_SPRING}
+                        className="absolute inset-0 rounded-full bg-tsl-blue"
+                      />
+                    )}
+                    <span className="relative">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+                Archive
+              </p>
+              <h2 className="mt-2 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
+                Latest stories
+              </h2>
+            </div>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+              Showing {filteredStories.length}{" "}
+              {filteredStories.length === 1 ? "story" : "stories"}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: FILTER_OFFSET_PX }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -FILTER_OFFSET_PX }}
+              transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
+            >
+          {filteredStories.length === 0 ? (
+            <div className="rounded-[28px] bg-[#0B0B0B] p-10 text-center">
+              <p className="font-display text-xl font-bold uppercase text-tsl-white">
+                No stories in this category yet
+              </p>
+              <p className="mt-2 font-inter text-sm text-tsl-grey">
+                Check back soon as we document more builders across the
+                continent.
+              </p>
+            </div>
+          ) : activeCategory === "all" ? (
+            <div className="space-y-8 sm:space-y-10">
+              {filteredStories.length >= 2 && (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
+                  <StoryCard story={filteredStories[0]} priority />
+                  <StoryCard story={filteredStories[1]} />
+                </div>
+              )}
+
+              {filteredStories.length >= 3 && (
+                <StoryCard story={filteredStories[2]} variant="wide" />
+              )}
+
+              {filteredStories.length > 3 && (
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
+                  {filteredStories.slice(3).map((story) => (
+                    <StoryCard key={story.id} story={story} />
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
+              {filteredStories.map((story) => (
+                <StoryCard key={story.id} story={story} />
+              ))}
+            </div>
+          )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}

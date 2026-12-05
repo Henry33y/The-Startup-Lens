@@ -1,5 +1,5 @@
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import PathCard from "@/components/landing/paths/components/PathCard";
 import { PATHS } from "@/components/landing/paths/data/paths";
 

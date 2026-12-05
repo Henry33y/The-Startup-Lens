@@ -1,4 +1,4 @@
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import {
   MANIFESTO_DESCRIPTION,
   MANIFESTO_EYEBROW,

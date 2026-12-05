@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import JournalCard from "@/components/landing/journal/components/JournalCard";
 import { DEMO_STORIES } from "@/data/demo/stories";
 

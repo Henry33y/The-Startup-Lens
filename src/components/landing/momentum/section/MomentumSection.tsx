@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import { MOMENTUM_HUBS } from "@/components/landing/momentum/data/momentum-hubs";
 
 const HUB_STAGGER_SECONDS = 0.07;

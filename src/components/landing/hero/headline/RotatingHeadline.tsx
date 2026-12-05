@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import HighlightText from "@/components/landing/shared/highlight/HighlightText";
+import HighlightText from "@/components/shared/highlight/HighlightText";
 import {
   HERO_MESSAGES,
   MESSAGE_INTERVAL_MS,

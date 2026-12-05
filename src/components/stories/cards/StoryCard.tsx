@@ -1,0 +1,120 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Clock } from "lucide-react";
+import { Story } from "@/types";
+
+interface StoryCardProps {
+  story: Story;
+  variant?: "standard" | "wide";
+  priority?: boolean;
+}
+
+export default function StoryCard({
+  story,
+  variant = "standard",
+  priority = false,
+}: StoryCardProps) {
+  if (variant === "wide") {
+    return (
+      <Link
+        href={`/stories/${story.slug}`}
+        className="group grid overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-transform duration-500 ease-out hover:-translate-y-1 md:grid-cols-12"
+      >
+        <div className="relative min-h-[260px] overflow-hidden bg-tsl-surface md:col-span-6 sm:min-h-[320px]">
+          <Image
+            src={story.coverImageUrl}
+            alt={story.title}
+            fill
+            priority={priority}
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <span className="absolute left-4 top-4 bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
+            {story.category}
+          </span>
+        </div>
+
+        <div className="flex flex-col justify-between gap-8 p-6 md:col-span-6 sm:p-8 lg:p-10">
+          <div>
+            <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+              <span className="flex items-center gap-1.5 text-tsl-blue">
+                <Clock className="h-3 w-3" />
+                {story.readingTime} min read
+              </span>
+              <span className="text-tsl-grey/40">/</span>
+              <span>{story.author.name}</span>
+            </div>
+
+            <h3 className="mt-4 font-display text-xl font-bold uppercase leading-[1.12] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue sm:text-2xl lg:text-3xl">
+              {story.title}
+            </h3>
+
+            <p className="mt-4 line-clamp-3 font-inter text-sm leading-relaxed text-tsl-white-soft/75 sm:text-base">
+              {story.excerpt}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+              {story.author.role}
+            </span>
+            <span className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors group-hover:text-tsl-white">
+              Read story
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
+  return (
+    <Link
+      href={`/stories/${story.slug}`}
+      className="group flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-transform duration-500 ease-out hover:-translate-y-1"
+    >
+      <div>
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <Image
+            src={story.coverImageUrl}
+            alt={story.title}
+            fill
+            priority={priority}
+            unoptimized
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <span className="absolute left-4 top-4 bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
+            {story.category}
+          </span>
+        </div>
+
+        <div className="space-y-3 p-6 sm:p-7">
+          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <Clock className="h-3 w-3 text-tsl-blue" />
+            {story.readingTime} min read
+          </div>
+
+          <h3 className="font-display text-lg font-bold uppercase leading-snug tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue sm:text-xl lg:text-2xl">
+            {story.title}
+          </h3>
+
+          <p className="line-clamp-3 font-inter text-xs leading-relaxed text-tsl-white-soft/75 sm:text-sm">
+            {story.excerpt}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 px-6 pb-6 sm:px-7 sm:pb-7">
+        <span className="truncate text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+          {story.author.name}
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors group-hover:text-tsl-white">
+          Read
+          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </div>
+    </Link>
+  );
+}

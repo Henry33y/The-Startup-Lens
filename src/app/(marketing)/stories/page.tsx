@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { DEMO_STORIES } from "@/data/demo/stories";
-import StoriesHero from "@/components/stories/StoriesHero";
-import FeaturedStory from "@/components/stories/FeaturedStory";
-import StoryFeed from "@/components/stories/StoryFeed";
-import StoriesJoinCTA from "@/components/stories/StoriesJoinCTA";
+import StoriesMasthead from "@/components/stories/hero/StoriesMasthead";
+import FeaturedStory from "@/components/stories/featured/FeaturedStory";
+import StoryFeed from "@/components/stories/feed/StoryFeed";
+import StoriesCTA from "@/components/stories/cta/StoriesCTA";
 
 export const metadata: Metadata = {
   title: "Stories from the Build | The Startup Lens",
@@ -36,22 +36,15 @@ export const metadata: Metadata = {
 };
 
 export default function StoriesListingPage() {
-  const featuredStory = DEMO_STORIES.find((s) => s.featured) || DEMO_STORIES[0];
-  const latestStories = DEMO_STORIES.filter((s) => s.id !== featuredStory.id);
+  const featuredStory = DEMO_STORIES.find((story) => story.featured) || DEMO_STORIES[0];
+  const latestStories = DEMO_STORIES.filter((story) => story.id !== featuredStory.id);
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white">
-      {/* 1. HERO */}
-      <StoriesHero />
-
-      {/* 2. FEATURED STORY (Magazine Centerpiece) */}
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <StoriesMasthead />
       <FeaturedStory story={featuredStory} />
-
-      {/* 3 & 4. STORY CATEGORIES & LATEST STORIES (Varied Editorial Grid) */}
       <StoryFeed stories={latestStories} />
-
-      {/* 5. JOIN THE LENS CTA */}
-      <StoriesJoinCTA />
+      <StoriesCTA />
     </main>
   );
 }

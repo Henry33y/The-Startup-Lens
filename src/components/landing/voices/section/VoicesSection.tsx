@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import VoiceCard from "@/components/landing/voices/components/VoiceCard";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 

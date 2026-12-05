@@ -1,4 +1,4 @@
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import ShowcaseCopy from "@/components/landing/product/shared/ShowcaseCopy";
 import BuilderProfileMockup from "@/components/landing/product/builder/components/BuilderProfileMockup";
 import DiscoveryMockup from "@/components/landing/product/discovery/components/DiscoveryMockup";

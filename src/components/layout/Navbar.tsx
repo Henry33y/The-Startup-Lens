@@ -19,7 +19,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isDarkPage = pathname === "/" || pathname.startsWith("/stories");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,7 +47,7 @@ export default function Navbar() {
     >
       <nav className="w-full max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between">
         {/* Brand Logo - Enlarged while strictly maintaining header height */}
-        <Logo variant={isHome ? "light" : "dark"} size="header" />
+        <Logo variant={isDarkPage ? "light" : "dark"} size="header" />
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-8 lg:gap-10">

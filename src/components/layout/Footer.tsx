@@ -40,7 +40,7 @@ const FOOTER_COLUMNS = [
 
 export default function Footer() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isDarkPage = pathname === "/" || pathname.startsWith("/stories");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -97,7 +97,7 @@ export default function Footer() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-tsl-dark-grey/40">
           <div className="md:col-span-5 space-y-6">
-            <Logo variant={isHome ? "light" : "dark"} size="lg" />
+            <Logo variant={isDarkPage ? "light" : "dark"} size="lg" />
             <p className="text-tsl-grey text-sm max-w-md leading-relaxed font-sans">
               The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
             </p>

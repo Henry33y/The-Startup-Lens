@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import Reveal from "@/components/landing/shared/Reveal";
+import Reveal from "@/components/shared/motion/Reveal";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
-import HighlightText from "@/components/landing/shared/highlight/HighlightText";
+import HighlightText from "@/components/shared/highlight/HighlightText";
 import { PROCESS_STEPS } from "@/components/landing/process/data/process-steps";
 
 const STEP_INDEX_DIGITS = 2;
