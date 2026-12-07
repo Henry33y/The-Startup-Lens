@@ -48,14 +48,16 @@ export default async function BuildersPage({ searchParams }: BuildersPageProps) 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       <BuildersMasthead builders={DEMO_BUILDERS} />
-      <BuildersDirectory
-        builders={DEMO_BUILDERS}
-        initialFilters={{
-          query: firstValue(params.q),
-          stage: firstValue(params.stage),
-          country: firstValue(params.country),
-        }}
-      />
+      <div className="lens-section-light">
+        <BuildersDirectory
+          builders={DEMO_BUILDERS}
+          initialFilters={{
+            query: firstValue(params.q),
+            stage: firstValue(params.stage),
+            country: firstValue(params.country),
+          }}
+        />
+      </div>
       <BuildersCTA />
     </main>
   );

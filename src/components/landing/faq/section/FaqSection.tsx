@@ -6,7 +6,7 @@ import { FAQ_ITEMS } from "@/components/landing/faq/data/faq-items";
 
 export default function FaqSection() {
   return (
-    <section className="relative border-t border-tsl-dark-grey/60 py-24 sm:py-32">
+    <section className="lens-section-light relative border-t border-tsl-dark-grey py-24 sm:py-32">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">

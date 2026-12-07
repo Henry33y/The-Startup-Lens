@@ -26,7 +26,7 @@ export default function VentureSummary({
         {(problem !== "" || solution !== "") && (
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {problem !== "" && (
-              <div className="rounded-[24px] bg-[#0B0B0B] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-8">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
                   The friction
                 </p>
@@ -37,7 +37,7 @@ export default function VentureSummary({
             )}
 
             {solution !== "" && (
-              <div className="rounded-[24px] bg-[#0B0B0B] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-8">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-blue">
                   The build
                 </p>

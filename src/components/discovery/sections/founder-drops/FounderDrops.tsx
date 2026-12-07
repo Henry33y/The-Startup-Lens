@@ -33,7 +33,7 @@ export default function FounderDrops({ drops }: FounderDropsProps) {
               href={`/founder-drops/${drop.slug}`}
               className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-tsl-surface transition-colors duration-300 hover:bg-tsl-surface-elevated"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0B0B]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface-elevated">
                 <Image
                   src={drop.videoThumbnailUrl}
                   alt={drop.title}
@@ -69,7 +69,7 @@ export default function FounderDrops({ drops }: FounderDropsProps) {
                 </p>
 
                 <div className="mt-auto flex items-center gap-3 pt-6">
-                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-[#0B0B0B]">
+                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-tsl-surface-elevated">
                     <Image
                       src={drop.avatarUrl}
                       alt={drop.founderName}

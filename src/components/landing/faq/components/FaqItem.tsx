@@ -18,7 +18,7 @@ export default function FaqItem({ item }: FaqItemProps) {
   const buttonId = useId();
 
   return (
-    <div className="border-b border-white/[0.08]">
+    <div className="border-b border-tsl-dark-grey">
       <button
         type="button"
         id={buttonId}
@@ -31,7 +31,7 @@ export default function FaqItem({ item }: FaqItemProps) {
           {item.question}
         </span>
         <span
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-tsl-grey transition-all duration-300 group-hover:border-tsl-blue/40 group-hover:text-tsl-blue ${
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-tsl-dark-grey text-tsl-grey transition-all duration-300 group-hover:border-tsl-blue/40 group-hover:text-tsl-blue ${
             isOpen
               ? "rotate-45 border-tsl-blue/40 text-tsl-blue"
               : ""

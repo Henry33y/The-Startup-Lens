@@ -109,8 +109,9 @@ export default function ContactPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono uppercase text-tsl-grey">YOUR NAME</label>
+                    <label htmlFor="contact-name" className="text-xs font-mono uppercase text-tsl-grey">YOUR NAME</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={name}
@@ -121,8 +122,9 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono uppercase text-tsl-grey">EMAIL ADDRESS</label>
+                    <label htmlFor="contact-email" className="text-xs font-mono uppercase text-tsl-grey">EMAIL ADDRESS</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={email}
@@ -133,8 +135,9 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono uppercase text-tsl-grey">MESSAGE</label>
+                    <label htmlFor="contact-message" className="text-xs font-mono uppercase text-tsl-grey">MESSAGE</label>
                     <textarea
+                      id="contact-message"
                       required
                       rows={5}
                       value={message}

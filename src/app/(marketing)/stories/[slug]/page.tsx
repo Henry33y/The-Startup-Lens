@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, Share2 } from "lucide-react";
@@ -7,6 +8,36 @@ import ReadingProgress from "@/components/stories/detail/progress/ReadingProgres
 
 interface StoryDetailPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: StoryDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const story =
+    DEMO_STORIES.find((item) => item.slug === slug) || DEMO_STORIES[0];
+  const title = `${story.title} | The Startup Lens`;
+
+  return {
+    title,
+    description: story.excerpt,
+    openGraph: {
+      title,
+      description: story.excerpt,
+      url: `https://thestartuplens.com/stories/${story.slug}`,
+      siteName: "The Startup Lens",
+      type: "article",
+      images: story.coverImageUrl
+        ? [{ url: story.coverImageUrl, alt: story.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: story.excerpt,
+      images: story.coverImageUrl ? [story.coverImageUrl] : undefined,
+    },
+  };
 }
 
 const DATE_FORMAT: Intl.DateTimeFormatOptions = {
@@ -23,8 +54,31 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
     DATE_FORMAT
   );
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: story.title,
+    description: story.excerpt,
+    image: story.coverImageUrl,
+    datePublished: story.createdAt,
+    dateModified: story.updatedAt || story.createdAt,
+    author: {
+      "@type": "Person",
+      name: story.author.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "The Startup Lens",
+      url: "https://thestartuplens.com",
+    },
+  };
+
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <ReadingProgress />
 
       <div className="mx-auto w-full max-w-container px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-40 lg:px-16 xl:px-20">

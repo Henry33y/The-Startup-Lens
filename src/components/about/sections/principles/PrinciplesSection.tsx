@@ -44,7 +44,7 @@ export default function PrinciplesSection() {
               delay={index * REVEAL_DELAY_SECONDS}
               className="h-full"
             >
-              <div className="group flex h-full flex-col rounded-[28px] bg-[#0B0B0B] p-7 transition-colors duration-300 hover:bg-[#111] sm:p-8">
+              <div className="group flex h-full flex-col rounded-[28px] bg-tsl-surface-elevated p-7 transition-colors duration-300 hover:bg-[#111] sm:p-8">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-tsl-blue">
                     {principle.number}

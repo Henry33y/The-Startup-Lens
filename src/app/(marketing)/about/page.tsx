@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import AboutMasthead from "@/components/about/hero/AboutMasthead";
 import ProblemStatement from "@/components/about/sections/problem/ProblemStatement";
 import IdentitySection from "@/components/about/sections/identity/IdentitySection";
-import WhatWereNot from "@/components/about/sections/not/WhatWereNot";
-import PrinciplesSection from "@/components/about/sections/principles/PrinciplesSection";
-import HowWeOperate from "@/components/about/sections/operate/HowWeOperate";
+import FounderSection from "@/components/about/sections/founder/FounderSection";
 import PlatformPillars from "@/components/about/sections/platform/PlatformPillars";
-import WhyAfrica from "@/components/about/sections/africa/WhyAfrica";
 import AboutCTA from "@/components/about/cta/AboutCTA";
 
 export const metadata: Metadata = {
@@ -43,13 +40,16 @@ export default function AboutPage() {
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       <AboutMasthead />
-      <ProblemStatement />
-      <IdentitySection />
-      <WhatWereNot />
-      <PrinciplesSection />
-      <HowWeOperate />
+      <div className="lens-section-light">
+        <ProblemStatement />
+      </div>
+      <div className="lens-section-blue">
+        <IdentitySection />
+      </div>
+      <div className="lens-section-light">
+        <FounderSection />
+      </div>
       <PlatformPillars />
-      <WhyAfrica />
       <AboutCTA />
     </main>
   );

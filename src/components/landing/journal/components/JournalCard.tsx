@@ -37,7 +37,7 @@ export default function JournalCard({ story }: JournalCardProps) {
         {story.excerpt}
       </p>
 
-      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3">
+      <div className="mt-4 flex items-center justify-between border-t border-tsl-dark-grey/70 pt-3">
         <span className="text-[10px] text-tsl-grey/70">
           {story.author.name}
         </span>

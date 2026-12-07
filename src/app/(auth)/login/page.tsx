@@ -59,7 +59,7 @@ export default function LoginPage() {
         // Smooth demo fallback for preview environments
         await new Promise((resolve) => setTimeout(resolve, 800));
       }
-      router.push("/discover");
+      router.push("/dashboard");
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code;
       if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
@@ -85,7 +85,7 @@ export default function LoginPage() {
       } else {
         await new Promise((resolve) => setTimeout(resolve, 800));
       }
-      router.push("/discover");
+      router.push("/dashboard");
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code;
       if (code !== "auth/popup-closed-by-user") {

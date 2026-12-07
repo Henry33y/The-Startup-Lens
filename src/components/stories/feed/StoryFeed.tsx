@@ -92,7 +92,7 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
               transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
             >
           {filteredStories.length === 0 ? (
-            <div className="rounded-[28px] bg-[#0B0B0B] p-10 text-center">
+            <div className="rounded-[28px] bg-tsl-surface-elevated p-10 text-center">
               <p className="font-display text-xl font-bold uppercase text-tsl-white">
                 No stories in this category yet
               </p>

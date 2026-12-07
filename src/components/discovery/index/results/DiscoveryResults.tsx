@@ -94,7 +94,7 @@ export default function DiscoveryResults({
       </div>
 
       {results.total === 0 ? (
-        <div className="mt-10 rounded-[28px] bg-[#0B0B0B] p-10 text-center sm:p-14">
+        <div className="mt-10 rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14">
           <p className="font-display text-xl font-bold uppercase text-tsl-white">
             Nothing under the lens for that
           </p>

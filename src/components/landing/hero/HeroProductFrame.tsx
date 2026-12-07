@@ -73,7 +73,7 @@ export default function HeroProductFrame() {
               </kbd>
             </button>
             <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue">
-              <span className="lens-blink h-1.5 w-1.5 rounded-full bg-tsl-blue" />
+              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Live
             </span>
             <div className="relative h-7 w-7 overflow-hidden rounded-full">
@@ -237,7 +237,7 @@ export default function HeroProductFrame() {
               <span className="text-[10px] uppercase tracking-[0.2em] text-white/25">
                 Builders to watch
               </span>
-              <span className="lens-blink h-1 w-1 rounded-full bg-tsl-blue" />
+              <span className="h-1 w-1 rounded-full bg-tsl-blue" />
             </div>
             <div className="mt-4 space-y-3">
               {radarBuilders.map((radarBuilder) => (

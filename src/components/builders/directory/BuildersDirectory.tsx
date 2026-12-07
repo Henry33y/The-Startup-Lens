@@ -92,7 +92,7 @@ export default function BuildersDirectory({
         </div>
 
         <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-3 rounded-2xl bg-[#0B0B0B] px-5 py-4 transition-colors duration-300 focus-within:bg-[#111]">
+          <div className="flex items-center gap-3 rounded-2xl bg-tsl-surface-elevated px-5 py-4 transition-colors duration-300 focus-within:bg-[#111]">
             <Search className="h-4 w-4 shrink-0 text-tsl-blue" />
             <input
               type="text"
@@ -185,7 +185,7 @@ export default function BuildersDirectory({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -FILTER_OFFSET_PX }}
                 transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
-                className="col-span-full rounded-[28px] bg-[#0B0B0B] p-10 text-center sm:p-14"
+                className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
                 <p className="font-display text-xl font-bold uppercase text-tsl-white">
                   No builders match your criteria

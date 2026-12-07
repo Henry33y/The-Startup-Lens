@@ -25,7 +25,7 @@ export default function DiscoveryCard({
   return (
     <Link
       href={entry.href}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-colors duration-300 hover:bg-[#111]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-tsl-surface-elevated transition-colors duration-300 hover:bg-[#111]"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface">
         <Image

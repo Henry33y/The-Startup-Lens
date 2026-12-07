@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, Sparkles, Building2, BookOpen } from "lucide-react";
+import { CheckCircle2, ArrowRight, Send, Building2, BookOpen } from "lucide-react";
 
 type SubmitType = "startup" | "story";
 
@@ -26,7 +26,7 @@ export default function SubmitPage() {
 
         <div className="space-y-4 text-center">
           <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue uppercase tracking-widest">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Send className="w-3.5 h-3.5" />
             <span>EDITORIAL DESK // DISPATCH</span>
           </div>
           <h1 className="heading-hero text-tsl-white">
@@ -94,10 +94,11 @@ export default function SubmitPage() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label className="text-xs font-mono uppercase text-tsl-grey">
+                <label htmlFor="submit-title" className="text-xs font-mono uppercase text-tsl-grey">
                   {type === "startup" ? "STARTUP NAME" : "STORY / ESSAY HEADLINE"}
                 </label>
                 <input
+                  id="submit-title"
                   type="text"
                   required
                   value={title}
@@ -109,10 +110,11 @@ export default function SubmitPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono uppercase text-tsl-grey">
+                  <label htmlFor="submit-name" className="text-xs font-mono uppercase text-tsl-grey">
                     YOUR NAME & ROLE
                   </label>
                   <input
+                    id="submit-name"
                     type="text"
                     required
                     value={name}
@@ -123,10 +125,11 @@ export default function SubmitPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-mono uppercase text-tsl-grey">
+                  <label htmlFor="submit-email" className="text-xs font-mono uppercase text-tsl-grey">
                     CONTACT EMAIL
                   </label>
                   <input
+                    id="submit-email"
                     type="email"
                     required
                     value={email}
@@ -138,10 +141,11 @@ export default function SubmitPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-mono uppercase text-tsl-grey">
+                <label htmlFor="submit-category" className="text-xs font-mono uppercase text-tsl-grey">
                   PRIMARY SECTOR
                 </label>
                 <select
+                  id="submit-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white focus:outline-none focus:border-tsl-blue font-sans"
@@ -157,10 +161,11 @@ export default function SubmitPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-mono uppercase text-tsl-grey">
+                <label htmlFor="submit-description" className="text-xs font-mono uppercase text-tsl-grey">
                   {type === "startup" ? "WHAT ARE YOU BUILDING & WHY?" : "SUMMARY OF THE STORY / LESSON"}
                 </label>
                 <textarea
+                  id="submit-description"
                   required
                   rows={4}
                   value={description}

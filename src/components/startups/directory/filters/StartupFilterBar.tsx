@@ -60,7 +60,7 @@ export default function StartupFilterBar({
   return (
     <div className="space-y-4">
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex h-14 items-center gap-3 rounded-2xl bg-[#0B0B0B] px-5 transition-colors duration-300 focus-within:bg-[#111] lg:col-span-6">
+        <div className="flex h-14 items-center gap-3 rounded-2xl bg-tsl-surface-elevated px-5 transition-colors duration-300 focus-within:bg-[#111] lg:col-span-6">
           <Search className="h-4 w-4 shrink-0 text-tsl-blue" />
           <input
             type="text"

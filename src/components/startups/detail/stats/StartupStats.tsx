@@ -9,7 +9,7 @@ export default function StartupStats({ stats }: StartupStatsProps) {
     <Reveal>
       <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-tsl-dark-grey/60 sm:grid-cols-3">
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-[#0B0B0B] p-6 sm:p-8">
+          <div key={stat.label} className="bg-tsl-surface-elevated p-6 sm:p-8">
             <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
               {stat.label}
             </dt>

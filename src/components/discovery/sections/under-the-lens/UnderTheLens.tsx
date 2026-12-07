@@ -96,7 +96,7 @@ export default function UnderTheLens({ builders }: UnderTheLensProps) {
 
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28 overflow-hidden rounded-[28px] bg-tsl-surface">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B0B0B]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface-elevated">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active.id}

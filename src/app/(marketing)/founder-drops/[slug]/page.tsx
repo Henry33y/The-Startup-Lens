@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,44 @@ import { DEMO_BUILDERS } from "@/data/demo/builders";
 
 interface FounderDropPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: FounderDropPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const drop =
+    DEMO_FOUNDER_DROPS.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
+    DEMO_FOUNDER_DROPS[0];
+
+  if (!drop) {
+    return {
+      title: "Founder Drop Not Found | The Startup Lens",
+    };
+  }
+
+  const title = `${drop.title} — ${drop.founderName} | The Startup Lens`;
+
+  return {
+    title,
+    description: drop.quote,
+    openGraph: {
+      title,
+      description: drop.quote,
+      url: `https://thestartuplens.com/founder-drops/${drop.slug}`,
+      siteName: "The Startup Lens",
+      type: "article",
+      images: drop.videoThumbnailUrl
+        ? [{ url: drop.videoThumbnailUrl, alt: drop.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: drop.quote,
+      images: drop.videoThumbnailUrl ? [drop.videoThumbnailUrl] : undefined,
+    },
+  };
 }
 
 export default async function FounderDropDetailPage({ params }: FounderDropPageProps) {
@@ -26,8 +65,30 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
 
   const relatedDrops = DEMO_FOUNDER_DROPS.filter((d) => d.id !== drop.id);
 
+  const videoSchema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: drop.title,
+    description: drop.quote,
+    thumbnailUrl: drop.videoThumbnailUrl,
+    uploadDate: drop.createdAt,
+    author: {
+      "@type": "Person",
+      name: drop.founderName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "The Startup Lens",
+      url: "https://thestartuplens.com",
+    },
+  };
+
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
+      />
       <div className="max-w-4xl mx-auto px-6 sm:px-10 space-y-12">
 
         <Link

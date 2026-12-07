@@ -1,0 +1,144 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Users, ChevronDown } from "lucide-react";
+import SectionHeading from "@/components/shared/section-heading/SectionHeading";
+import Reveal from "@/components/shared/motion/Reveal";
+
+const TEAM_ROLES = [
+  {
+    name: "Dennis Opoku Asiedu",
+    role: "Founder & Executive Producer",
+    focus: "Direction, AI & Engineering",
+  },
+  {
+    name: "Editorial & Research",
+    role: "Storytelling Desk",
+    focus: "Founder interviews & field notes",
+  },
+  {
+    name: "Production Crew",
+    role: "Documentary & Video",
+    focus: "Filming, editing & sound",
+  },
+  {
+    name: "Ecosystem & Partnerships",
+    role: "Community & Studio",
+    focus: "Events, hubs & brand campaigns",
+  },
+];
+
+export default function FounderSection() {
+  const [showTeam, setShowTeam] = useState(false);
+
+  return (
+    <section id="team" className="relative py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
+        <SectionHeading
+          eyebrow="Behind the lens"
+          title="Built by a builder, for builders."
+          description="Making Africa's early-stage work visible before the press releases."
+        />
+
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
+          {/* Creative Framed Founder Portrait */}
+          <Reveal className="lg:col-span-5">
+            <div className="relative mx-auto max-w-md">
+              <div className="absolute -left-3 -top-3 h-full w-full rounded-[28px] border-2 border-tsl-blue/40" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated shadow-xl">
+                <Image
+                  src="/two-men-producing-radio-show-at-home.jpg"
+                  alt="Dennis Opoku Asiedu — Founder of The Startup Lens"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 text-white">
+                  <span className="inline-block rounded-full bg-[#0284C7] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                    Founder
+                  </span>
+                  <p className="mt-2 font-display text-2xl font-bold uppercase tracking-tight">
+                    Dennis Opoku Asiedu
+                  </p>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-white/75">
+                    Software Engineer &amp; AI Researcher
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Concise Story + Interactive Team Reveal */}
+          <Reveal className="lg:col-span-7" delay={0.08}>
+            <div className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 sm:p-9">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-tsl-blue">
+                The Origin Story
+              </p>
+
+              <div className="mt-4 space-y-4 font-inter text-base leading-relaxed text-tsl-white-soft">
+                <p>
+                  Working across software engineering, AI research, and Ghana&apos;s
+                  tech ecosystem, Dennis Opoku Asiedu saw talented founders
+                  solving real problems with almost zero visibility.
+                </p>
+                <p>
+                  He launched The Startup Lens to document builders while the
+                  work is still raw &mdash; pairing documentary storytelling with
+                  a living discovery platform.
+                </p>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-tsl-surface-border pt-6">
+                <button
+                  type="button"
+                  onClick={() => setShowTeam((prev) => !prev)}
+                  aria-expanded={showTeam}
+                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                >
+                  <Users className="h-3.5 w-3.5" />
+                  <span>{showTeam ? "Hide TSL Team" : "Meet the TSL Team"}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      showTeam ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                <Link
+                  href="/submit"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-tsl-blue hover:underline"
+                >
+                  <span>Pitch a builder story</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              {showTeam && (
+                <div className="mt-6 grid gap-3 border-t border-tsl-surface-border pt-6 sm:grid-cols-2">
+                  {TEAM_ROLES.map((member) => (
+                    <div
+                      key={member.name}
+                      className="rounded-2xl border border-tsl-surface-border bg-tsl-surface p-4"
+                    >
+                      <p className="font-display text-sm font-bold uppercase tracking-tight text-tsl-white">
+                        {member.name}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-tsl-blue">
+                        {member.role}
+                      </p>
+                      <p className="mt-2 font-inter text-xs text-tsl-grey">
+                        {member.focus}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

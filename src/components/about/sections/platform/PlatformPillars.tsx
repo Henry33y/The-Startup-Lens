@@ -68,7 +68,7 @@ export default function PlatformPillars() {
                 delay={index * REVEAL_DELAY_SECONDS}
                 className="h-full"
               >
-                <div className="group flex h-full flex-col rounded-[24px] bg-[#0B0B0B] p-5 transition-colors duration-300 hover:bg-[#111] sm:p-6">
+                <div className="group flex h-full flex-col rounded-[24px] bg-tsl-surface-elevated p-5 transition-colors duration-300 hover:bg-[#111] sm:p-6">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.06] text-tsl-blue transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-tsl-black">
                     <Icon className="h-4 w-4" />
                   </span>

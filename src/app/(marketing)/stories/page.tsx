@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { DEMO_STORIES } from "@/data/demo/stories";
+import { getLatestYouTubeEpisodes } from "@/lib/youtube";
 import StoriesMasthead from "@/components/stories/hero/StoriesMasthead";
 import FeaturedStory from "@/components/stories/featured/FeaturedStory";
 import StoryFeed from "@/components/stories/feed/StoryFeed";
+import YouTubeEpisodes from "@/components/stories/youtube/YouTubeEpisodes";
 import StoriesCTA from "@/components/stories/cta/StoriesCTA";
 
 export const metadata: Metadata = {
@@ -35,15 +37,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StoriesListingPage() {
-  const featuredStory = DEMO_STORIES.find((story) => story.featured) || DEMO_STORIES[0];
-  const latestStories = DEMO_STORIES.filter((story) => story.id !== featuredStory.id);
+export default async function StoriesListingPage() {
+  const featuredStory =
+    DEMO_STORIES.find((story) => story.featured) || DEMO_STORIES[0];
+  const latestStories = DEMO_STORIES.filter(
+    (story) => story.id !== featuredStory.id
+  );
+  const episodes = await getLatestYouTubeEpisodes(3);
+  const channelId = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID?.trim();
+  const channelUrl = channelId
+    ? `https://www.youtube.com/channel/${channelId}`
+    : undefined;
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       <StoriesMasthead />
-      <FeaturedStory story={featuredStory} />
-      <StoryFeed stories={latestStories} />
+      <div className="lens-section-light">
+        <FeaturedStory story={featuredStory} />
+        <StoryFeed stories={latestStories} />
+        <YouTubeEpisodes episodes={episodes} channelUrl={channelUrl} />
+      </div>
       <StoriesCTA />
     </main>
   );

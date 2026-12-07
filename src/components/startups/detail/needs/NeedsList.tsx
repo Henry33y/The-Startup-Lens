@@ -8,7 +8,7 @@ interface NeedsListProps {
 export default function NeedsList({ startupName, needs }: NeedsListProps) {
   return (
     <Reveal>
-      <section className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-10">
+      <section className="rounded-[28px] bg-tsl-surface-elevated p-6 sm:p-10">
         <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
           <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           Open asks

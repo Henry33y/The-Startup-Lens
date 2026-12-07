@@ -56,10 +56,12 @@ export default async function StartupsPage({ searchParams }: StartupsPageProps) 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       <StartupsMasthead startups={STORY_STARTUPS} />
-      <StartupDirectory
-        startups={STORY_STARTUPS}
-        initialFilters={initialFilters}
-      />
+      <div className="lens-section-light">
+        <StartupDirectory
+          startups={STORY_STARTUPS}
+          initialFilters={initialFilters}
+        />
+      </div>
       <StartupsCTA />
     </main>
   );

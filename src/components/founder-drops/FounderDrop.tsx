@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, Volume2, ArrowUpRight, Sparkles } from "lucide-react";
+import { Play, Volume2, ArrowUpRight, Mic } from "lucide-react";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 
 export default function FounderDrop() {
@@ -24,7 +24,7 @@ export default function FounderDrop() {
           <div>
             <h2 className="heading-section text-tsl-white flex items-center space-x-3">
               <span>FOUNDER DROP</span>
-              <Sparkles className="w-6 h-6 text-tsl-blue animate-pulse" />
+              <Mic className="w-6 h-6 text-tsl-blue" />
             </h2>
           </div>
 

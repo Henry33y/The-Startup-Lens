@@ -70,10 +70,10 @@ export default function StartupDirectory({
                 Directory
               </p>
               <h2 className="mt-2 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
-                All stories
+                All startups &amp; stories
               </h2>
             </div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <p className="rounded-full border border-tsl-surface-border bg-tsl-surface-elevated px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-blue">
               {filteredStartups.length}{" "}
               {filteredStartups.length === 1 ? "venture" : "ventures"}
             </p>
@@ -106,7 +106,7 @@ export default function StartupDirectory({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -FILTER_OFFSET_PX }}
                 transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
-                className="col-span-full rounded-[28px] bg-[#0B0B0B] p-10 text-center sm:p-14"
+                className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
                 <p className="font-display text-xl font-bold uppercase text-tsl-white">
                   No startups match those filters

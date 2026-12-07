@@ -28,7 +28,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
         <Reveal delay={0.08}>
           <Link
             href={`/stories/${story.slug}`}
-            className="group grid overflow-hidden rounded-[32px] bg-[#0B0B0B] lg:grid-cols-12"
+            className="group grid overflow-hidden rounded-[32px] bg-tsl-surface-elevated lg:grid-cols-12"
           >
           <div className="relative min-h-[300px] overflow-hidden sm:min-h-[420px] lg:col-span-7">
             <Image

@@ -10,7 +10,7 @@ export default function ClosingSection() {
       <div className="relative z-10 mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <div className="mx-auto max-w-3xl">
           <div className="flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-tsl-grey">
-            <span className="lens-blink h-1.5 w-1.5 rounded-full bg-tsl-blue" />
+            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The next story
           </div>
 
@@ -21,9 +21,9 @@ export default function ClosingSection() {
             </MaskedLine>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl font-inter text-base leading-relaxed text-tsl-white-soft/70 sm:text-lg">
-            Follow the founders who are shipping before the headlines, or put
-            your own build on the record while it is still in motion.
+          <p className="mx-auto mt-6 max-w-xl font-inter text-base leading-relaxed text-tsl-white-soft/70">
+            Follow founders shipping before the headlines, or put your own build
+            on the record.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">

@@ -123,7 +123,7 @@ function RadarNodeMarker({ node, isStatic }: RadarNodeMarkerProps) {
             fill
             unoptimized
             sizes="40px"
-            className="object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </span>
 

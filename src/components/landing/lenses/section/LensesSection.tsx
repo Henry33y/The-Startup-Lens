@@ -37,7 +37,7 @@ export default function LensesSection() {
                   <span className="text-tsl-grey">Three ways to see them.</span>
                 </>
               }
-              description="Editorial, build logs, and founder drops, so you get the full picture instead of the polished version."
+              description="Stories, build logs, and raw founder audio in one place."
             />
 
             <LensTabs activeView={activeView} onSelect={setActiveView} />

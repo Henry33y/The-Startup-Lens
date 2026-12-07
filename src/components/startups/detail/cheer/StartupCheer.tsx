@@ -32,7 +32,7 @@ export default function StartupCheer({
 
   return (
     <Reveal>
-      <section className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-10">
+      <section className="rounded-[28px] bg-tsl-surface-elevated p-6 sm:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-blue">

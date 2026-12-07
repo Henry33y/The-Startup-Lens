@@ -347,6 +347,40 @@ html:has(.lens-theme-dark) {
   --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
 }
 
+.lens-section-light {
+  color-scheme: light;
+  --color-tsl-black: #FFFFFF;
+  --color-tsl-black-soft: #F8FAFC;
+  --color-tsl-surface: #FFFFFF;
+  --color-tsl-surface-border: #E2E8F0;
+  --color-tsl-surface-elevated: #F1F5F9;
+  --color-tsl-white: #0A0A0A;
+  --color-tsl-white-soft: #334155;
+  --color-tsl-grey: #64748B;
+  --color-tsl-dark-grey: #E2E8F0;
+  --color-tsl-blue: #0284C7;
+  --color-tsl-blue-glow: rgba(2, 132, 199, 0.15);
+  background-color: var(--color-tsl-black);
+  color: var(--color-tsl-white);
+}
+
+.lens-section-blue {
+  color-scheme: dark;
+  --color-tsl-black: #0284C7;
+  --color-tsl-black-soft: #0369A1;
+  --color-tsl-surface: #0369A1;
+  --color-tsl-surface-border: rgba(255, 255, 255, 0.22);
+  --color-tsl-surface-elevated: #0369A1;
+  --color-tsl-white: #FFFFFF;
+  --color-tsl-white-soft: #E0F2FE;
+  --color-tsl-grey: #BAE6FD;
+  --color-tsl-dark-grey: rgba(255, 255, 255, 0.2);
+  --color-tsl-blue: #FFFFFF;
+  --color-tsl-blue-glow: rgba(255, 255, 255, 0.2);
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+
 /* Marquee rows are duplicated in markup; translating exactly half the track
    creates a seamless loop without JS measuring element widths. */
 @keyframes lens-marquee-left {
@@ -474,7 +508,7 @@ html:has(.lens-theme-dark) {
 }
 
 .lens-blink {
-  animation: lens-blink 2.4s ease-in-out infinite;
+  animation: none;
 }
 
 /* The closing wordmark mixes filled type with a drawn contour, so "Lens"

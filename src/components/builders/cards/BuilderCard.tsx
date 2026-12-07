@@ -29,7 +29,7 @@ export default function BuilderCard({
   return (
     <Link
       href={`/builders/${builder.username}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-[#0B0B0B] hover:bg-[#101010]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
     >
       <div className="relative aspect-[5/4] w-full overflow-hidden bg-tsl-surface">
         <Image
@@ -39,7 +39,7 @@ export default function BuilderCard({
           priority={priority}
           unoptimized
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover object-[center_28%] grayscale"
+          className="object-cover object-[center_28%]"
         />
 
         {order && (

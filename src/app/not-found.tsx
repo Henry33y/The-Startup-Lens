@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Compass, Radio, Users, Sparkles, BookOpen } from "lucide-react";
+import { ArrowLeft, Compass, Radio, Users, Rocket, BookOpen } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -56,7 +56,7 @@ export default function NotFound() {
               href="/startups"
               className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
             >
-              <Sparkles className="w-3.5 h-3.5 text-tsl-blue" />
+              <Rocket className="w-3.5 h-3.5 text-tsl-blue" />
               <span>STARTUPS</span>
             </Link>
             <Link

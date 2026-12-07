@@ -12,7 +12,7 @@ export default function PathCard({ path }: PathCardProps) {
         <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-tsl-grey">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              path.highlight ? "lens-blink bg-tsl-blue" : "bg-tsl-grey/70"
+              path.highlight ? "bg-tsl-blue" : "bg-tsl-grey/70"
             }`}
           />
           {path.eyebrow}

@@ -134,7 +134,7 @@ export default function VoiceDispatch({
 
   return (
     <section className="border-t border-tsl-dark-grey/60 pt-12">
-      <div className="rounded-[28px] bg-[#0B0B0B] p-6 sm:p-8">
+      <div className="rounded-[28px] bg-tsl-surface-elevated p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
             <Volume2 className="h-4 w-4" />

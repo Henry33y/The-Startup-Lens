@@ -116,7 +116,7 @@ export default function StartupsMasthead({
             ease: EASE,
           }}
         >
-          <div className="bg-[#0B0B0B] p-6 sm:p-8">
+          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
             <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
               Documented
             </dt>
@@ -127,7 +127,7 @@ export default function StartupsMasthead({
               startups
             </p>
           </div>
-          <div className="bg-[#0B0B0B] p-6 sm:p-8">
+          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
             <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
               On the ground
             </dt>
@@ -138,7 +138,7 @@ export default function StartupsMasthead({
               cities
             </p>
           </div>
-          <div className="bg-[#0B0B0B] p-6 sm:p-8">
+          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
             <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
               Across
             </dt>

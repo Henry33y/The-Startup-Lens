@@ -5,10 +5,10 @@ const QUOTE =
   "We don't just cover the ecosystem. We help make it visible.";
 
 const MISSION =
-  "To give early-stage African builders greater visibility by documenting their journeys, helping people discover what they're building, and creating meaningful connections around the work.";
+  "Give early-stage African builders visibility by documenting their journeys and connecting people around the work.";
 
 const VISION =
-  "To become a leading platform for discovering and understanding the people, startups and ideas shaping Africa's next generation of innovation.";
+  "Become the go-to platform for discovering the founders, startups, and ideas shaping Africa's next generation.";
 
 export default function IdentitySection() {
   return (
@@ -35,7 +35,7 @@ export default function IdentitySection() {
 
           <div className="grid gap-4 lg:col-span-5">
             <Reveal delay={0.06}>
-              <div className="rounded-[24px] bg-[#0B0B0B] p-6 sm:p-7">
+              <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-7">
                 <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
                   Our mission
                 </p>
@@ -46,7 +46,7 @@ export default function IdentitySection() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <div className="rounded-[24px] bg-[#0B0B0B] p-6 sm:p-7">
+              <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-7">
                 <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
                   Our vision
                 </p>

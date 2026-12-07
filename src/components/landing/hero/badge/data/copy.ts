@@ -1,4 +1,4 @@
-export const BADGE_TEXT = "The African startup ecosystem, in one lens";
+export const BADGE_TEXT = "Documenting Africa's unseen builders";
 
 export const TYPE_INTERVAL_MS = 55;
 export const DELETE_INTERVAL_MS = 20;

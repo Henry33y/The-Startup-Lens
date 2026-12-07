@@ -49,11 +49,11 @@ export default function LandingHero() {
         </div>
 
         <p
-          className="lens-rise mt-7 max-w-2xl font-inter text-lg leading-relaxed text-tsl-white-soft/75 sm:text-xl"
+          className="lens-rise mt-7 max-w-xl font-inter text-base leading-relaxed text-tsl-white-soft/75 sm:text-lg"
           style={{ animationDelay: HERO_COPY_DELAY }}
         >
-          The founders, startups, and raw progress shaping Africa&apos;s next
-          decade, documented while it&apos;s still happening.
+          Documenting Africa&apos;s founders and early-stage startups while the
+          work is still happening.
         </p>
 
         <div
@@ -61,11 +61,11 @@ export default function LandingHero() {
           style={{ animationDelay: HERO_CTA_DELAY }}
         >
           <LandingButton
-            href="/discover"
+            href="/stories"
             variant="primary"
             className="w-full sm:w-auto"
           >
-            Explore the Lens
+            Explore Stories
           </LandingButton>
           <LandingButton
             href="/signup"

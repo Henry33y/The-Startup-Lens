@@ -7,7 +7,7 @@ import {
 
 export default function HubProof() {
   return (
-    <section className="relative border-y border-tsl-dark-grey/60 py-16 sm:py-20">
+    <section className="lens-section-light relative border-y border-tsl-dark-grey py-16 sm:py-20">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

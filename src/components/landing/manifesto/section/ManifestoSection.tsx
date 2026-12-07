@@ -9,7 +9,7 @@ import {
 
 export default function ManifestoSection() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="lens-section-blue relative py-24 sm:py-32">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">

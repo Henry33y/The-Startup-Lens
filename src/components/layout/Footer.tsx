@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import Logo from "@/components/shared/Logo";
+import { db } from "@/lib/firebase/config";
 import { CheckCircle2 } from "lucide-react";
 
 const FOOTER_COLUMNS = [
@@ -41,16 +43,37 @@ const FOOTER_COLUMNS = [
 export default function Footer() {
   const pathname = usePathname();
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const isAuthPage = pathname === "/login" || pathname === "/signup";
   if (isAuthPage) return null;
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
-    setEmail("");
+    const trimmedEmail = email.trim().toLowerCase();
+    if (!trimmedEmail || submitting) return;
+
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      if (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
+        await addDoc(collection(db, "newsletter_subscribers"), {
+          email: trimmedEmail,
+          source: "footer",
+          createdAt: serverTimestamp(),
+        });
+      }
+      setSubscribed(true);
+      setEmail("");
+    } catch (err) {
+      console.error("Newsletter subscription failed:", err);
+      setError("Could not subscribe right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -74,22 +97,35 @@ export default function Footer() {
           ) : (
             <form
               onSubmit={handleSubscribe}
-              className="flex flex-col sm:flex-row items-stretch gap-3 w-full lg:w-auto"
+              className="flex flex-col gap-2 w-full lg:w-auto"
             >
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
-                required
-                className="bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-xs sm:text-sm text-tsl-white placeholder:text-tsl-grey/70 focus:outline-none focus:border-tsl-blue w-full sm:w-72 font-sans"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
-              >
-                SUBSCRIBE
-              </button>
+              <div className="flex flex-col sm:flex-row items-stretch gap-3">
+                <label htmlFor="footer-newsletter-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="footer-newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  required
+                  disabled={submitting}
+                  className="bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-xs sm:text-sm text-tsl-white placeholder:text-tsl-grey/70 focus:outline-none focus:border-tsl-blue w-full sm:w-72 font-sans disabled:opacity-60"
+                />
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {submitting ? "SUBSCRIBING..." : "SUBSCRIBE"}
+                </button>
+              </div>
+              {error && (
+                <p role="alert" className="text-xs text-red-400 font-sans">
+                  {error}
+                </p>
+              )}
             </form>
           )}
         </div>

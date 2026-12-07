@@ -11,7 +11,7 @@ export default function JournalSection() {
   const stories = DEMO_STORIES.slice(0, 3);
 
   return (
-    <section className="relative bg-lens-charcoal py-24 sm:py-32">
+    <section className="lens-section-light relative bg-tsl-black-soft py-24 sm:py-32">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionIntro
@@ -23,7 +23,7 @@ export default function JournalSection() {
                 <span className="text-tsl-grey">five minutes.</span>
               </>
             }
-            description="The latest from the Lens: reported stories, field notes, and the context behind the build."
+            description="Latest reported stories and field notes."
           />
 
           <Link

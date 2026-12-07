@@ -22,7 +22,7 @@ export default function StartupCard({
   return (
     <Link
       href={`/startups/${startup.slug}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-colors duration-300 hover:bg-[#101010]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface">
         <Image
@@ -64,7 +64,7 @@ export default function StartupCard({
           <h3 className="font-display text-2xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue sm:text-[26px]">
             {startup.name}
           </h3>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-tsl-black">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-tsl-surface-border bg-tsl-surface text-tsl-white transition-colors duration-300 group-hover:border-tsl-blue group-hover:bg-tsl-blue group-hover:text-white">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
@@ -106,7 +106,7 @@ export default function StartupCard({
             </span>
           </span>
 
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors duration-300 group-hover:text-tsl-white">
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors duration-300 group-hover:underline">
             Read the story
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>

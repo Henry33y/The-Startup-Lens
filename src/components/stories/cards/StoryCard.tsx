@@ -18,7 +18,7 @@ export default function StoryCard({
     return (
       <Link
         href={`/stories/${story.slug}`}
-        className="group grid overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-transform duration-500 ease-out hover:-translate-y-1 md:grid-cols-12"
+        className="group grid overflow-hidden rounded-[28px] bg-tsl-surface-elevated transition-transform duration-500 ease-out hover:-translate-y-1 md:grid-cols-12"
       >
         <div className="relative min-h-[260px] overflow-hidden bg-tsl-surface md:col-span-6 sm:min-h-[320px]">
           <Image
@@ -72,7 +72,7 @@ export default function StoryCard({
   return (
     <Link
       href={`/stories/${story.slug}`}
-      className="group flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B0B0B] transition-transform duration-500 ease-out hover:-translate-y-1"
+      className="group flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-tsl-surface-elevated transition-transform duration-500 ease-out hover:-translate-y-1"
     >
       <div>
         <div className="relative aspect-[16/10] w-full overflow-hidden">
