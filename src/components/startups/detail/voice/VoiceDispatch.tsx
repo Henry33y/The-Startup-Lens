@@ -29,6 +29,19 @@ function formatSeconds(totalSeconds: number): string {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
+function getSpotifyEmbedUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const match = trimmed.match(/open\.spotify\.com\/(?:embed\/)?episode\/([a-zA-Z0-9]+)/);
+  if (match) {
+    return `https://open.spotify.com/embed/episode/${match[1]}?utm_source=generator`;
+  }
+  if (/^[a-zA-Z0-9]{15,}$/.test(trimmed)) {
+    return `https://open.spotify.com/embed/episode/${trimmed}?utm_source=generator`;
+  }
+  return null;
+}
+
 export default function VoiceDispatch({
   clip,
   startupName,
@@ -131,17 +144,20 @@ export default function VoiceDispatch({
 
   const currentSeconds = Math.floor(progress * clip.durationSeconds);
   const isAnimating = isPlaying && !reducedMotion;
+  const spotifyEmbedUrl = getSpotifyEmbedUrl(clip.spotifyEpisodeUrl);
 
   return (
     <section className="border-t border-tsl-dark-grey/60 pt-12">
-      <div className="rounded-[28px] bg-tsl-surface-elevated p-6 sm:p-8">
+      <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
+          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-tsl-blue">
             <Volume2 className="h-4 w-4" />
-            Voice dispatch
+            {spotifyEmbedUrl ? "Spotify Episode" : "Voice dispatch"}
           </p>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
-            {formatSeconds(currentSeconds)} / {clip.durationLabel}
+            {spotifyEmbedUrl
+              ? clip.durationLabel
+              : `${formatSeconds(currentSeconds)} / ${clip.durationLabel}`}
           </span>
         </div>
 
@@ -149,52 +165,66 @@ export default function VoiceDispatch({
           {clip.title}
         </p>
 
-        <div className="mt-6 flex items-center gap-4">
-          <button
-            type="button"
-            onClick={togglePlayback}
-            aria-label={isPlaying ? "Pause voice dispatch" : "Play voice dispatch"}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tsl-blue text-tsl-black transition-colors hover:bg-tsl-white"
-          >
-            {isPlaying ? (
-              <Pause className="h-5 w-5 fill-current" />
-            ) : (
-              <Play className="ml-0.5 h-5 w-5 fill-current" />
-            )}
-          </button>
-
-          <div className="flex h-12 flex-1 items-center gap-1 overflow-hidden rounded-xl bg-white/[0.03] px-3">
-            {WAVEFORM_HEIGHTS.map((height, index) => {
-              const barProgress = index / (WAVEFORM_HEIGHTS.length - 1);
-              const hasPlayed = barProgress <= progress;
-
-              return (
-                <motion.span
-                  key={index}
-                  style={{ height: `${height}%` }}
-                  animate={
-                    isAnimating ? { scaleY: [1, 0.55, 1] } : { scaleY: 1 }
-                  }
-                  transition={
-                    isAnimating
-                      ? {
-                          duration:
-                            BAR_DURATION_BASE_SECONDS +
-                            (index % 5) * BAR_DURATION_STEP_SECONDS,
-                          delay: (index % 5) * BAR_DELAY_STEP_SECONDS,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }
-                      : { duration: 0 }
-                  }
-                  className={`w-1 origin-bottom rounded-full ${
-                    hasPlayed ? "bg-tsl-blue" : "bg-white/15"
-                  }`}
-                />
-              );
-            })}
+        {spotifyEmbedUrl ? (
+          <div className="mt-6 overflow-hidden rounded-2xl">
+            <iframe
+              src={spotifyEmbedUrl}
+              title={`${startupName} — ${clip.title}`}
+              width="100%"
+              height="152"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              className="rounded-2xl border-0"
+            />
           </div>
-        </div>
+        ) : (
+          <div className="mt-6 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={togglePlayback}
+              aria-label={isPlaying ? "Pause voice dispatch" : "Play voice dispatch"}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tsl-blue text-white transition-opacity hover:opacity-90"
+            >
+              {isPlaying ? (
+                <Pause className="h-5 w-5 fill-current" />
+              ) : (
+                <Play className="ml-0.5 h-5 w-5 fill-current" />
+              )}
+            </button>
+
+            <div className="flex h-12 flex-1 items-center gap-1 overflow-hidden rounded-xl border border-tsl-surface-border bg-tsl-surface px-3">
+              {WAVEFORM_HEIGHTS.map((height, index) => {
+                const barProgress = index / (WAVEFORM_HEIGHTS.length - 1);
+                const hasPlayed = barProgress <= progress;
+
+                return (
+                  <motion.span
+                    key={index}
+                    style={{ height: `${height}%` }}
+                    animate={
+                      isAnimating ? { scaleY: [1, 0.55, 1] } : { scaleY: 1 }
+                    }
+                    transition={
+                      isAnimating
+                        ? {
+                            duration:
+                              BAR_DURATION_BASE_SECONDS +
+                              (index % 5) * BAR_DURATION_STEP_SECONDS,
+                            delay: (index % 5) * BAR_DELAY_STEP_SECONDS,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }
+                        : { duration: 0 }
+                    }
+                    className={`w-1 origin-bottom rounded-full ${
+                      hasPlayed ? "bg-tsl-blue" : "bg-tsl-grey/30"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {clip.transcriptSnippet && (
           <div className="mt-5">

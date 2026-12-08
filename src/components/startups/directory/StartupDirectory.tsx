@@ -1,6 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Heart, MapPin } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { StoryStartup } from "@/data/startupsStoryData";
 import StartupCard from "@/components/startups/cards/StartupCard";
@@ -56,6 +59,11 @@ export default function StartupDirectory({
     ]
   );
 
+  const spotlight = !hasFilters ? filteredStartups[0] : undefined;
+  const gridStartups = spotlight
+    ? filteredStartups.slice(1)
+    : filteredStartups;
+
   return (
     <section
       id="directory"
@@ -97,6 +105,63 @@ export default function StartupDirectory({
           />
         </div>
 
+        {spotlight && (
+          <Link
+            href={`/startups/${spotlight.slug}`}
+            className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl lg:grid-cols-12"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[320px]">
+              <Image
+                src={spotlight.coverImageUrl}
+                alt={spotlight.name}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                Spotlight &middot; {spotlight.category}
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
+                  {spotlight.stage}
+                </span>
+                <h3 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-4xl">
+                  {spotlight.name}
+                </h3>
+                <p className="mt-3 font-inter text-base leading-relaxed text-tsl-white-soft">
+                  {spotlight.oneLiner}
+                </p>
+                <p className="mt-4 line-clamp-2 border-l-2 border-tsl-blue pl-4 font-inter text-sm italic text-tsl-grey">
+                  &ldquo;{spotlight.everydayReality}&rdquo;
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-tsl-grey">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 text-tsl-blue" />
+                    {spotlight.city}, {spotlight.country}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Heart className="h-3.5 w-3.5 text-tsl-blue" />
+                    {spotlight.cheersCount} cheers
+                  </span>
+                </div>
+
+                <span className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity group-hover:opacity-90">
+                  <span>Read the story</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        )}
+
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           <AnimatePresence mode="popLayout" initial={false}>
             {filteredStartups.length === 0 ? (
@@ -123,7 +188,7 @@ export default function StartupDirectory({
                 </button>
               </motion.div>
             ) : (
-              filteredStartups.map((startup, index) => (
+              gridStartups.map((startup, index) => (
                 <motion.div
                   key={startup.id}
                   layout
@@ -142,7 +207,7 @@ export default function StartupDirectory({
                 >
                   <StartupCard
                     startup={startup}
-                    index={index}
+                    index={spotlight ? index + 1 : index}
                     priority={index < 2}
                   />
                 </motion.div>

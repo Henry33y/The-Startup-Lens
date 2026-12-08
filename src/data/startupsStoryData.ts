@@ -24,6 +24,8 @@ export interface VoiceNoteClip {
   durationSeconds: number;
   durationLabel: string;
   transcriptSnippet?: string;
+  spotifyEpisodeUrl?: string;
+  audioUrl?: string;
 }
 
 export interface StoryStartup {

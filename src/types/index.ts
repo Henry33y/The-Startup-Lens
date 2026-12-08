@@ -60,6 +60,7 @@ export type Story = {
   excerpt: string;
   content: string;
   coverImageUrl: string;
+  youtubeVideoId?: string;
   author: {
     name: string;
     avatarUrl: string;

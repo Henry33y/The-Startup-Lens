@@ -8,6 +8,7 @@ export const DEMO_STORIES: Story[] = [
     excerpt: "While headlines celebrate multimillion-dollar funding announcements, a quieter cohort of founders across Accra, Nairobi, and Lagos are deliberately delaying capital raises to master unit economics on the ground.",
     content: "Full editorial deep dive into bootstrapped African technology ventures...",
     coverImageUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1600",
+    youtubeVideoId: "JApPpRit2PE",
     author: {
       name: "Chidubem Okafor",
       avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200",
@@ -46,6 +47,7 @@ export const DEMO_STORIES: Story[] = [
     excerpt: "Hardware ventures in Africa were long written off as too capital intensive. A new generation of modular IoT fabricators is proving that thesis wrong with local micro-foundries.",
     content: "Hardware deep dive...",
     coverImageUrl: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200",
+    youtubeVideoId: "wPO70MD4w0M",
     author: {
       name: "Kwame Mensah",
       avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200",

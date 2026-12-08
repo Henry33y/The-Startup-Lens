@@ -92,7 +92,7 @@ export default function BuildersDirectory({
         </div>
 
         <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-3 rounded-2xl bg-tsl-surface-elevated px-5 py-4 transition-colors duration-300 focus-within:bg-[#111]">
+          <div className="flex items-center gap-3 rounded-2xl border border-tsl-surface-border bg-tsl-surface px-5 py-4 transition-colors duration-200 focus-within:border-tsl-blue">
             <Search className="h-4 w-4 shrink-0 text-tsl-blue" />
             <input
               type="text"
@@ -129,10 +129,10 @@ export default function BuildersDirectory({
                       type="button"
                       onClick={() => setSelectedStage(stage)}
                       aria-pressed={isActive}
-                      className={`relative rounded-full px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      className={`relative rounded-full px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
                         isActive
-                          ? "text-tsl-black"
-                          : "text-tsl-grey hover:bg-white/[0.04] hover:text-tsl-white"
+                          ? "text-white font-bold"
+                          : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
                       }`}
                     >
                       {isActive && (

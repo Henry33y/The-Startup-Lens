@@ -93,6 +93,8 @@ type LookingForTag =
 | `coverImageUrl` | `string` | No | Hero / card image |
 | `metrics` | `Record<string, string>` | No | `{ mrr?, growth?, users? }` |
 | `needsRightNow` | `string[]` | No | e.g. `["Beta Testers", "Seed Pilot"]` |
+| `spotifyEpisodeUrl` | `string` | No | Optional Spotify episode URL (`open.spotify.com/episode/...`) for direct embed |
+| `audioUrl` | `string` | No | Optional direct audio file URL fallback if no Spotify episode is linked |
 | `cheersCount` | `number` | Yes | Default `0` |
 | `featured` | `boolean` | Yes | Default `false` |
 | `status` | `"pending" \| "published"` | Yes | Default `"pending"` on builder submit |
@@ -139,6 +141,7 @@ type LookingForTag =
 | `excerpt` | `string` | Yes | Short summary |
 | `content` | `string` | Yes | Markdown or HTML body |
 | `coverImageUrl` | `string` | Yes | |
+| `youtubeVideoId` | `string` | No | Optional aligned YouTube video ID (auto-embeds on `/stories/[slug]`) |
 | `author` | `{ name: string; avatarUrl: string; role: string }` | Yes | |
 | `category` | `StoryCategory` | Yes | `"founder" \| "startup" \| "ecosystem" \| "insight"` |
 | `readingTime` | `number` | Yes | Minutes |
@@ -177,11 +180,12 @@ type LookingForTag =
 | `location` | `string` | Yes | |
 | `country` | `string` | Yes | |
 | `type` | `"In-Person" \| "Virtual"` | Yes | |
+| `category` | `"Demo Day" \| "Workshop" \| "Hackathon" \| "Summit" \| "Meetup" \| "Live Showcase"` | Yes | Event category |
 | `description` | `string` | Yes | |
-| `tag` | `string` | Yes | e.g. `"DEMO DAY"`, `"WORKSHOP"` |
 | `flyerUrl` | `string` | Yes | Event poster / flyer image |
+| `registrationUrl` | `string` | Yes | External registration URL (Luma, Eventbrite, Devpost, Meetup, or event site) |
+| `registrationPlatform` | `string` | Yes | Label shown on button, e.g. `"Luma"`, `"Eventbrite"`, `"Event Website"` |
 | `featured` | `boolean` | Yes | Default `false` |
-| `rsvpUrl` | `string` | No | Optional external RSVP link |
 
 ---
 

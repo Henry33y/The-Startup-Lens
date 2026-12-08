@@ -175,7 +175,7 @@ export default function Footer() {
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
               LINKEDIN
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
+            <a href="https://www.youtube.com/@thestartuplens2" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
               YOUTUBE
             </a>
             <Link href="/privacy" className="hover:text-tsl-white transition-colors">

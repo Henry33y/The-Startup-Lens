@@ -6,15 +6,38 @@ export interface YouTubeEpisode {
   watchUrl: string;
 }
 
+export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@thestartuplens2";
+const YOUTUBE_HANDLE = "@thestartuplens2";
+
 function extractTag(block: string, tag: string): string {
   const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`));
   return match ? match[1].trim() : "";
 }
 
+async function resolveChannelId(): Promise<string | null> {
+  const envChannelId = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID?.trim();
+  if (envChannelId) return envChannelId;
+
+  try {
+    const res = await fetch(`https://www.youtube.com/${YOUTUBE_HANDLE}`, {
+      next: { revalidate: 86400 },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const match =
+      html.match(/"channelId":"(UC[a-zA-Z0-9_-]{20,})"/) ||
+      html.match(/"externalId":"(UC[a-zA-Z0-9_-]{20,})"/) ||
+      html.match(/youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{20,})/);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getLatestYouTubeEpisodes(
-  limit = 3
+  limit = 6
 ): Promise<YouTubeEpisode[]> {
-  const channelId = process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID?.trim();
+  const channelId = await resolveChannelId();
   if (!channelId) return [];
 
   try {

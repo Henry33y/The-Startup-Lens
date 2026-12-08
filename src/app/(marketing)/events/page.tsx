@@ -6,11 +6,11 @@ import EventsDirectory, { type EventItem } from "@/components/events/EventsDirec
 export const metadata: Metadata = {
   title: "Events & Hubs | The Startup Lens",
   description:
-    "Discover early-stage demo days, founder meetups, and ecosystem gatherings across Lagos, Nairobi, Cape Town, Accra, Kigali, and Dakar.",
+    "Discover and register for early-stage demo days, hackathons, workshops, and founder meetups across Accra, Lagos, Nairobi, Kigali, and Dakar.",
   openGraph: {
     title: "Events & Hubs | The Startup Lens",
     description:
-      "Discover early-stage demo days and ecosystem gatherings across Africa.",
+      "Discover and register for early-stage demo days, hackathons, and ecosystem gatherings across Africa.",
     url: "https://thestartuplens.com/events",
     siteName: "The Startup Lens",
     images: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Events & Hubs | The Startup Lens",
-    description: "Discover African tech demo days and founder meetups.",
+    description: "Discover and register for African tech events and founder meetups.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };
@@ -41,11 +41,13 @@ const EVENTS: EventItem[] = [
     location: "Victoria Island, Lagos",
     country: "Nigeria",
     type: "In-Person",
+    category: "Demo Day",
     description:
       "10 early-stage builders demoing live software and hardware MVPs before peer engineers and angel syndicates.",
-    tag: "DEMO DAY",
     flyerUrl:
       "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://lu.ma",
+    registrationPlatform: "Luma",
     featured: true,
   },
   {
@@ -56,11 +58,13 @@ const EVENTS: EventItem[] = [
     location: "Impact Hub, Accra",
     country: "Ghana",
     type: "In-Person",
+    category: "Workshop",
     description:
       "Deep-dive session on supply chains, solar distribution, and offline-first hardware engineering in West Africa.",
-    tag: "WORKSHOP",
     flyerUrl:
       "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://www.eventbrite.com",
+    registrationPlatform: "Eventbrite",
   },
   {
     id: "e3",
@@ -70,11 +74,13 @@ const EVENTS: EventItem[] = [
     location: "Online / Live Stream",
     country: "Pan-African",
     type: "Virtual",
+    category: "Live Showcase",
     description:
       "Founders across Nairobi, Kigali, and Dakar share live metrics, pivots, and raw product demos.",
-    tag: "LIVE SHOWCASE",
     flyerUrl:
       "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://lu.ma",
+    registrationPlatform: "Luma",
   },
   {
     id: "e4",
@@ -84,11 +90,45 @@ const EVENTS: EventItem[] = [
     location: "Kilimani, Nairobi",
     country: "Kenya",
     type: "In-Person",
+    category: "Summit",
     description:
       "Connecting clinical AI researchers with rural healthcare distribution partners and seed investors.",
-    tag: "SUMMIT",
     flyerUrl:
       "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://www.eventbrite.com",
+    registrationPlatform: "Eventbrite",
+  },
+  {
+    id: "e5",
+    title: "Ghana AI & Offline-First Build Weekend",
+    date: "DEC 12, 2026",
+    time: "09:00 GMT",
+    location: "East Legon, Accra",
+    country: "Ghana",
+    type: "In-Person",
+    category: "Hackathon",
+    description:
+      "48-hour builder sprint focused on local-language AI tools, USSD commerce, and offline-first mobile apps.",
+    flyerUrl:
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://devpost.com",
+    registrationPlatform: "Devpost",
+  },
+  {
+    id: "e6",
+    title: "Kigali Founders & Operators Coffee Meetup",
+    date: "DEC 19, 2026",
+    time: "10:00 CAT",
+    location: "Norrsken House, Kigali",
+    country: "Rwanda",
+    type: "In-Person",
+    category: "Meetup",
+    description:
+      "Casual Saturday morning meetup for early-stage builders, designers, and engineers to swap notes and find collaborators.",
+    flyerUrl:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1200",
+    registrationUrl: "https://www.meetup.com",
+    registrationPlatform: "Meetup",
   },
 ];
 
@@ -106,8 +146,8 @@ export default function EventsPage() {
               Events &amp; <span className="text-tsl-blue">Founder Hubs.</span>
             </h1>
             <p className="mt-5 max-w-xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
-              Demo days, workshops, and ecosystem conversations where Africa&apos;s
-              early-stage builders meet in person and online.
+              Browse upcoming demo days, hackathons, workshops, and meetups —
+              and register directly on each event&apos;s platform.
             </p>
           </div>
         </div>
@@ -124,14 +164,14 @@ export default function EventsPage() {
               Hosting an ecosystem event?
             </h2>
             <p className="mt-2 font-inter text-sm text-tsl-white-soft">
-              Partner with TSL for event media, speaker interviews, and highlight films.
+              Submit your event to be listed, or partner with TSL for event media and highlight films.
             </p>
           </div>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-[#0284C7] transition-opacity hover:opacity-90"
           >
-            <span>Partner with us</span>
+            <span>List or Partner With Us</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

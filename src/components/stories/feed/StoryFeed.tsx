@@ -49,7 +49,7 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
                     className={`relative rounded-full px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
                       isActive
                         ? "text-tsl-black"
-                        : "text-tsl-grey hover:bg-white/[0.04] hover:text-tsl-white"
+                        : "text-tsl-grey hover:bg-tsl-surface-elevated hover:text-tsl-white"
                     }`}
                   >
                     {isActive && (

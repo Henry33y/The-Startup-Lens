@@ -15,15 +15,24 @@ const NAV_LINKS = [
   { name: "Events", href: "/events" },
 ];
 
-const COMMUNITY_LINKS = [
+const COMMUNITY_LINKS: Array<{
+  name: string;
+  href: string;
+  desc: string;
+  external?: boolean;
+}> = [
   { name: "About The Lens", href: "/about", desc: "Mission & story" },
   { name: "Our Team", href: "/about#team", desc: "People behind TSL" },
-  { name: "Founder Drops", href: "/founder-drops", desc: "Raw founder lessons" },
+  {
+    name: "Join Community",
+    href: "/community",
+    desc: "WhatsApp group & channel",
+  },
   { name: "Submit a Story", href: "/submit", desc: "Pitch your build" },
   { name: "Contact Us", href: "/contact", desc: "Partnerships & press" },
 ];
 
-const COMMUNITY_ROUTES = ["/about", "/founder-drops", "/submit", "/contact"];
+const COMMUNITY_ROUTES = ["/about", "/community", "/submit", "/contact"];
 
 function isRouteActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -129,22 +138,17 @@ export default function Navbar() {
               <div className="absolute left-0 top-full pt-2 w-64">
                 <div className="rounded-2xl border border-tsl-dark-grey bg-tsl-surface p-2 shadow-2xl">
                   {COMMUNITY_LINKS.map((item) => {
-                    const active = isRouteActive(
-                      pathname,
-                      item.href.split("#")[0]
+                    const active =
+                      !item.external &&
+                      isRouteActive(pathname, item.href.split("#")[0]);
+                    const itemClass = cn(
+                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors",
+                      active
+                        ? "bg-tsl-blue/15 text-tsl-blue"
+                        : "text-tsl-white hover:bg-tsl-surface-elevated"
                     );
-                    return (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setCommunityOpen(false)}
-                        className={cn(
-                          "flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors",
-                          active
-                            ? "bg-tsl-blue/15 text-tsl-blue"
-                            : "text-tsl-white hover:bg-tsl-surface-elevated"
-                        )}
-                      >
+                    const content = (
+                      <>
                         <div>
                           <div className="text-xs font-display font-bold uppercase tracking-wider">
                             {item.name}
@@ -154,6 +158,32 @@ export default function Navbar() {
                           </div>
                         </div>
                         <ArrowUpRight className="w-3.5 h-3.5 text-tsl-grey" />
+                      </>
+                    );
+
+                    if (item.external) {
+                      return (
+                        <a
+                          key={item.name}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setCommunityOpen(false)}
+                          className={itemClass}
+                        >
+                          {content}
+                        </a>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setCommunityOpen(false)}
+                        className={itemClass}
+                      >
+                        {content}
                       </Link>
                     );
                   })}
@@ -220,16 +250,29 @@ export default function Navbar() {
                 Community &amp; Team
               </p>
               <div className="grid grid-cols-2 gap-2">
-                {COMMUNITY_LINKS.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+                {COMMUNITY_LINKS.map((item) =>
+                  item.external ? (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                    >
+                      {item.name}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>

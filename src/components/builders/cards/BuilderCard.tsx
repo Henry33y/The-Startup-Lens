@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Layers, MapPin, ShieldCheck } from "lucide-react";
 import { Builder } from "@/types";
 
 const STAGE_STYLES: Record<string, string> = {
-  launched: "bg-tsl-blue text-tsl-black",
-  mvp: "bg-white/[0.12] text-tsl-white",
-  idea: "bg-tsl-black/80 text-tsl-grey",
+  launched: "bg-tsl-blue text-white",
+  mvp: "bg-tsl-blue/15 text-tsl-blue border border-tsl-blue/30",
+  idea: "bg-tsl-surface border border-tsl-surface-border text-tsl-grey",
 };
 
 interface BuilderCardProps {
@@ -29,85 +29,110 @@ export default function BuilderCard({
   return (
     <Link
       href={`/builders/${builder.username}`}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-all duration-300 hover:-translate-y-1 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl sm:p-7"
     >
-      <div className="relative aspect-[5/4] w-full overflow-hidden bg-tsl-surface">
-        <Image
-          src={builder.avatarUrl}
-          alt={builder.displayName}
-          fill
-          priority={priority}
-          unoptimized
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover object-[center_28%]"
-        />
-
-        {order && (
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-tsl-black/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-tsl-white backdrop-blur-sm">
-            <span className="h-1 w-1 rounded-full bg-tsl-blue" />
-            {order}
-          </span>
-        )}
-
-        <span
-          className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] ${stageStyle}`}
-        >
-          <span className="h-1 w-1 rounded-full bg-current" />
-          {builder.stage.toUpperCase()}
-        </span>
-
-        {builder.featured && (
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-tsl-black/80 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] text-tsl-white backdrop-blur-sm">
-            <ShieldCheck className="h-3 w-3 text-tsl-blue" />
-            Verified
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="font-display text-[22px] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-tsl-white group-hover:text-tsl-blue">
-              {builder.displayName}
-            </h3>
-
-            <p className="mt-2 text-[10px] uppercase leading-relaxed tracking-[0.14em] text-tsl-grey">
-              {builder.role} <span className="text-tsl-grey/40">at</span>{" "}
-              <span className="text-tsl-blue">{builder.startupName}</span>
-            </p>
+      <div>
+        {/* Top Pass Header */}
+        <div className="flex items-center justify-between gap-2 border-b border-tsl-surface-border pb-4">
+          <div className="flex items-center gap-2">
+            {order && (
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-tsl-grey">
+                #{order}
+              </span>
+            )}
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] ${stageStyle}`}
+            >
+              {builder.stage}
+            </span>
           </div>
 
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white group-hover:bg-tsl-blue group-hover:text-tsl-black">
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
+          <div className="flex items-center gap-2">
+            {builder.featured && (
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-tsl-blue">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Verified
+              </span>
+            )}
+          </div>
         </div>
 
-        <p className="mt-4 line-clamp-2 font-inter text-sm leading-relaxed text-tsl-white-soft/75">
-          {builder.bio}
-        </p>
-
-        <div className="mt-auto pt-6">
-          <div className="flex flex-wrap gap-1.5">
-            {builder.skills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full bg-white/[0.05] px-2.5 py-1 text-[9px] uppercase tracking-[0.12em] text-tsl-white-soft/80"
-              >
-                {skill}
-              </span>
-            ))}
+        {/* Colored Portrait + Identity */}
+        <div className="mt-5 flex items-center gap-4">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-tsl-surface-border bg-tsl-surface transition-colors duration-300 group-hover:border-tsl-blue">
+            <Image
+              src={builder.avatarUrl}
+              alt={builder.displayName}
+              fill
+              priority={priority}
+              unoptimized
+              sizes="80px"
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-4 text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
-            <span className="flex min-w-0 items-center gap-1.5">
+          <div className="min-w-0 flex-1">
+            <h3 className="truncate font-display text-xl font-bold uppercase tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-[22px]">
+              {builder.displayName}
+            </h3>
+            <p className="mt-0.5 truncate font-mono text-[11px] text-tsl-grey">
+              @{builder.username}
+            </p>
+            <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-tsl-white-soft">
               <MapPin className="h-3 w-3 shrink-0 text-tsl-blue" />
               <span className="truncate">
                 {builder.city ? `${builder.city}, ` : ""}
                 {builder.country}
               </span>
-            </span>
-            <span className="shrink-0">Since {joinedYear}</span>
+            </p>
           </div>
+        </div>
+
+        {/* Venture Highlight Pill */}
+        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-tsl-blue/20 bg-tsl-blue/[0.06] px-4 py-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-tsl-blue">
+              <Layers className="h-3 w-3" />
+              Building
+            </p>
+            <p className="mt-0.5 truncate font-display text-sm font-bold uppercase tracking-tight text-tsl-white">
+              {builder.startupName}
+            </p>
+          </div>
+          <span className="shrink-0 truncate font-mono text-[10px] uppercase tracking-wider text-tsl-grey">
+            {builder.role}
+          </span>
+        </div>
+
+        {/* Bio */}
+        <p className="mt-4 line-clamp-2 font-inter text-sm leading-relaxed text-tsl-white-soft">
+          {builder.bio}
+        </p>
+      </div>
+
+      {/* Skills + Footer Action */}
+      <div className="mt-6 pt-2">
+        <div className="flex flex-wrap gap-1.5">
+          {builder.skills.slice(0, 3).map((skill) => (
+            <span
+              key={skill}
+              className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-tsl-white-soft"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between border-t border-tsl-surface-border pt-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+            Since {joinedYear}
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-tsl-blue">
+            <span>View Dossier</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-tsl-blue/30 bg-tsl-blue/10 text-tsl-blue transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-white">
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </span>
         </div>
       </div>
     </Link>

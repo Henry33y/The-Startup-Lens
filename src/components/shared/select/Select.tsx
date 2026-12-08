@@ -130,9 +130,9 @@ export default function Select({
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex w-full cursor-pointer items-center gap-2 rounded-full bg-white/[0.04] py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:bg-white/[0.07] focus-visible:bg-white/[0.08]",
+          "flex w-full cursor-pointer items-center gap-2 rounded-full border border-tsl-surface-border bg-tsl-surface py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:border-tsl-blue focus-visible:border-tsl-blue",
           icon ? "pl-3.5 pr-3.5" : "pl-4 pr-3.5",
-          isOpen && "bg-white/[0.07]",
+          isOpen && "border-tsl-blue",
           buttonClassName
         )}
       >
