@@ -1,6 +1,11 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { createSubmissionController } from "../controller/write/createSubmissionController.js";
 
-export const submissionsRoutes = Router();
+export const createSubmissionsRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-submissionsRoutes.post("/", notImplementedRoute("Submission create endpoint is not implemented yet"));
+  router.post("/", createSubmissionController(pool));
+
+  return router;
+};

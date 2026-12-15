@@ -1,7 +1,13 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { getStoryBySlugController } from "../controller/read/getStoryBySlugController.js";
+import { listStoriesController } from "../controller/read/listStoriesController.js";
 
-export const storiesRoutes = Router();
+export const createStoriesRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-storiesRoutes.get("/", notImplementedRoute("Stories list endpoint is not implemented yet"));
-storiesRoutes.get("/:slug", notImplementedRoute("Story detail endpoint is not implemented yet"));
+  router.get("/", listStoriesController(pool));
+  router.get("/:slug", getStoryBySlugController(pool));
+
+  return router;
+};

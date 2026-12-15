@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import { isInvalidTextRepresentation } from "../../db/errors/isInvalidTextRepresentation.js";
 import { AppError } from "../errors/AppError.js";
 import { errorEnvelope } from "../response/envelope.js";
 
@@ -20,6 +21,19 @@ export const errorHandler = (
         code: error.code,
         requestId,
         errors: error.errors,
+      }),
+    );
+    return;
+  }
+
+  if (isInvalidTextRepresentation(error)) {
+    res.status(400).json(
+      errorEnvelope({
+        httpStatus: 400,
+        message: "Validation failed",
+        code: "VALIDATION_ERROR",
+        requestId,
+        errors: { id: ["Must be a valid UUID or enum value"] },
       }),
     );
     return;

@@ -1,7 +1,13 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { listFounderDropsController } from "../controller/read/listFounderDropsController.js";
+import { getFounderDropBySlugController } from "../controller/read/getFounderDropBySlugController.js";
 
-export const founderDropsRoutes = Router();
+export const createFounderDropsRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-founderDropsRoutes.get("/", notImplementedRoute("Founder drops list endpoint is not implemented yet"));
-founderDropsRoutes.get("/:slug", notImplementedRoute("Founder drop detail endpoint is not implemented yet"));
+  router.get("/", listFounderDropsController(pool));
+  router.get("/:slug", getFounderDropBySlugController(pool));
+
+  return router;
+};

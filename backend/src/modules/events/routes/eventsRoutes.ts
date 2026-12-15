@@ -1,6 +1,11 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { listEventsController } from "../controller/read/listEventsController.js";
 
-export const eventsRoutes = Router();
+export const createEventsRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-eventsRoutes.get("/", notImplementedRoute("Events list endpoint is not implemented yet"));
+  router.get("/", listEventsController(pool));
+
+  return router;
+};

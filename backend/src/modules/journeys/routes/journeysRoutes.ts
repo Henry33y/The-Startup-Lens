@@ -1,6 +1,13 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import type { AuthConfig } from "../../../config/auth/loadAuthConfig.js";
+import { requireAuth } from "../../../http/middleware/auth/requireAuth.js";
+import { createJourneyController } from "../controller/write/createJourneyController.js";
 
-export const journeysRoutes = Router();
+export const createJourneysRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
+  const router = Router();
 
-journeysRoutes.post("/", notImplementedRoute("Journey create endpoint is not implemented yet"));
+  router.post("/", requireAuth(auth), createJourneyController(pool));
+
+  return router;
+};

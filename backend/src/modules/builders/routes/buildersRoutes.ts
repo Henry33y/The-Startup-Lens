@@ -1,10 +1,24 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import type { AuthConfig } from "../../../config/auth/loadAuthConfig.js";
+import { requireAuth } from "../../../http/middleware/auth/requireAuth.js";
+import { getBuilderByUsernameController } from "../controller/read/getBuilderByUsernameController.js";
+import { getBuilderMatchesController } from "../controller/read/getBuilderMatchesController.js";
+import { listBuildersController } from "../controller/read/listBuildersController.js";
+import { listBuilderJourneysController } from "../controller/journeys/listBuilderJourneysController.js";
+import { createBuilderController } from "../controller/write/createBuilderController.js";
+import { updateBuilderController } from "../controller/write/updateBuilderController.js";
 
-export const buildersRoutes = Router();
+export const createBuildersRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
+  const router = Router();
 
-buildersRoutes.get("/", notImplementedRoute("Builders list endpoint is not implemented yet"));
-buildersRoutes.get("/me/matches", notImplementedRoute("Builder matches endpoint is not implemented yet"));
-buildersRoutes.put("/me", notImplementedRoute("Builder profile update endpoint is not implemented yet"));
-buildersRoutes.get("/:username/journeys", notImplementedRoute("Builder journeys endpoint is not implemented yet"));
-buildersRoutes.get("/:username", notImplementedRoute("Builder profile endpoint is not implemented yet"));
+  router.get("/", listBuildersController(pool));
+  // Static /me paths must come before /:username so they are not captured as a username.
+  router.post("/me", requireAuth(auth), createBuilderController(pool));
+  router.get("/me/matches", requireAuth(auth), getBuilderMatchesController(pool));
+  router.put("/me", requireAuth(auth), updateBuilderController(pool));
+  router.get("/:username/journeys", listBuilderJourneysController(pool));
+  router.get("/:username", getBuilderByUsernameController(pool));
+
+  return router;
+};

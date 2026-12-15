@@ -1,6 +1,11 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { subscribeNewsletterController } from "../controller/write/subscribeNewsletterController.js";
 
-export const subscribersRoutes = Router();
+export const createSubscribersRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-subscribersRoutes.post("/", notImplementedRoute("Newsletter subscribe endpoint is not implemented yet"));
+  router.post("/", subscribeNewsletterController(pool));
+
+  return router;
+};

@@ -1,6 +1,11 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import { createContactMessageController } from "../controller/write/createContactMessageController.js";
 
-export const contactRoutes = Router();
+export const createContactRoutes = (pool: pg.Pool): Router => {
+  const router = Router();
 
-contactRoutes.post("/", notImplementedRoute("Contact create endpoint is not implemented yet"));
+  router.post("/", createContactMessageController(pool));
+
+  return router;
+};
