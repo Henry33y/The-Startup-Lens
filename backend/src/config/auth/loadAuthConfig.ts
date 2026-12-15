@@ -15,6 +15,8 @@ export type AuthConfig = {
   cookieSameSite: CookieSameSite;
   // Cookie domain is optional so local dev works on localhost without extra config.
   cookieDomain?: string;
+  // Google client ID is required only when Google auth is used.
+  googleClientId?: string;
 };
 
 const parseSameSite = (value: string | undefined): CookieSameSite => {
@@ -42,5 +44,6 @@ export const loadAuthConfig = (env: AppEnv): AuthConfig => {
     cookieSecure: process.env.COOKIE_SECURE === "true" || env.nodeEnv === "production",
     cookieSameSite: parseSameSite(process.env.COOKIE_SAMESITE),
     cookieDomain: process.env.COOKIE_DOMAIN,
+    googleClientId: process.env.GOOGLE_CLIENT_ID,
   };
 };

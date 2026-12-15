@@ -17,7 +17,6 @@ export const errorHandler = (
       errorEnvelope({
         httpStatus: error.statusCode,
         message: error.message,
-        data: null,
         code: error.code,
         requestId,
         errors: error.errors,
@@ -32,7 +31,6 @@ export const errorHandler = (
     errorEnvelope({
       httpStatus: 500,
       message: "Internal server error",
-      data: null,
       code: "INTERNAL_SERVER_ERROR",
       requestId,
     }),

@@ -1,9 +1,22 @@
 import { Router } from "express";
-import { notImplementedRoute } from "../../../http/handlers/notImplementedRoute.js";
+import type pg from "pg";
+import type { AuthConfig } from "../../../config/auth/loadAuthConfig.js";
+import { requireAuth } from "../../../http/middleware/auth/requireAuth.js";
+import { googleController } from "../controller/google/googleController.js";
+import { loginController } from "../controller/login/loginController.js";
+import { logoutController } from "../controller/logout/logoutController.js";
+import { meController } from "../controller/me/meController.js";
+import { signupController } from "../controller/signup/signupController.js";
 
-export const authRoutes = Router();
+export const createAuthRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
+  const router = Router();
 
-authRoutes.post("/signup", notImplementedRoute("Signup endpoint is not implemented yet"));
-authRoutes.post("/login", notImplementedRoute("Login endpoint is not implemented yet"));
-authRoutes.post("/google", notImplementedRoute("Google auth endpoint is not implemented yet"));
-authRoutes.get("/me", notImplementedRoute("Current user endpoint is not implemented yet"));
+  router.post("/signup", signupController(pool, auth));
+  router.post("/login", loginController(pool, auth));
+  router.post("/google", googleController(pool, auth));
+  router.post("/logout", logoutController(auth));
+  // /me is protected by cookie auth; the controller reads req.auth.id set by middleware.
+  router.get("/me", requireAuth(auth), meController(pool));
+
+  return router;
+};

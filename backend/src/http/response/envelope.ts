@@ -8,43 +8,49 @@ export type ApiEnvelope<T> = {
   status: ResponseStatus;
   http_status: number;
   message: string;
-  data: T | null;
-  errors: ErrorMap | null;
+  data?: T;
+  errors?: ErrorMap;
   code: string;
   request_id: string;
   meta?: Record<string, unknown>;
 };
 
-type EnvelopeInput<T> = {
+type SuccessInput<T> = {
   httpStatus: number;
   message: string;
-  data: T | null;
+  data: T;
+  code: string;
+  requestId: string;
+  meta?: Record<string, unknown>;
+};
+
+type ErrorInput = {
+  httpStatus: number;
+  message: string;
   code: string;
   requestId: string;
   errors?: ErrorMap | null;
   meta?: Record<string, unknown>;
 };
 
-export const successEnvelope = <T>(input: EnvelopeInput<T>): ApiEnvelope<T> => {
+export const successEnvelope = <T>(input: SuccessInput<T>): ApiEnvelope<T> => {
   return {
     status: "success",
     http_status: input.httpStatus,
     message: input.message,
     data: input.data,
-    errors: null,
     code: input.code,
     request_id: input.requestId,
     ...(input.meta ? { meta: input.meta } : {}),
   };
 };
 
-export const errorEnvelope = <T>(input: EnvelopeInput<T>): ApiEnvelope<T> => {
+export const errorEnvelope = (input: ErrorInput): ApiEnvelope<never> => {
   return {
     status: "error",
     http_status: input.httpStatus,
     message: input.message,
-    data: null,
-    errors: input.errors ?? null,
+    ...(input.errors ? { errors: input.errors } : {}),
     code: input.code,
     request_id: input.requestId,
     ...(input.meta ? { meta: input.meta } : {}),
