@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tsl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: the_startup_lens
+      POSTGRES_USER: tsl
+      POSTGRES_PASSWORD: tsl
+    ports:
+      - "5432:5432"
+    volumes:
+      - tsl_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tsl -d the_startup_lens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  tsl_postgres_data:
