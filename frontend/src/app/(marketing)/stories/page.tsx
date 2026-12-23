@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DEMO_STORIES } from "@/data/demo/stories";
+import { fetchPublicStories } from "@/lib/api/public";
 import StoriesMasthead from "@/components/stories/hero/StoriesMasthead";
 import FeaturedStory from "@/components/stories/featured/FeaturedStory";
 import StoryFeed from "@/components/stories/feed/StoryFeed";
@@ -35,10 +36,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StoriesListingPage() {
+export default async function StoriesListingPage() {
+  const stories = await fetchPublicStories(DEMO_STORIES);
   const featuredStory =
-    DEMO_STORIES.find((story) => story.featured) || DEMO_STORIES[0];
-  const latestStories = DEMO_STORIES.filter(
+    stories.find((story) => story.featured) || stories[0];
+  const latestStories = stories.filter(
     (story) => story.id !== featuredStory.id
   );
 

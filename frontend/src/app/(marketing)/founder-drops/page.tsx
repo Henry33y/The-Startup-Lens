@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Play, ArrowUpRight, Clock } from "lucide-react";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import { fetchPublicFounderDrops } from "@/lib/api/public";
 
 export const metadata: Metadata = {
   title: "Founder Drops | The Startup Lens",
@@ -32,7 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FounderDropsPage() {
+export default async function FounderDropsPage() {
+  const drops = await fetchPublicFounderDrops(DEMO_FOUNDER_DROPS);
+
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 sm:pt-40 pb-24 sm:pb-32">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-16">
@@ -53,7 +56,7 @@ export default function FounderDropsPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {DEMO_FOUNDER_DROPS.map((drop) => (
+          {drops.map((drop) => (
             <Link
               key={drop.id}
               href={`/founder-drops/${drop.slug}`}

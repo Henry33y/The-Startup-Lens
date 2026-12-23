@@ -4,19 +4,19 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Heart } from "lucide-react";
 import Reveal from "@/components/shared/motion/Reveal";
+import { cheerStartupApi } from "@/lib/api/builders";
 
 const HEART_SPRING = { type: "spring", stiffness: 420, damping: 16 } as const;
 const COUNT_DURATION_SECONDS = 0.18;
 
 interface StartupCheerProps {
+  startupId?: string;
   startupName: string;
   initialCheers: number;
 }
 
-// Cheers are optimistic local state because the marketing site has no write
-// endpoint yet. Keeping the count here makes the interaction real for the
-// reader without pretending the number persists across reloads.
 export default function StartupCheer({
+  startupId,
   startupName,
   initialCheers,
 }: StartupCheerProps) {
@@ -24,10 +24,17 @@ export default function StartupCheer({
   const [cheers, setCheers] = useState(initialCheers);
   const reducedMotion = useReducedMotion();
 
-  const toggleCheer = () => {
+  const toggleCheer = async () => {
     const nextIsCheering = !isCheering;
     setCheers((current) => current + (nextIsCheering ? 1 : -1));
     setIsCheering(nextIsCheering);
+
+    if (nextIsCheering && startupId) {
+      const updated = await cheerStartupApi(startupId);
+      if (updated) {
+        setCheers(updated.cheersCount);
+      }
+    }
   };
 
   return (

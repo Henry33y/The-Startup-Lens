@@ -13,6 +13,10 @@ import {
 import Reveal from "@/components/shared/motion/Reveal";
 import JourneyTimeline from "@/components/builders/detail/timeline/JourneyTimeline";
 import { getBuilderProfile } from "@/components/builders/detail/model/builderProfile";
+import {
+  fetchPublicBuilderByUsername,
+  fetchPublicBuilderJourneys,
+} from "@/lib/api/public";
 
 interface BuilderProfilePageProps {
   params: Promise<{ username: string }>;
@@ -22,7 +26,9 @@ export async function generateMetadata({
   params,
 }: BuilderProfilePageProps): Promise<Metadata> {
   const { username } = await params;
-  const { builder } = getBuilderProfile(username);
+  const liveBuilder = await fetchPublicBuilderByUsername(username);
+  const { builder: fallbackBuilder } = getBuilderProfile(username);
+  const builder = liveBuilder ?? fallbackBuilder;
   const title = `${builder.displayName} (${builder.role}) | The Startup Lens`;
 
   return {
@@ -51,16 +57,22 @@ export default async function BuilderProfilePage({
   params,
 }: BuilderProfilePageProps) {
   const { username } = await params;
+  const [liveBuilder, liveJourneys] = await Promise.all([
+    fetchPublicBuilderByUsername(username),
+    fetchPublicBuilderJourneys(username),
+  ]);
+  const fallback = getBuilderProfile(username);
+  const builder = liveBuilder ?? fallback.builder;
+  const journeys =
+    liveJourneys && liveJourneys.length > 0 ? liveJourneys : fallback.journeys;
   const {
-    builder,
     builderIndex,
     startup,
-    journeys,
     founderDrop,
     relatedBuilders,
     joinedDate,
     stats,
-  } = getBuilderProfile(username);
+  } = fallback;
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">

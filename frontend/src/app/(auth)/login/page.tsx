@@ -5,13 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import AuthSplitLayout from "@/components/auth/AuthSplitLayout";
-import { auth } from "@/lib/firebase/config";
-import {
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  sendPasswordResetEmail,
-} from "firebase/auth";
+import { ApiError } from "@/lib/api/client";
+import { loginWithEmailApi } from "@/lib/api/auth";
 
 function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -53,21 +48,20 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      if (auth.app.options.apiKey && auth.app.options.apiKey !== "demo-api-key") {
-        await signInWithEmailAndPassword(auth, email, password);
-      } else {
-        // Smooth demo fallback for preview environments
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
+      await loginWithEmailApi({
+        email: email.trim(),
+        password,
+      });
       router.push("/dashboard");
     } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-        setError("Invalid email address or password. Please verify and try again.");
-      } else if (code === "auth/too-many-requests") {
-        setError("Too many attempts. Please wait a few moments and try again.");
+      if (err instanceof ApiError) {
+        if (err.code === "INVALID_CREDENTIALS") {
+          setError("Invalid email address or password. Please verify and try again.");
+        } else {
+          setError(err.message);
+        }
       } else {
-        setError("Unable to authenticate. Please check your network connection.");
+        setError("Unable to reach the backend server. Please ensure it is running on port 4000.");
       }
     } finally {
       setLoading(false);
@@ -75,42 +69,11 @@ export default function LoginPage() {
   };
 
   const handleGoogleSignIn = async () => {
-    setError(null);
-    setGoogleLoading(true);
-
-    try {
-      if (auth.app.options.apiKey && auth.app.options.apiKey !== "demo-api-key") {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
-      router.push("/dashboard");
-    } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code !== "auth/popup-closed-by-user") {
-        setError("Google authentication could not be completed. Please try again.");
-      }
-    } finally {
-      setGoogleLoading(false);
-    }
+    setError("Google Sign-In requires GOOGLE_CLIENT_ID to be configured on the backend.");
   };
 
   const handleForgotPassword = async () => {
-    if (!email) {
-      setError("Please enter your email address above to receive a reset link.");
-      return;
-    }
-    setError(null);
-    try {
-      if (auth.app.options.apiKey && auth.app.options.apiKey !== "demo-api-key") {
-        await sendPasswordResetEmail(auth, email);
-      }
-      setResetSent(true);
-      setTimeout(() => setResetSent(false), 5000);
-    } catch {
-      setError("Unable to send password reset email. Please ensure your email is valid.");
-    }
+    setError("Password reset emails are not enabled yet on this backend.");
   };
 
   return (

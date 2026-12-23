@@ -3,16 +3,37 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, MapPin } from "lucide-react";
+import { submitContactApi } from "@/lib/api/intake";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await submitContactApi({
+        name: name.trim(),
+        email: email.trim(),
+        message: message.trim(),
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not send message. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -147,11 +168,18 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  {error && (
+                    <p role="alert" className="text-xs text-red-400 font-sans">
+                      {error}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_0_20px_rgba(0,212,255,0.3)]"
+                    disabled={submitting}
+                    className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_0_20px_rgba(0,212,255,0.3)] disabled:opacity-60"
                   >
-                    <span>SEND MESSAGE</span>
+                    <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>

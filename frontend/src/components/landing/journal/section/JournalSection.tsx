@@ -4,11 +4,13 @@ import SectionIntro from "@/components/landing/shared/SectionIntro";
 import Reveal from "@/components/shared/motion/Reveal";
 import JournalCard from "@/components/landing/journal/components/JournalCard";
 import { DEMO_STORIES } from "@/data/demo/stories";
+import { fetchPublicStories } from "@/lib/api/public";
 
 const CARD_STAGGER_SECONDS = 0.09;
 
-export default function JournalSection() {
-  const stories = DEMO_STORIES.slice(0, 3);
+export default async function JournalSection() {
+  const allStories = await fetchPublicStories(DEMO_STORIES);
+  const stories = allStories.slice(0, 3);
 
   return (
     <section className="lens-section-light relative bg-tsl-black-soft py-24 sm:py-32">

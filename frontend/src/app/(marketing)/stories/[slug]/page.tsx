@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, Share2 } from "lucide-react";
 import { DEMO_STORIES } from "@/data/demo/stories";
+import { fetchPublicStoryBySlug } from "@/lib/api/public";
 import Reveal from "@/components/shared/motion/Reveal";
 import ReadingProgress from "@/components/stories/detail/progress/ReadingProgress";
 
@@ -15,7 +16,9 @@ export async function generateMetadata({
 }: StoryDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const story =
-    DEMO_STORIES.find((item) => item.slug === slug) || DEMO_STORIES[0];
+    (await fetchPublicStoryBySlug(slug)) ||
+    DEMO_STORIES.find((item) => item.slug === slug) ||
+    DEMO_STORIES[0];
   const title = `${story.title} | The Startup Lens`;
 
   return {
@@ -48,7 +51,10 @@ const DATE_FORMAT: Intl.DateTimeFormatOptions = {
 
 export default async function StoryDetailPage({ params }: StoryDetailPageProps) {
   const { slug } = await params;
-  const story = DEMO_STORIES.find((item) => item.slug === slug) || DEMO_STORIES[0];
+  const story =
+    (await fetchPublicStoryBySlug(slug)) ||
+    DEMO_STORIES.find((item) => item.slug === slug) ||
+    DEMO_STORIES[0];
   const publishedDate = new Date(story.createdAt).toLocaleDateString(
     "en-US",
     DATE_FORMAT

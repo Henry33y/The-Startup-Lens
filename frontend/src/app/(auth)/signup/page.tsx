@@ -5,13 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
 import AuthSplitLayout from "@/components/auth/AuthSplitLayout";
-import { auth } from "@/lib/firebase/config";
-import {
-  createUserWithEmailAndPassword,
-  updateProfile,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from "firebase/auth";
+import { ApiError } from "@/lib/api/client";
+import { signupWithEmailApi } from "@/lib/api/auth";
 
 const SECTORS = [
   "Fintech",
@@ -69,35 +64,30 @@ export default function SignUpPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters long.");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters long.");
       return;
     }
 
     setLoading(true);
 
     try {
-      if (auth.app.options.apiKey && auth.app.options.apiKey !== "demo-api-key") {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const displayName = `${firstName} ${lastName}`.trim();
-        if (displayName && userCredential.user) {
-          await updateProfile(userCredential.user, { displayName });
-        }
-      } else {
-        // Smooth demo fallback for preview environments
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
+      const displayName = `${firstName} ${lastName}`.trim() || email.split("@")[0];
+      await signupWithEmailApi({
+        email: email.trim(),
+        password,
+        displayName,
+      });
       router.push("/onboarding");
     } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code === "auth/email-already-in-use") {
-        setError("An account with this email address already exists. Please sign in instead.");
-      } else if (code === "auth/invalid-email") {
-        setError("Please enter a valid email address.");
-      } else if (code === "auth/weak-password") {
-        setError("Password is too weak. Please use a stronger password.");
+      if (err instanceof ApiError) {
+        if (err.code === "EMAIL_ALREADY_IN_USE") {
+          setError("An account with this email address already exists. Please sign in instead.");
+        } else {
+          setError(err.message);
+        }
       } else {
-        setError("Unable to create account. Please check your connection and try again.");
+        setError("Unable to reach the backend server. Please ensure it is running on port 4000.");
       }
     } finally {
       setLoading(false);
@@ -105,25 +95,7 @@ export default function SignUpPage() {
   };
 
   const handleGoogleSignUp = async () => {
-    setError(null);
-    setGoogleLoading(true);
-
-    try {
-      if (auth.app.options.apiKey && auth.app.options.apiKey !== "demo-api-key") {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
-      router.push("/onboarding");
-    } catch (err: unknown) {
-      const code = (err as { code?: string })?.code;
-      if (code !== "auth/popup-closed-by-user") {
-        setError("Google authentication could not be completed. Please try again.");
-      }
-    } finally {
-      setGoogleLoading(false);
-    }
+    setError("Google Sign-Up requires GOOGLE_CLIENT_ID to be configured on the backend.");
   };
 
   return (

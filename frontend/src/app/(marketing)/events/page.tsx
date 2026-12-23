@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { fetchPublicEvents } from "@/lib/api/public";
 import EventsDirectory, { type EventItem } from "@/components/events/EventsDirectory";
 
 export const metadata: Metadata = {
@@ -132,7 +133,9 @@ const EVENTS: EventItem[] = [
   },
 ];
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const events = await fetchPublicEvents(EVENTS);
+
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       <section className="pb-16 pt-32 sm:pb-24 sm:pt-40">
@@ -154,7 +157,7 @@ export default function EventsPage() {
       </section>
 
       <div className="lens-section-light">
-        <EventsDirectory events={EVENTS} />
+        <EventsDirectory events={events} />
       </div>
 
       <section className="lens-section-blue py-16 sm:py-20">

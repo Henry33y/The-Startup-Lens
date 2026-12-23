@@ -1,0 +1,14 @@
+-- Enable Row Level Security across all application tables.
+-- Because the Express API connects as the Postgres owner/service role, it bypasses
+-- RLS, while direct public Supabase PostgREST (anon/authenticated) access is locked down.
+ALTER TABLE IF EXISTS users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS builders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS startups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS journey_entries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS connections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS stories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS founder_drops ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS contact_messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS newsletter_subscribers ENABLE ROW LEVEL SECURITY;

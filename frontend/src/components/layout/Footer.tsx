@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import Logo from "@/components/shared/Logo";
-import { db } from "@/lib/firebase/config";
+import { subscribeNewsletterApi } from "@/lib/api/intake";
 import { CheckCircle2 } from "lucide-react";
 
 const FOOTER_COLUMNS = [
@@ -59,13 +58,7 @@ export default function Footer() {
     setError(null);
 
     try {
-      if (process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
-        await addDoc(collection(db, "newsletter_subscribers"), {
-          email: trimmedEmail,
-          source: "footer",
-          createdAt: serverTimestamp(),
-        });
-      }
+      await subscribeNewsletterApi(trimmedEmail);
       setSubscribed(true);
       setEmail("");
     } catch (err) {

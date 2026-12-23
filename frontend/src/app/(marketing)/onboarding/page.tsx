@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { onAuthStateChanged } from "firebase/auth";
 import { ArrowLeft, ArrowRight, CheckCircle2, Rocket, User } from "lucide-react";
-import { auth } from "@/lib/firebase/config";
+import { getCurrentUserApi } from "@/lib/api/auth";
+import { ApiError } from "@/lib/api/client";
 import {
+  createMyBuilderApi,
+  getMyBuilderApi,
   LOOKING_FOR_OPTIONS,
-  saveBuilderProfile,
-  type BuilderWorkspaceProfile,
-} from "@/lib/firebase/builders";
+} from "@/lib/api/builders";
 import type { Stage } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,6 @@ const STAGES: Stage[] = ["Idea", "MVP", "Launched"];
 export default function OnboardingPage() {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
-  const [uid, setUid] = useState("demo-builder");
   const [displayName, setDisplayName] = useState("");
   const [username, setUsername] = useState("");
   const [role, setRole] = useState("Founder & Builder");
@@ -41,24 +40,37 @@ export default function OnboardingPage() {
   const [stage, setStage] = useState<Stage>("Idea");
   const [lookingFor, setLookingFor] = useState<string[]>(["Feedback"]);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUid(user.uid);
-        if (user.displayName && !displayName) {
-          setDisplayName(user.displayName);
-          setUsername(
-            user.displayName
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "_")
-              .replace(/^_|_$/g, "")
-          );
-        }
+    let active = true;
+    (async () => {
+      const user = await getCurrentUserApi();
+      if (!active) return;
+      if (!user) {
+        router.replace("/login");
+        return;
       }
-    });
-    return () => unsub();
-  }, [displayName]);
+      const existing = await getMyBuilderApi().catch(() => null);
+      if (!active) return;
+      if (existing) {
+        router.replace("/dashboard");
+        return;
+      }
+      if (user.displayName) {
+        setDisplayName(user.displayName);
+        setUsername(
+          user.displayName
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")
+        );
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const toggleItem = (
     list: string[],
@@ -76,38 +88,45 @@ export default function OnboardingPage() {
     e.preventDefault();
     if (saving) return;
     setSaving(true);
+    setError(null);
 
     const cleanName = displayName.trim() || "New Builder";
     const cleanHandle =
-      username.trim() ||
+      username
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-|-$/g, "") ||
       cleanName
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_|_$/g, "") ||
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") ||
       "builder";
 
-    const profile: BuilderWorkspaceProfile = {
-      uid,
-      displayName: cleanName,
-      username: cleanHandle,
-      role: role.trim() || "Founder",
-      bio:
-        bio.trim() ||
-        `Building ${startupName.trim() || "new products"} from ${city || country}.`,
-      country: country.trim() || "Ghana",
-      city: city.trim() || "Accra",
-      skills,
-      lookingFor,
-      startupName: startupName.trim() || "Stealth Build",
-      stage,
-      avatarUrl:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
-      updatedAt: new Date().toISOString(),
-    };
-
     try {
-      await saveBuilderProfile(profile);
+      await createMyBuilderApi({
+        username: cleanHandle,
+        displayName: cleanName,
+        role: role.trim() || "Founder",
+        bio:
+          bio.trim() ||
+          `Building ${startupName.trim() || "new products"} from ${city || country}.`,
+        country: country.trim() || "Ghana",
+        city: city.trim() || "Accra",
+        avatarUrl:
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
+        skills: skills.length > 0 ? skills : ["Product"],
+        lookingFor: lookingFor.length > 0 ? lookingFor : ["Feedback"],
+        startupName: startupName.trim() || "Stealth Build",
+        stage,
+      });
       router.push("/dashboard");
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message);
+      } else {
+        setError("Could not save builder profile. Please try again.");
+      }
     } finally {
       setSaving(false);
     }
@@ -145,6 +164,15 @@ export default function OnboardingPage() {
           onSubmit={handleFinish}
           className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-7 shadow-sm sm:p-10"
         >
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-xs text-red-500"
+            >
+              {error}
+            </div>
+          )}
+
           {step === 1 ? (
             <div className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -170,7 +198,7 @@ export default function OnboardingPage() {
                     htmlFor="ob-username"
                     className="font-mono text-xs uppercase text-tsl-grey"
                   >
-                    Username
+                    Username (lowercase, hyphens)
                   </label>
                   <input
                     id="ob-username"
@@ -178,7 +206,7 @@ export default function OnboardingPage() {
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="kwame_mensah"
+                    placeholder="kwame-mensah"
                     className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
                   />
                 </div>

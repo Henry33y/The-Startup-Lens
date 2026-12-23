@@ -14,6 +14,7 @@ import {
   getRelatedStartups,
   getStartupProfile,
 } from "@/components/startups/detail/model/startupProfile";
+import { fetchPublicStartupBySlug } from "@/lib/api/public";
 
 interface StartupDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -23,7 +24,17 @@ export async function generateMetadata({
   params,
 }: StartupDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const profile = getStartupProfile(slug);
+  const live = await fetchPublicStartupBySlug(slug);
+  const profile = live
+    ? {
+        name: live.name,
+        slug: live.slug,
+        category: live.category,
+        tagline: live.tagline,
+        description: live.description,
+        coverImageUrl: live.coverImageUrl,
+      }
+    : getStartupProfile(slug);
 
   if (!profile) {
     return {
@@ -59,12 +70,55 @@ export default async function StartupDetailPage({
   params,
 }: StartupDetailPageProps) {
   const { slug } = await params;
-  const profile = getStartupProfile(slug);
+  const [live, fallbackProfile] = await Promise.all([
+    fetchPublicStartupBySlug(slug),
+    Promise.resolve(getStartupProfile(slug)),
+  ]);
 
-  if (!profile) notFound();
+  if (!live && !fallbackProfile) notFound();
+
+  const profile = fallbackProfile
+    ? {
+        ...fallbackProfile,
+        ...(live
+          ? {
+              name: live.name,
+              tagline: live.tagline,
+              description: live.description,
+              problem: live.problem,
+              solution: live.solution,
+              coverImageUrl: live.coverImageUrl || fallbackProfile.coverImageUrl,
+            }
+          : {}),
+      }
+    : {
+        id: live!.id,
+        name: live!.name,
+        slug: live!.slug,
+        tagline: live!.tagline,
+        description: live!.description,
+        problem: live!.problem,
+        solution: live!.solution,
+        category: live!.category,
+        stage: live!.stage,
+        country: live!.country,
+        city: live!.city || "",
+        countryFlag: "",
+        coverImageUrl:
+          live!.coverImageUrl ||
+          "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&q=80&w=1200",
+        founders: live!.founders.map((f) => ({
+          name: f.name,
+          role: f.role,
+          avatarUrl: f.avatarUrl,
+        })),
+        createdAt: live!.createdAt,
+        story: undefined,
+      };
 
   const story = profile.story;
   const related = getRelatedStartups(profile.slug);
+  const initialCheers = live?.cheersCount ?? story?.cheersCount ?? 0;
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
@@ -109,10 +163,11 @@ export default async function StartupDetailPage({
       </div>
 
       <div className="mx-auto w-full max-w-container space-y-14 px-6 py-16 sm:px-10 sm:py-24 lg:px-16 xl:px-20">
-        {story && (
+        {(live || story) && (
           <StartupCheer
-            startupName={story.name}
-            initialCheers={story.cheersCount}
+            startupId={live?.id}
+            startupName={profile.name}
+            initialCheers={initialCheers}
           />
         )}
 

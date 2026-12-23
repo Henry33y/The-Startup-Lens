@@ -5,6 +5,10 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Play, Clock, ArrowUpRight, Sparkles } from "lucide-react";
 import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 import { DEMO_BUILDERS } from "@/data/demo/builders";
+import {
+  fetchPublicFounderDropBySlug,
+  fetchPublicFounderDrops,
+} from "@/lib/api/public";
 
 interface FounderDropPageProps {
   params: Promise<{ slug: string }>;
@@ -15,6 +19,7 @@ export async function generateMetadata({
 }: FounderDropPageProps): Promise<Metadata> {
   const { slug } = await params;
   const drop =
+    (await fetchPublicFounderDropBySlug(slug)) ||
     DEMO_FOUNDER_DROPS.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
     DEMO_FOUNDER_DROPS[0];
 
@@ -51,9 +56,15 @@ export async function generateMetadata({
 export default async function FounderDropDetailPage({ params }: FounderDropPageProps) {
   const { slug } = await params;
 
+  const [liveDrop, allDrops] = await Promise.all([
+    fetchPublicFounderDropBySlug(slug),
+    fetchPublicFounderDrops(DEMO_FOUNDER_DROPS),
+  ]);
+
   const drop =
-    DEMO_FOUNDER_DROPS.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
-    DEMO_FOUNDER_DROPS[0];
+    liveDrop ||
+    allDrops.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
+    allDrops[0];
 
   if (!drop) {
     notFound();
@@ -63,7 +74,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
     (b) => b.displayName.toLowerCase() === drop.founderName.toLowerCase()
   );
 
-  const relatedDrops = DEMO_FOUNDER_DROPS.filter((d) => d.id !== drop.id);
+  const relatedDrops = allDrops.filter((d) => d.id !== drop.id);
 
   const videoSchema = {
     "@context": "https://schema.org",
