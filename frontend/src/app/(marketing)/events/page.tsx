@@ -172,7 +172,7 @@ export default async function EventsPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-[#0284C7] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 min-h-11 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
           >
             <span>List or Partner With Us</span>
             <ArrowUpRight className="h-4 w-4" />

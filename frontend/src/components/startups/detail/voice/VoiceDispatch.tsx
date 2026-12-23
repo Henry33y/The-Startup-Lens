@@ -183,7 +183,7 @@ export default function VoiceDispatch({
               type="button"
               onClick={togglePlayback}
               aria-label={isPlaying ? "Pause voice dispatch" : "Play voice dispatch"}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tsl-blue text-white transition-opacity hover:opacity-90"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tsl-blue text-tsl-black transition-opacity hover:opacity-90"
             >
               {isPlaying ? (
                 <Pause className="h-5 w-5 fill-current" />

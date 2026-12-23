@@ -4,7 +4,7 @@ import { ArrowUpRight, Layers, MapPin, ShieldCheck } from "lucide-react";
 import { Builder } from "@/types";
 
 const STAGE_STYLES: Record<string, string> = {
-  launched: "bg-tsl-blue text-white",
+  launched: "bg-tsl-blue text-tsl-black",
   mvp: "bg-tsl-blue/15 text-tsl-blue border border-tsl-blue/30",
   idea: "bg-tsl-surface border border-tsl-surface-border text-tsl-grey",
 };
@@ -29,7 +29,7 @@ export default function BuilderCard({
   return (
     <Link
       href={`/builders/${builder.username}`}
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-all duration-300 hover:-translate-y-1 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl sm:p-7"
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-all duration-300 hover:-translate-y-1 hover:border-tsl-blue hover:shadow-[0_20px_50px_-20px_rgba(0,212,255,0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
     >
       <div>
         {/* Top Pass Header */}
@@ -62,7 +62,7 @@ export default function BuilderCard({
           <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-tsl-surface-border bg-tsl-surface transition-colors duration-300 group-hover:border-tsl-blue">
             <Image
               src={builder.avatarUrl}
-              alt={builder.displayName}
+              alt=""
               fill
               priority={priority}
               unoptimized
@@ -89,7 +89,7 @@ export default function BuilderCard({
         </div>
 
         {/* Venture Highlight Pill */}
-        <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-tsl-blue/20 bg-tsl-blue/[0.06] px-4 py-3">
+        <div className="mt-5 flex flex-col gap-1 rounded-2xl border border-tsl-blue/20 bg-tsl-blue/[0.06] px-4 py-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between min-[420px]:gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-tsl-blue">
               <Layers className="h-3 w-3" />
@@ -99,7 +99,7 @@ export default function BuilderCard({
               {builder.startupName}
             </p>
           </div>
-          <span className="shrink-0 truncate font-mono text-[10px] uppercase tracking-wider text-tsl-grey">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-tsl-grey min-[420px]:max-w-[45%] min-[420px]:shrink-0 min-[420px]:truncate min-[420px]:text-right">
             {builder.role}
           </span>
         </div>
@@ -129,7 +129,7 @@ export default function BuilderCard({
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-tsl-blue">
             <span>View Dossier</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-tsl-blue/30 bg-tsl-blue/10 text-tsl-blue transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-tsl-blue/30 bg-tsl-blue/10 text-tsl-blue transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-tsl-black">
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </span>

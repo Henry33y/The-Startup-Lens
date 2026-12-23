@@ -30,7 +30,7 @@ export default function FounderDrop() {
 
           <Link
             href="/founder-drops"
-            className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-tsl-grey hover:text-tsl-blue transition-colors group"
+            className="group inline-flex min-h-11 items-center space-x-2 text-xs font-mono uppercase tracking-widest text-tsl-grey hover:text-tsl-blue transition-colors"
           >
             <span>EXPLORE ALL DROPS</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -42,7 +42,7 @@ export default function FounderDrop() {
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] bg-tsl-surface border border-tsl-dark-grey overflow-hidden group">
             <Image
               src={drop.videoThumbnailUrl}
-              alt={drop.title}
+              alt=""
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale-[20%]"
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -53,7 +53,8 @@ export default function FounderDrop() {
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
               className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-              aria-label="Play video drop"
+              aria-label={isPlaying ? "Pause video drop" : "Play video drop"}
+              aria-pressed={isPlaying}
             >
               <div className="w-16 h-16 rounded-full bg-tsl-blue text-tsl-black flex items-center justify-center shadow-[0_0_30px_#00D4FF] hover:bg-tsl-white transition-all">
                 <Play className="w-6 h-6 fill-tsl-black ml-1" />
@@ -86,7 +87,7 @@ export default function FounderDrop() {
                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-tsl-dark-grey">
                   <Image
                     src={drop.avatarUrl}
-                    alt={drop.founderName}
+                    alt=""
                     fill
                     className="object-cover"
                   />
@@ -103,7 +104,7 @@ export default function FounderDrop() {
 
               <Link
                 href={`/founder-drops/${drop.slug}`}
-                className="px-4 py-2 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-all"
+                className="inline-flex min-h-11 items-center px-4 py-2 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-all"
               >
                 WATCH DROP
               </Link>

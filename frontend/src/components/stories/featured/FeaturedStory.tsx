@@ -33,7 +33,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
           <div className="relative min-h-[300px] overflow-hidden sm:min-h-[420px] lg:col-span-7">
             <Image
               src={story.coverImageUrl}
-              alt={story.title}
+              alt=""
               fill
               priority
               unoptimized
@@ -70,7 +70,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
                 <div className="relative h-10 w-10 overflow-hidden rounded-full">
                   <Image
                     src={story.author.avatarUrl}
-                    alt={story.author.name}
+                    alt=""
                     fill
                     unoptimized
                     sizes="40px"

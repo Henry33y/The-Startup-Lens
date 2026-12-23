@@ -18,7 +18,7 @@ export default function LensTabs({ activeView, onSelect }: LensTabsProps) {
   return (
     <div
       className="mt-9 space-y-2"
-      role="tablist"
+      role="group"
       aria-label="Ways to view a builder"
     >
       {LENS_VIEWS.map((view) => {
@@ -29,8 +29,7 @@ export default function LensTabs({ activeView, onSelect }: LensTabsProps) {
           <button
             key={view.id}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onSelect(view.id)}
             className="relative w-full rounded-2xl p-4 text-left"
           >

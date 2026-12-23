@@ -130,7 +130,7 @@ export default function Select({
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex w-full cursor-pointer items-center gap-2 rounded-full border border-tsl-surface-border bg-tsl-surface py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:border-tsl-blue focus-visible:border-tsl-blue",
+          "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-full border border-tsl-surface-border bg-tsl-surface py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:border-tsl-blue focus-visible:border-tsl-blue focus-visible:ring-2 focus-visible:ring-tsl-blue/30",
           icon ? "pl-3.5 pr-3.5" : "pl-4 pr-3.5",
           isOpen && "border-tsl-blue",
           buttonClassName
@@ -163,7 +163,7 @@ export default function Select({
               duration: MENU_DURATION_SECONDS,
               ease: MENU_EASE,
             }}
-            className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-y-auto rounded-2xl bg-[#141414] p-1.5"
+            className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-y-auto rounded-2xl border border-white/10 bg-[#141414] p-1.5 shadow-xl"
           >
             {options.map((option, index) => {
               const isSelected = option.value === value;
@@ -179,7 +179,7 @@ export default function Select({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => selectOption(option)}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em]",
+                    "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em]",
                     isActive
                       ? "bg-white/[0.08] text-tsl-white"
                       : "text-tsl-grey",

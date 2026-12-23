@@ -4,19 +4,19 @@ import Reveal from "@/components/shared/motion/Reveal";
 
 export default function DiscoveryCTA() {
   return (
-    <section className="relative overflow-hidden bg-lens-cream py-20 text-tsl-black sm:py-28">
+    <section className="relative overflow-hidden bg-lens-cream py-20 text-[#12202F] sm:py-28">
       <div className="mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <Reveal className="mx-auto max-w-3xl">
-          <div className="flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-black/50">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-black" />
+          <div className="flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.24em] text-[#5E7285]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0277B6]" />
             Get discovered
           </div>
 
-          <h2 className="mt-6 font-display text-3xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-tsl-black sm:text-5xl">
+          <h2 className="mt-6 font-display text-3xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#12202F] sm:text-5xl">
             Building something worth a closer look?
           </h2>
 
-          <p className="mx-auto mt-5 max-w-xl font-inter text-base leading-relaxed text-tsl-black/65 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-xl font-inter text-base leading-relaxed text-[#3D5064] sm:text-lg">
             Put your profile, product, or story on the lens and let the
             ecosystem find you before everyone else does.
           </p>
@@ -24,7 +24,7 @@ export default function DiscoveryCTA() {
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/signup"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-tsl-black px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-white transition-colors duration-300 hover:bg-tsl-blue hover:text-tsl-black"
+              className="group inline-flex items-center justify-center gap-2 min-h-11 rounded-full bg-[#12202F] px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#0277B6]"
             >
               Join the Lens
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -32,7 +32,7 @@ export default function DiscoveryCTA() {
 
             <Link
               href="/submit"
-              className="inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-black/60 transition-colors hover:text-tsl-black"
+              className="inline-flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.18em] min-h-11 text-[#5E7285] transition-colors hover:text-[#12202F]"
             >
               Submit a startup
               <ArrowUpRight className="h-3.5 w-3.5" />

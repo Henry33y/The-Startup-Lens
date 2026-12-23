@@ -26,7 +26,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
       <Reveal>
         <Link
           href="/startups"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full pr-2 text-[11px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to all startups
@@ -38,7 +38,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-tsl-surface">
             <Image
               src={profile.coverImageUrl}
-              alt={profile.name}
+              alt=""
               fill
               priority
               unoptimized
@@ -46,15 +46,16 @@ export default function StartupHero({ profile }: StartupHeroProps) {
               className="object-cover"
             />
 
-            <span className="absolute left-4 top-4 bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
-              {profile.category}
-            </span>
-
-            <span
-              className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] ${tone.chip}`}
-            >
-              <span className={`h-1 w-1 rounded-full ${tone.dot}`} />
-              {profile.stage}
+            <span className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
+              <span className="min-w-0 truncate bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-tsl-black">
+                {profile.category}
+              </span>
+              <span
+                className={`inline-flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] ${tone.chip}`}
+              >
+                <span className={`h-1 w-1 shrink-0 rounded-full ${tone.dot}`} />
+                <span className="truncate">{profile.stage}</span>
+              </span>
             </span>
           </div>
         </Reveal>
@@ -93,14 +94,14 @@ export default function StartupHero({ profile }: StartupHeroProps) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/signup"
-              className="group inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               Request an intro
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/builders"
-              className="inline-flex items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-white-soft transition-colors duration-300 hover:border-tsl-blue/60 hover:text-tsl-blue"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-white-soft transition-colors duration-300 hover:border-tsl-blue/60 hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               Meet the builders
             </Link>

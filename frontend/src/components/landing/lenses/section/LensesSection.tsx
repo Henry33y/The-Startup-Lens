@@ -55,7 +55,6 @@ export default function LensesSection() {
                     duration: TAB_TRANSITION_SECONDS,
                     ease: "easeOut",
                   }}
-                  role="tabpanel"
                   aria-label={activeConfig.label}
                 >
                   {activeView === "story" && <StoryPanel />}

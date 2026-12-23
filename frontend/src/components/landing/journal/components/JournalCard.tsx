@@ -13,7 +13,7 @@ export default function JournalCard({ story }: JournalCardProps) {
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
         <Image
           src={story.coverImageUrl}
-          alt={story.title}
+          alt=""
           fill
           sizes="(max-width: 768px) 100vw, 360px"
           className="object-cover transition-transform duration-700 group-hover:scale-105"

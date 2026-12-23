@@ -23,7 +23,7 @@ export default function StoryCard({
         <div className="relative min-h-[260px] overflow-hidden bg-tsl-surface md:col-span-6 sm:min-h-[320px]">
           <Image
             src={story.coverImageUrl}
-            alt={story.title}
+            alt=""
             fill
             priority={priority}
             unoptimized
@@ -78,7 +78,7 @@ export default function StoryCard({
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           <Image
             src={story.coverImageUrl}
-            alt={story.title}
+            alt=""
             fill
             priority={priority}
             unoptimized

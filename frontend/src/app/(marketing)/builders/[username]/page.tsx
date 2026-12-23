@@ -206,7 +206,7 @@ export default async function BuilderProfilePage({
 
               {startup && (
                 <Reveal delay={0.04}>
-                  <div className="group rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-colors hover:border-tsl-blue/60 hover:bg-tsl-surface sm:p-8">
+                  <div className="group rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-colors hover:border-tsl-blue/60 sm:p-8">
                     <div className="flex items-center justify-between gap-4">
                       <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
                         <Layers className="h-3.5 w-3.5" />
@@ -229,7 +229,7 @@ export default async function BuilderProfilePage({
 
                     <Link
                       href={`/startups/${startup.slug}`}
-                      className="mt-6 flex items-center justify-between gap-4 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-tsl-white transition-colors duration-300 hover:border-tsl-blue hover:bg-tsl-blue hover:text-white"
+                      className="mt-6 flex items-center justify-between gap-4 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-tsl-white transition-colors duration-300 hover:border-tsl-blue hover:bg-tsl-blue hover:text-tsl-black"
                     >
                       Explore {startup.name} profile
                       <ArrowUpRight className="h-3.5 w-3.5" />

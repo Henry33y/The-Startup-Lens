@@ -84,7 +84,7 @@ export default function BuildersDirectory({
                 All profiles
               </h2>
             </div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <p aria-live="polite" className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
               Showing {filteredBuilders.length}{" "}
               {filteredBuilders.length === 1 ? "builder" : "builders"}
             </p>
@@ -92,22 +92,24 @@ export default function BuildersDirectory({
         </div>
 
         <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-3 rounded-2xl border border-tsl-surface-border bg-tsl-surface px-5 py-4 transition-colors duration-200 focus-within:border-tsl-blue">
+          <div className="flex min-h-14 items-center gap-3 rounded-2xl border border-tsl-surface-border bg-tsl-surface px-5 transition-colors duration-200 focus-within:border-tsl-blue focus-within:ring-2 focus-within:ring-tsl-blue/30">
             <Search className="h-4 w-4 shrink-0 text-tsl-blue" />
             <input
-              type="text"
+              type="search"
+              autoComplete="off"
+              enterKeyHint="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Search by name, company, skill, city or country"
               aria-label="Search builders"
-              className="w-full bg-transparent font-inter text-sm text-tsl-white outline-none placeholder:text-tsl-grey/70"
+              className="min-h-11 w-full bg-transparent font-inter text-base text-tsl-white outline-none placeholder:text-tsl-grey/70 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery !== "" && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="shrink-0 text-tsl-grey transition-colors hover:text-tsl-white"
+                className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-tsl-grey transition-colors hover:text-tsl-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -129,7 +131,7 @@ export default function BuildersDirectory({
                       type="button"
                       onClick={() => setSelectedStage(stage)}
                       aria-pressed={isActive}
-                      className={`relative rounded-full px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
                         isActive
                           ? "text-white font-bold"
                           : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
@@ -151,6 +153,7 @@ export default function BuildersDirectory({
 
             <div className="flex items-center gap-3">
               <Select
+                buttonClassName="min-h-11"
                 value={selectedCountry}
                 onChange={setSelectedCountry}
                 options={countries.map((country) => ({
@@ -166,7 +169,7 @@ export default function BuildersDirectory({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <X className="h-3 w-3" />
                   Reset
@@ -196,7 +199,7 @@ export default function BuildersDirectory({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:bg-tsl-white"
+                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   Reset all filters
                 </button>

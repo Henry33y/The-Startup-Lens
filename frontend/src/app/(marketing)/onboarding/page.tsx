@@ -167,7 +167,7 @@ export default function OnboardingPage() {
           {error && (
             <div
               role="alert"
-              className="mb-5 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-xs text-red-500"
+              className="mb-5 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-xs text-red-300"
             >
               {error}
             </div>
@@ -190,7 +190,7 @@ export default function OnboardingPage() {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="e.g. Kwame Mensah"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -207,7 +207,7 @@ export default function OnboardingPage() {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="kwame-mensah"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
               </div>
@@ -226,7 +226,7 @@ export default function OnboardingPage() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="Founder & CTO"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -242,7 +242,7 @@ export default function OnboardingPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Accra"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -258,7 +258,7 @@ export default function OnboardingPage() {
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="Ghana"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function OnboardingPage() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="What are you building or exploring right now?"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
@@ -292,10 +292,11 @@ export default function OnboardingPage() {
                         key={skill}
                         type="button"
                         onClick={() => toggleItem(skills, setSkills, skill)}
+                          aria-pressed={selected}
                         className={cn(
-                          "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                          "min-h-11 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
                           selected
-                            ? "bg-tsl-blue text-white font-semibold"
+                            ? "bg-tsl-blue text-tsl-black font-semibold"
                             : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                         )}
                       >
@@ -310,7 +311,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <span>Next: Your Build</span>
                   <ArrowRight className="h-4 w-4" />
@@ -332,7 +333,7 @@ export default function OnboardingPage() {
                   value={startupName}
                   onChange={(e) => setStartupName(e.target.value)}
                   placeholder="e.g. KudoPOS (or leave blank if exploring)"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
@@ -346,10 +347,11 @@ export default function OnboardingPage() {
                       key={s}
                       type="button"
                       onClick={() => setStage(s)}
+                          aria-pressed={stage === s}
                       className={cn(
-                        "rounded-xl border py-3 font-display text-xs font-bold uppercase tracking-wider transition-colors",
+                        "min-h-11 rounded-xl border py-3 font-display text-xs font-bold uppercase tracking-wider transition-colors",
                         stage === s
-                          ? "border-tsl-blue bg-tsl-blue text-white"
+                          ? "border-tsl-blue bg-tsl-blue text-tsl-black"
                           : "border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                       )}
                     >
@@ -374,9 +376,9 @@ export default function OnboardingPage() {
                           toggleItem(lookingFor, setLookingFor, tag)
                         }
                         className={cn(
-                          "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                          "min-h-11 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
                           selected
-                            ? "bg-tsl-blue text-white font-semibold"
+                            ? "bg-tsl-blue text-tsl-black font-semibold"
                             : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                         )}
                       >
@@ -400,7 +402,7 @@ export default function OnboardingPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {saving ? (
                     <span>Saving...</span>

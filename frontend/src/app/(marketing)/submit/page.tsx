@@ -62,7 +62,7 @@ export default function SubmitPage() {
         </div>
 
         {submitted ? (
-          <div className="surface-card p-8 sm:p-10 border border-tsl-blue text-center space-y-6 bg-tsl-surface/60">
+          <div role="status" className="surface-card p-8 sm:p-10 border border-tsl-blue text-center space-y-6 bg-tsl-surface/60">
             <div className="w-16 h-16 rounded-full bg-tsl-blue/20 border border-tsl-blue text-tsl-blue flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -79,7 +79,7 @@ export default function SubmitPage() {
             <div className="pt-4 border-t border-tsl-dark-grey/60 flex justify-center">
               <Link
                 href="/discover"
-                className="px-8 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
+                className="inline-flex min-h-11 items-center px-8 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
               >
                 RETURN TO DISCOVERY ENGINE
               </Link>
@@ -92,7 +92,8 @@ export default function SubmitPage() {
               <button
                 type="button"
                 onClick={() => setType("startup")}
-                className={`p-4 border flex items-center justify-center space-x-2 transition-all ${
+                aria-pressed={type === "startup"}
+                className={`min-h-11 p-4 border flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition-all ${
                   type === "startup"
                     ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display uppercase tracking-wider text-xs"
                     : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-mono uppercase"
@@ -105,7 +106,8 @@ export default function SubmitPage() {
               <button
                 type="button"
                 onClick={() => setType("story")}
-                className={`p-4 border flex items-center justify-center space-x-2 transition-all ${
+                aria-pressed={type === "story"}
+                className={`min-h-11 p-4 border flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition-all ${
                   type === "story"
                     ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display uppercase tracking-wider text-xs"
                     : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-mono uppercase"
@@ -128,7 +130,7 @@ export default function SubmitPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={type === "startup" ? "e.g. SolarGrid Africa" : "e.g. How We Acquired Our First 1,000 Offline Merchants"}
-                  className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                  className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                 />
               </div>
 
@@ -140,11 +142,12 @@ export default function SubmitPage() {
                   <input
                     id="submit-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Fatima Diallo (Co-founder)"
-                    className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                    className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                   />
                 </div>
 
@@ -155,11 +158,12 @@ export default function SubmitPage() {
                   <input
                     id="submit-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="fatima@domain.com"
-                    className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                    className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                   />
                 </div>
               </div>
@@ -172,7 +176,7 @@ export default function SubmitPage() {
                   id="submit-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white focus:outline-none focus:border-tsl-blue font-sans"
+                  className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                 >
                   <option value="AI">AI & Machine Learning</option>
                   <option value="Fintech">Fintech & Payments</option>
@@ -195,7 +199,7 @@ export default function SubmitPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Provide context, problem statement, key metrics, and what makes your approach unique..."
-                  className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                  className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                 />
               </div>
 

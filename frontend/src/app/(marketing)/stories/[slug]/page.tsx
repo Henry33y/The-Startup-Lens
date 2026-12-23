@@ -231,7 +231,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 <button
                   type="button"
                   aria-label="Share this story"
-                  className="flex w-full items-center justify-between rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
+                  className="flex min-h-11 w-full items-center justify-between rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
                 >
                   Share story
                   <Share2 className="h-3.5 w-3.5" />

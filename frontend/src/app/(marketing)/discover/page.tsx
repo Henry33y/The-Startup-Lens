@@ -88,14 +88,14 @@ export default function ServicesPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <span>Start a project</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/stories"
-                  className="inline-flex items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <span>See our editorial work</span>
                 </Link>
@@ -112,7 +112,7 @@ export default function ServicesPage() {
                   <p className="font-mono text-[10px] uppercase tracking-widest text-tsl-grey">
                     {stat.label}
                   </p>
-                  <p className="mt-1 font-display text-lg font-bold uppercase text-tsl-white">
+                  <p className="mt-1 break-words font-display text-base font-bold uppercase leading-tight text-tsl-white sm:text-lg">
                     {stat.value}
                   </p>
                 </div>
@@ -217,7 +217,7 @@ export default function ServicesPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               <span>Book a discovery call</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -228,7 +228,7 @@ export default function ServicesPage() {
             {CLIENT_TYPES.map((client) => (
               <div
                 key={client.who}
-                className="rounded-2xl border border-tsl-surface-border bg-tsl-surface-elevated p-5 transition-all hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-md"
+                className="rounded-2xl border border-tsl-surface-border bg-tsl-surface-elevated p-5 transition-all hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.3)]"
               >
                 <h3 className="font-display text-sm font-bold uppercase tracking-tight text-tsl-white">
                   {client.who}

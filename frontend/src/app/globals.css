@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
+/* Creative dark mode is the site-wide default: soft blue-black surfaces
+   (lifted, not pitch black), gentle borders and a bright blue accent, with
+   warm cream sections for contrast. Token names are historical — tsl-black
+   is the page background and tsl-white is the foreground. */
 @theme {
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
-  --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
-  --color-tsl-blue-glow: rgba(2, 132, 199, 0.15);
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #00D4FF;
+  --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
 
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-montserrat), sans-serif;
-  --font-mono: var(--font-montserrat), monospace;
+  --font-mono: var(--font-montserrat), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-lens-cream: #F2EFE7;
-  --color-lens-cream-deep: #E8E2D3;
+  --color-lens-cream: #F4EFE3;
+  --color-lens-cream-deep: #EAE1CE;
   --color-lens-navy: #08111A;
   --color-lens-navy-card: #0E1A26;
   --color-lens-navy-deep: #0C1826;
@@ -32,20 +36,20 @@
 :root {
   --font-space-grotesk: "Space Grotesk", sans-serif;
   --font-montserrat: "Montserrat", sans-serif;
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
-  --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #00D4FF;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
   background-color: var(--color-tsl-black);
   color: var(--color-tsl-white);
@@ -53,6 +57,11 @@ html {
 
 body {
   background-color: var(--color-tsl-black);
+  background-image: radial-gradient(
+    1200px 560px at 50% -220px,
+    rgba(56, 150, 220, 0.1),
+    transparent 65%
+  );
   color: var(--color-tsl-white);
   font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
@@ -140,6 +149,15 @@ body {
   text-transform: uppercase;
 }
 
+.heading-hero {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .heading-section {
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(2rem, 3.5vw, 3.75rem);
@@ -159,15 +177,15 @@ body {
 
 /* Lens Accent Glows & Aesthetics */
 .lens-glow {
-  box-shadow: 0 0 35px -5px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.55);
 }
 
 .lens-border {
-  border: 1px solid rgba(2, 132, 199, 0.25);
+  border: 1px solid rgba(0, 212, 255, 0.3);
 }
 
 .lens-gradient-text {
-  background: linear-gradient(135deg, #0A0A0A 20%, #0284C7 100%);
+  background: linear-gradient(135deg, #F7FAFD 20%, #00D4FF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -175,13 +193,13 @@ body {
 .surface-card {
   background-color: var(--color-tsl-surface);
   border: 1px solid var(--color-tsl-surface-border);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.6);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(2, 132, 199, 0.4);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
   transform: translateY(-2px);
 }
 
@@ -190,14 +208,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #0E1622;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #24384F;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284C7;
+  background: #00D4FF;
 }
 
 /* Africa Map Atmospheric Light Drifts */
@@ -310,75 +328,85 @@ body {
   }
 }
 
-/* The landing page runs a dark palette while the rest of the site stays light.
-   Scoping the inverted tokens with :has keeps the fixed navbar and footer in
-   sync without a client theme provider or a hydration flash. */
+/* Pages that opt into .lens-theme-dark share the same dark tokens as the
+   site default; scoping with :has keeps the fixed navbar and footer in sync
+   without a client theme provider or a hydration flash. */
 html:has(.lens-theme-dark) {
   color-scheme: dark;
-  --color-tsl-black: #050505;
-  --color-tsl-black-soft: #0A0A0A;
-  --color-tsl-surface: #101010;
-  --color-tsl-surface-border: #232323;
-  --color-tsl-surface-elevated: #171717;
-  --color-tsl-white: #F7F7F5;
-  --color-tsl-white-soft: #B9B9B4;
-  --color-tsl-grey: #85857F;
-  --color-tsl-dark-grey: #242422;
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
   --color-tsl-blue: #00D4FF;
   --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
 }
 
-/* The navbar and footer are dark on every page, including the light pages we
-   have not redesigned yet. They cannot rely on the inverted tsl tokens alone
-   because outside a dark page tsl-black resolves to white. Scoping the dark
-   values to the chrome keeps it dark without flipping the page underneath. */
+/* Navbar/footer chrome tokens, pinned to the dark palette so the chrome
+   stays consistent inside any section variant. */
 .lens-chrome-dark {
   color-scheme: dark;
-  --color-tsl-black: #050505;
-  --color-tsl-black-soft: #0A0A0A;
-  --color-tsl-surface: #101010;
-  --color-tsl-surface-border: #232323;
-  --color-tsl-surface-elevated: #171717;
-  --color-tsl-white: #F7F7F5;
-  --color-tsl-white-soft: #B9B9B4;
-  --color-tsl-grey: #85857F;
-  --color-tsl-dark-grey: #242422;
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
   --color-tsl-blue: #00D4FF;
   --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
 }
 
+/* Formerly the light section; now a raised blue-black panel so pages keep
+   section rhythm without leaving dark mode. Class name kept to avoid churn. */
+/* Warm cream contrast section: a light, editorial breathing moment inside
+   the dark site, as in the original design. */
 .lens-section-light {
   color-scheme: light;
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
+  --color-tsl-black: #F6F1E7;
+  --color-tsl-black-soft: #FBF8F1;
   --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
-  --color-tsl-blue-glow: rgba(2, 132, 199, 0.15);
+  --color-tsl-surface-border: #E4DAC6;
+  --color-tsl-surface-elevated: #F1EAD9;
+  --color-tsl-white: #12202F;
+  --color-tsl-white-soft: #3D5064;
+  --color-tsl-grey: #5E7285;
+  --color-tsl-dark-grey: #E4DAC6;
+  --color-tsl-blue: #0277B6;
+  --color-tsl-blue-glow: rgba(2, 119, 182, 0.14);
   background-color: var(--color-tsl-black);
   color: var(--color-tsl-white);
 }
 
+/* Deep signal-blue band: darker than the old flat sky blue so it sits inside
+   dark mode instead of flashing as a light section. */
+/* Bright creative blue band — vivid but friendly, with a soft light wash. */
 .lens-section-blue {
   color-scheme: dark;
-  --color-tsl-black: #0284C7;
-  --color-tsl-black-soft: #0369A1;
-  --color-tsl-surface: #0369A1;
-  --color-tsl-surface-border: rgba(255, 255, 255, 0.22);
-  --color-tsl-surface-elevated: #0369A1;
-  --color-tsl-white: #FFFFFF;
-  --color-tsl-white-soft: #E0F2FE;
-  --color-tsl-grey: #BAE6FD;
-  --color-tsl-dark-grey: rgba(255, 255, 255, 0.2);
-  --color-tsl-blue: #FFFFFF;
-  --color-tsl-blue-glow: rgba(255, 255, 255, 0.2);
-  background-color: #0284C7;
-  color: #FFFFFF;
+  --color-tsl-black: #0B5E8C;
+  --color-tsl-black-soft: #0E6B9E;
+  --color-tsl-surface: #12739F;
+  --color-tsl-surface-border: rgba(186, 230, 253, 0.35);
+  --color-tsl-surface-elevated: #177CA8;
+  --color-tsl-white: #F4FBFF;
+  --color-tsl-white-soft: #D8F0FD;
+  --color-tsl-grey: #B5E2F9;
+  --color-tsl-dark-grey: rgba(186, 230, 253, 0.35);
+  --color-tsl-blue: #7DD3FC;
+  --color-tsl-blue-glow: rgba(125, 211, 252, 0.25);
+  background-color: #0B5E8C;
+  background-image: radial-gradient(
+    1000px 480px at 85% -140px,
+    rgba(125, 211, 252, 0.28),
+    transparent 65%
+  );
+  color: #F4FBFF;
 }
 
 /* Marquee rows are duplicated in markup; translating exactly half the track
@@ -567,6 +595,9 @@ html:has(.lens-theme-dark) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .lens-marquee-left,
   .lens-marquee-right,
   .lens-rise,
@@ -613,4 +644,53 @@ html:has(.lens-theme-dark) {
 ::view-transition-image-pair(.morph) {
   animation-name: auth-view-blur;
   animation-duration: 620ms;
+}
+
+/* --- Creative dark-mode polish -----------------------------------------
+   Soft, editorial touches only: no blueprint grids, terminal chips or neon
+   glow. Shared a11y floor below lifts every page. */
+::selection {
+  background: rgba(0, 212, 255, 0.85);
+  color: #0A0F18;
+}
+
+/* Visible keyboard focus everywhere, even where a component removes the
+   default outline. Mouse users are unaffected (:focus-visible only). */
+:focus-visible {
+  outline: 2px solid var(--color-tsl-blue);
+  outline-offset: 2px;
+}
+
+/* Micro-label floor: 9-10px labels were borderline unreadable. Bump the two
+   arbitrary sizes site-wide rather than editing hundreds of call sites. */
+.text-\[9px\] {
+  font-size: 10px;
+}
+.text-\[10px\] {
+  font-size: 11px;
+}
+
+/* Prevent iOS focus zoom on form fields without restyling every input. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card {
+    transition: none;
+  }
+  .surface-card:hover {
+    transform: none;
+  }
+}
+
+/* Keep browser autofill on-palette instead of pale yellow on dark forms. */
+input:-webkit-autofill {
+  box-shadow: inset 0 0 0 100px var(--color-tsl-black-soft);
+  -webkit-text-fill-color: var(--color-tsl-white);
+  caret-color: var(--color-tsl-white);
 }

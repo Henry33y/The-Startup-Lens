@@ -288,7 +288,7 @@ export default function BuilderDashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/builders"
-              className="inline-flex items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
             >
               <Compass className="h-3.5 w-3.5" />
               <span>Browse Builders</span>
@@ -296,7 +296,7 @@ export default function BuilderDashboardPage() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-grey hover:border-red-400 hover:text-red-500"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-grey hover:border-red-400 hover:text-red-300"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -322,9 +322,9 @@ export default function BuilderDashboardPage() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
+                  "inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
                   active
-                    ? "bg-tsl-blue text-white font-bold"
+                    ? "bg-tsl-blue text-tsl-black font-bold"
                     : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
                 )}
               >
@@ -345,7 +345,7 @@ export default function BuilderDashboardPage() {
         {errorNotice && (
           <div
             role="alert"
-            className="mt-6 rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-500"
+            className="mt-6 rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-300"
           >
             {errorNotice}
           </div>
@@ -497,10 +497,10 @@ export default function BuilderDashboardPage() {
                                 )
                               }
                               className={cn(
-                                "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-colors",
+                                "inline-flex min-h-11 items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-colors",
                                 requested
                                   ? "bg-tsl-surface-elevated text-tsl-grey"
-                                  : "bg-tsl-blue text-white hover:opacity-90"
+                                  : "bg-tsl-blue text-tsl-black hover:opacity-90"
                               )}
                             >
                               <Send className="h-3 w-3" />
@@ -528,71 +528,76 @@ export default function BuilderDashboardPage() {
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-1" className="font-mono text-xs uppercase text-tsl-grey">
                   Display Name
                 </label>
                 <input
+                  id="dash-field-1"
                   type="text"
                   value={profile.displayName}
                   onChange={(e) =>
                     setProfile({ ...profile, displayName: e.target.value })
                   }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-2" className="font-mono text-xs uppercase text-tsl-grey">
                   Role
                 </label>
                 <input
+                  id="dash-field-2"
                   type="text"
                   value={profile.role}
                   onChange={(e) =>
                     setProfile({ ...profile, role: e.target.value })
                   }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-3" className="font-mono text-xs uppercase text-tsl-grey">
                   City
                 </label>
                 <input
+                  id="dash-field-3"
                   type="text"
                   value={profile.city || ""}
                   onChange={(e) =>
                     setProfile({ ...profile, city: e.target.value })
                   }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-4" className="font-mono text-xs uppercase text-tsl-grey">
                   Country
                 </label>
                 <input
+                  id="dash-field-4"
                   type="text"
                   value={profile.country}
                   onChange={(e) =>
                     setProfile({ ...profile, country: e.target.value })
                   }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
+              <label htmlFor="dash-field-5" className="font-mono text-xs uppercase text-tsl-grey">
                 Bio
               </label>
               <textarea
+                  id="dash-field-5"
                 rows={3}
                 value={profile.bio}
                 onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
               />
             </div>
 
@@ -616,9 +621,9 @@ export default function BuilderDashboardPage() {
                         })
                       }
                       className={cn(
-                        "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                        "min-h-11 rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
                         selected
-                          ? "bg-tsl-blue text-white font-semibold"
+                          ? "bg-tsl-blue text-tsl-black font-semibold"
                           : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                       )}
                     >
@@ -632,7 +637,7 @@ export default function BuilderDashboardPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="min-h-11 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Profile"}
             </button>
@@ -651,44 +656,47 @@ export default function BuilderDashboardPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-6" className="font-mono text-xs uppercase text-tsl-grey">
                   Startup Name
                 </label>
                 <input
+                  id="dash-field-6"
                   type="text"
                   required
                   value={startupName}
                   onChange={(e) => setStartupName(e.target.value)}
                   placeholder="e.g. KudoPOS"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-7" className="font-mono text-xs uppercase text-tsl-grey">
                   One-Line Pitch
                 </label>
                 <input
+                  id="dash-field-7"
                   type="text"
                   required
                   value={startupTagline}
                   onChange={(e) => setStartupTagline(e.target.value)}
                   placeholder="Offline-first POS for market traders"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-8" className="font-mono text-xs uppercase text-tsl-grey">
                   Sector
                 </label>
                 <select
+                  id="dash-field-8"
                   value={startupCategory}
                   onChange={(e) =>
                     setStartupCategory(e.target.value as Category)
                   }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -698,13 +706,14 @@ export default function BuilderDashboardPage() {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-9" className="font-mono text-xs uppercase text-tsl-grey">
                   Stage
                 </label>
                 <select
+                  id="dash-field-9"
                   value={startupStage}
                   onChange={(e) => setStartupStage(e.target.value as Stage)}
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 >
                   {STAGES.map((s) => (
                     <option key={s} value={s}>
@@ -716,37 +725,39 @@ export default function BuilderDashboardPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
+              <label htmlFor="dash-field-10" className="font-mono text-xs uppercase text-tsl-grey">
                 The Problem on the Ground
               </label>
               <textarea
+                  id="dash-field-10"
                 rows={3}
                 required
                 value={startupProblem}
                 onChange={(e) => setStartupProblem(e.target.value)}
                 placeholder="What everyday pain point are you solving?"
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
+              <label htmlFor="dash-field-11" className="font-mono text-xs uppercase text-tsl-grey">
                 Your Solution
               </label>
               <textarea
+                  id="dash-field-11"
                 rows={3}
                 required
                 value={startupSolution}
                 onChange={(e) => setStartupSolution(e.target.value)}
                 placeholder="How does your product solve it?"
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving}
-              className="rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="min-h-11 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {saving ? "Submitting..." : "Submit Startup"}
             </button>
@@ -774,10 +785,11 @@ export default function BuilderDashboardPage() {
                       key={t}
                       type="button"
                       onClick={() => setLogType(t)}
+                          aria-pressed={logType === t}
                       className={cn(
-                        "rounded-xl border py-2 font-mono text-xs uppercase transition-colors",
+                        "min-h-11 rounded-xl border py-2 font-mono text-xs uppercase transition-colors",
                         logType === t
-                          ? "border-tsl-blue bg-tsl-blue text-white font-bold"
+                          ? "border-tsl-blue bg-tsl-blue text-tsl-black font-bold"
                           : "border-tsl-surface-border bg-tsl-black-soft text-tsl-grey"
                       )}
                     >
@@ -788,37 +800,39 @@ export default function BuilderDashboardPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-13" className="font-mono text-xs uppercase text-tsl-grey">
                   Headline
                 </label>
                 <input
+                  id="dash-field-13"
                   type="text"
                   required
                   value={logTitle}
                   onChange={(e) => setLogTitle(e.target.value)}
                   placeholder="e.g. Shipped offline sync for 20 market stalls"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
+                <label htmlFor="dash-field-14" className="font-mono text-xs uppercase text-tsl-grey">
                   What happened &amp; what you learned
                 </label>
                 <textarea
+                  id="dash-field-14"
                   rows={4}
                   required
                   value={logDescription}
                   onChange={(e) => setLogDescription(e.target.value)}
                   placeholder="Share real progress, blockers, or metrics..."
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90 disabled:opacity-60"
               >
                 <Plus className="h-4 w-4" />
                 <span>{saving ? "Posting..." : "Publish Build Log"}</span>

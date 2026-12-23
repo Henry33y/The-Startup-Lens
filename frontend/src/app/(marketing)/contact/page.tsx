@@ -60,27 +60,27 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="surface-card p-6 sm:p-8 space-y-6 border border-tsl-dark-grey">
               <div className="space-y-2">
-                <h3 className="font-display text-xl font-bold uppercase text-tsl-white">
+                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
                   EDITORIAL TIP LINE
-                </h3>
+                </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   Have an unreleased product drop or confidential ecosystem development?
                 </p>
-                <div className="text-sm font-mono text-tsl-blue pt-1">
+                <a href="mailto:editorial@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-mono text-tsl-blue pt-1 hover:underline">
                   editorial@thestartuplens.com
-                </div>
+                </a>
               </div>
 
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
-                <h3 className="font-display text-xl font-bold uppercase text-tsl-white">
+                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
                   PARTNERSHIPS & SYNDICATES
-                </h3>
+                </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   For venture syndicates, accelerators, and university engineering labs looking to integrate with our builder database.
                 </p>
-                <div className="text-sm font-mono text-tsl-blue pt-1">
+                <a href="mailto:partners@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-mono text-tsl-blue pt-1 hover:underline">
                   partners@thestartuplens.com
-                </div>
+                </a>
               </div>
 
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
@@ -99,7 +99,7 @@ export default function ContactPage() {
 
           <div className="lg:col-span-7">
             {submitted ? (
-              <div className="surface-card p-8 sm:p-10 border border-tsl-blue text-center space-y-6 bg-tsl-surface/60">
+              <div role="status" className="surface-card p-8 sm:p-10 border border-tsl-blue text-center space-y-6 bg-tsl-surface/60">
                 <div className="w-16 h-16 rounded-full bg-tsl-blue/20 border border-tsl-blue text-tsl-blue flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
@@ -116,7 +116,7 @@ export default function ContactPage() {
                 <div className="pt-4 border-t border-tsl-dark-grey/60">
                   <Link
                     href="/"
-                    className="inline-block px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
+                    className="inline-flex min-h-11 items-center px-6 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
                   >
                     RETURN HOME
                   </Link>
@@ -124,9 +124,9 @@ export default function ContactPage() {
               </div>
             ) : (
               <div className="surface-card p-6 sm:p-8 border border-tsl-dark-grey space-y-6">
-                <h3 className="font-display text-xl font-bold uppercase text-tsl-white">
+                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
                   TRANSMIT A DIRECT NOTE
-                </h3>
+                </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="space-y-1.5">
@@ -134,11 +134,12 @@ export default function ContactPage() {
                     <input
                       id="contact-name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Samuel Osei"
-                      className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                      className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                     />
                   </div>
 
@@ -147,11 +148,12 @@ export default function ContactPage() {
                     <input
                       id="contact-email"
                       type="email"
+                      autoComplete="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="samuel@domain.com"
-                      className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                      className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                     />
                   </div>
 
@@ -164,7 +166,7 @@ export default function ContactPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can we assist you or collaborate?"
-                      className="w-full bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-sm text-tsl-white placeholder:text-tsl-grey/60 focus:outline-none focus:border-tsl-blue font-sans"
+                      className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                     />
                   </div>
 

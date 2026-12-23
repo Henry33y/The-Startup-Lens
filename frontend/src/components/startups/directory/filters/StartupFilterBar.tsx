@@ -60,22 +60,24 @@ export default function StartupFilterBar({
   return (
     <div className="space-y-4">
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="flex h-14 items-center gap-3 rounded-2xl border border-tsl-surface-border bg-tsl-surface px-5 transition-colors duration-200 focus-within:border-tsl-blue lg:col-span-6">
+        <div className="flex h-14 items-center gap-3 rounded-2xl border border-tsl-surface-border bg-tsl-surface px-5 transition-colors duration-200 focus-within:border-tsl-blue focus-within:ring-2 focus-within:ring-tsl-blue/30 lg:col-span-6">
           <Search className="h-4 w-4 shrink-0 text-tsl-blue" />
           <input
-            type="text"
+            type="search"
+            autoComplete="off"
+            enterKeyHint="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search by idea, city, or founder"
             aria-label="Search startups"
-            className="w-full bg-transparent font-inter text-sm text-tsl-white outline-none placeholder:text-tsl-grey/70"
+            className="min-h-11 w-full bg-transparent font-inter text-base text-tsl-white outline-none placeholder:text-tsl-grey/70 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {searchQuery !== "" && (
             <button
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="shrink-0 text-tsl-grey transition-colors hover:text-tsl-white"
+              className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-tsl-grey transition-colors hover:text-tsl-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               <X className="h-4 w-4" />
             </button>
@@ -116,7 +118,7 @@ export default function StartupFilterBar({
                 type="button"
                 onClick={() => onCategoryChange(item)}
                 aria-pressed={isActive}
-                className={`relative rounded-full px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 ${
                   isActive
                     ? "text-white font-bold"
                     : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
@@ -137,7 +139,7 @@ export default function StartupFilterBar({
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-tsl-dark-grey/60 pt-4">
-        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+        <p aria-live="polite" className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-tsl-grey">
           <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           Showing {resultCount} of {totalCount} startups
         </p>
@@ -146,7 +148,7 @@ export default function StartupFilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
           >
             <X className="h-3 w-3" />
             Reset filters

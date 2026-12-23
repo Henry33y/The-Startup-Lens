@@ -108,19 +108,19 @@ export default function StartupDirectory({
         {spotlight && (
           <Link
             href={`/startups/${spotlight.slug}`}
-            className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl lg:grid-cols-12"
+            className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_20px_50px_-20px_rgba(0,212,255,0.35)] lg:grid-cols-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[320px]">
               <Image
                 src={spotlight.coverImageUrl}
-                alt={spotlight.name}
+                alt=""
                 fill
                 priority
                 unoptimized
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-black">
                 Spotlight &middot; {spotlight.category}
               </span>
             </div>
@@ -153,7 +153,7 @@ export default function StartupDirectory({
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity group-hover:opacity-90">
+                <span className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity group-hover:opacity-90">
                   <span>Read the story</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -182,7 +182,7 @@ export default function StartupDirectory({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:bg-tsl-white"
+                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   Reset all filters
                 </button>

@@ -70,14 +70,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="lens-chrome-dark border-t border-tsl-dark-grey/60 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
+    <footer className="lens-chrome-dark relative border-t border-tsl-blue/20 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="pb-12 mb-12 border-b border-tsl-dark-grey/50 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-1 max-w-md">
             <div className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white">
               DON&apos;T MISS THE SIGNAL.
             </div>
-            <p className="text-sm text-tsl-grey font-sans">
+            <p className="text-sm text-tsl-white-soft font-sans">
               Stories, builders and startups worth watching.
             </p>
           </div>
@@ -104,12 +104,12 @@ export default function Footer() {
                   placeholder="Email address"
                   required
                   disabled={submitting}
-                  className="bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-xs sm:text-sm text-tsl-white placeholder:text-tsl-grey/70 focus:outline-none focus:border-tsl-blue w-full sm:w-72 font-sans disabled:opacity-60"
+                  className="min-h-11 bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey/70 focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/30 w-full sm:w-72 font-sans disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="min-h-11 px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {submitting ? "SUBSCRIBING..." : "SUBSCRIBE"}
                 </button>
@@ -130,7 +130,7 @@ export default function Footer() {
               The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
             </p>
             <div className="pt-2">
-              <span className="inline-flex items-center px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tsl-blue/10 border border-tsl-blue/30 text-xs font-sans font-medium tracking-wide text-tsl-blue">
                 <span>AFRICAN ECOSYSTEM REAL-TIME FEED</span>
               </span>
             </div>
@@ -147,7 +147,7 @@ export default function Footer() {
                     <li key={link.name}>
                       <Link
                         href={link.href}
-                        className="text-sm text-tsl-white-soft/70 hover:text-tsl-blue transition-colors duration-200"
+                        className="inline-flex min-h-11 items-center text-sm text-tsl-white-soft/80 hover:text-tsl-blue transition-colors duration-200"
                       >
                         {link.name}
                       </Link>

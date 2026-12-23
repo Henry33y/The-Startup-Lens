@@ -57,6 +57,17 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setCommunityOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
@@ -81,8 +92,8 @@ export default function Navbar() {
       className={cn(
         "lens-chrome-dark fixed top-0 left-0 right-0 z-50 flex items-center transition-all duration-300",
         isScrolled
-          ? "h-[68px] border-b border-tsl-dark-grey/70 bg-tsl-black/95 backdrop-blur-md sm:h-[72px]"
-          : "h-[80px] bg-tsl-black/75 backdrop-blur-md sm:h-[88px]"
+          ? "h-[68px] border-b border-tsl-blue/20 bg-tsl-black/92 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:h-[72px]"
+          : "h-[80px] border-b border-white/[0.06] bg-tsl-black/80 backdrop-blur-xl sm:h-[88px]"
       )}
     >
       <nav className="w-full max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between">
@@ -97,7 +108,7 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "text-xs lg:text-sm font-sans tracking-wider uppercase transition-all duration-200 relative py-1.5 px-2.5 rounded-full",
+                  "inline-flex min-h-11 items-center text-xs lg:text-[13px] font-sans tracking-wider uppercase transition-all duration-200 relative py-1.5 px-3 rounded-full",
                   isActive
                     ? "bg-tsl-blue/15 text-tsl-blue font-bold border border-tsl-blue/40"
                     : "text-tsl-white-soft/80 font-medium hover:text-tsl-white"
@@ -118,8 +129,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setCommunityOpen((prev) => !prev)}
               aria-expanded={communityOpen}
+              aria-haspopup="true"
               className={cn(
-                "inline-flex items-center gap-1 text-xs lg:text-sm font-sans tracking-wider uppercase transition-all duration-200 py-1.5 px-2.5 rounded-full",
+                "inline-flex min-h-11 items-center gap-1 text-xs lg:text-[13px] font-sans tracking-wider uppercase transition-all duration-200 py-1.5 px-3 rounded-full",
                 isCommunityActive
                   ? "bg-tsl-blue/15 text-tsl-blue font-bold border border-tsl-blue/40"
                   : "text-tsl-white-soft/80 font-medium hover:text-tsl-white"
@@ -136,13 +148,13 @@ export default function Navbar() {
 
             {communityOpen && (
               <div className="absolute left-0 top-full pt-2 w-64">
-                <div className="rounded-2xl border border-tsl-dark-grey bg-tsl-surface p-2 shadow-2xl">
+                <div className="rounded-2xl border border-tsl-blue/25 bg-tsl-surface/95 p-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl">
                   {COMMUNITY_LINKS.map((item) => {
                     const active =
                       !item.external &&
                       isRouteActive(pathname, item.href.split("#")[0]);
                     const itemClass = cn(
-                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors",
+                      "flex min-h-11 items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors",
                       active
                         ? "bg-tsl-blue/15 text-tsl-blue"
                         : "text-tsl-white hover:bg-tsl-surface-elevated"
@@ -196,7 +208,7 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-6">
           <Link
             href="/login"
-            className="group relative px-2.5 py-1 text-xs font-sans font-medium uppercase tracking-wider text-tsl-grey hover:text-tsl-white transition-colors duration-300 inline-flex items-center"
+            className="group relative inline-flex min-h-11 items-center px-2.5 py-1 text-xs font-sans font-medium uppercase tracking-wider text-tsl-grey hover:text-tsl-white transition-colors duration-300 inline-flex items-center"
           >
             <span>Sign In</span>
             <span className="absolute bottom-0 left-0 w-full h-[2px] bg-tsl-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
@@ -216,8 +228,8 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-tsl-white hover:text-tsl-blue focus:outline-none rounded-none"
-          aria-label="Toggle menu"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-tsl-surface-border bg-tsl-surface/70 text-tsl-white hover:border-tsl-blue/50 hover:text-tsl-blue"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
@@ -225,7 +237,7 @@ export default function Navbar() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[68px] bg-tsl-black/98 backdrop-blur-xl z-40 flex flex-col justify-between overflow-y-auto px-6 py-8 border-t border-tsl-dark-grey transition-all duration-300">
+        <div className="md:hidden fixed inset-0 top-[80px] bg-tsl-black/[0.98] backdrop-blur-xl z-40 flex flex-col justify-between overflow-y-auto px-6 py-8 border-t border-tsl-dark-grey transition-all duration-300">
           <div className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => {
               const isActive = isRouteActive(pathname, link.href);
@@ -258,7 +270,7 @@ export default function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                      className="flex min-h-11 items-center rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
                     >
                       {item.name}
                     </a>
@@ -267,7 +279,7 @@ export default function Navbar() {
                       key={item.name}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                      className="flex min-h-11 items-center rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
                     >
                       {item.name}
                     </Link>

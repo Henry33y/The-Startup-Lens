@@ -72,7 +72,7 @@ export default function CommunityPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="grid gap-8 md:grid-cols-2">
             {/* WhatsApp Community */}
-            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg sm:p-9">
+            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.35)] sm:p-9">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tsl-blue/10 text-tsl-blue">
@@ -114,7 +114,7 @@ export default function CommunityPage() {
                   href={WHATSAPP_COMMUNITY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <span>Join WhatsApp Community</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -123,7 +123,7 @@ export default function CommunityPage() {
             </div>
 
             {/* WhatsApp Channel */}
-            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg sm:p-9">
+            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.35)] sm:p-9">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tsl-blue/10 text-tsl-blue">
@@ -164,7 +164,7 @@ export default function CommunityPage() {
                   href={WHATSAPP_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-tsl-blue bg-transparent px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-blue transition-colors hover:bg-tsl-blue hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-tsl-blue bg-transparent px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-blue transition-colors hover:bg-tsl-blue hover:text-tsl-black"
                 >
                   <span>Follow WhatsApp Channel</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -190,7 +190,7 @@ export default function CommunityPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-[#0284C7] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 min-h-11 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
             >
               <span>Create Builder Profile</span>
               <ArrowUpRight className="h-4 w-4" />

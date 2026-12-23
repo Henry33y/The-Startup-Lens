@@ -54,7 +54,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
             >
               <Link
                 href={`/startups/${startup.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.3)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface">
                   <Image

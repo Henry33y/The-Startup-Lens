@@ -88,7 +88,7 @@ export default function LandingHero() {
               >
                 <Image
                   src={builder.avatarUrl}
-                  alt={builder.displayName}
+                  alt=""
                   fill
                   sizes="28px"
                   className="object-cover"

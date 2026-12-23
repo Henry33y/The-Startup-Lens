@@ -56,7 +56,7 @@ export default function FounderSection() {
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 text-white">
-                  <span className="inline-block rounded-full bg-[#0284C7] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                  <span className="inline-block rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-black">
                     Founder
                   </span>
                   <p className="mt-2 font-display text-2xl font-bold uppercase tracking-tight">
@@ -95,7 +95,7 @@ export default function FounderSection() {
                   type="button"
                   onClick={() => setShowTeam((prev) => !prev)}
                   aria-expanded={showTeam}
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <Users className="h-3.5 w-3.5" />
                   <span>{showTeam ? "Hide TSL Team" : "Meet the TSL Team"}</span>

@@ -60,14 +60,14 @@ export default async function FounderDropsPage() {
             <Link
               key={drop.id}
               href={`/founder-drops/${drop.slug}`}
-              className="surface-card group border border-tsl-dark-grey hover:border-tsl-blue transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              className="surface-card group flex flex-col justify-between overflow-hidden border border-tsl-dark-grey transition-all duration-300 hover:border-tsl-blue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               <div>
 
                 <div className="relative h-52 w-full bg-tsl-surface overflow-hidden">
                   <Image
                     src={drop.videoThumbnailUrl}
-                    alt={drop.title}
+                    alt=""
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700 filter grayscale-[15%] group-hover:grayscale-0"
                   />
@@ -86,9 +86,9 @@ export default async function FounderDropsPage() {
                 </div>
 
                 <div className="p-6 space-y-4">
-                  <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
+                  <h2 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                     {drop.title}
-                  </h3>
+                  </h2>
 
                   <blockquote className="text-xs sm:text-sm font-sans italic text-tsl-white-soft/80 border-l-2 border-tsl-blue/60 pl-3 leading-relaxed">
                     &ldquo;{drop.quote}&rdquo;
@@ -99,7 +99,7 @@ export default async function FounderDropsPage() {
               <div className="p-6 pt-0 border-t border-tsl-dark-grey/60 mt-4 flex items-center justify-between">
                 <div className="flex items-center space-x-3 pt-4">
                   <div className="relative w-9 h-9 rounded-full overflow-hidden border border-tsl-dark-grey shrink-0">
-                    <Image src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
+                    <Image src={drop.avatarUrl} alt="" fill className="object-cover" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-tsl-white">{drop.founderName}</div>

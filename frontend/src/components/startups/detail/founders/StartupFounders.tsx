@@ -65,7 +65,7 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
                   <Link
                     href={`/builders/${builder.username}`}
                     aria-label={`View ${founder.name}'s builder profile`}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white transition-colors hover:bg-tsl-blue hover:text-tsl-black"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white transition-colors hover:bg-tsl-blue hover:text-tsl-black"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>

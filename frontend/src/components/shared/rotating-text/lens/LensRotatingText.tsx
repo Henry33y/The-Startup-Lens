@@ -36,7 +36,7 @@ export default function LensRotatingText({
       staggerFrom="last"
       staggerDuration={LETTER_STAGGER_SECONDS}
       pauseOnHover
-      splitLevelClassName="overflow-hidden pb-1"
+      splitLevelClassName="overflow-hidden pb-[0.14em] -mb-[0.14em]"
       mainClassName={
         className ? `text-rotate-lens ${className}` : "text-rotate-lens"
       }

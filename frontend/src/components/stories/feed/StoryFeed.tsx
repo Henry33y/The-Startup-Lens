@@ -46,7 +46,8 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveCategory(tab.id)}
-                    className={`relative rounded-full px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                    aria-pressed={isActive}
+                    className={`relative min-h-11 rounded-full px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
                       isActive
                         ? "text-tsl-black"
                         : "text-tsl-grey hover:bg-tsl-surface-elevated hover:text-tsl-white"
@@ -75,7 +76,7 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
                 Latest stories
               </h2>
             </div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <p aria-live="polite" className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
               Showing {filteredStories.length}{" "}
               {filteredStories.length === 1 ? "story" : "stories"}
             </p>

@@ -35,7 +35,7 @@ export default function PrivacyPage() {
       <div className="max-w-3xl mx-auto space-y-12">
         <Link
           href="/"
-          className="inline-flex items-center space-x-2 text-xs font-mono text-tsl-grey hover:text-tsl-blue transition-colors"
+          className="inline-flex min-h-11 items-center space-x-2 text-xs font-mono text-tsl-grey hover:text-tsl-blue transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>BACK TO HOME</span>
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
               4. DATA DELETION & EDITORIAL CORRECTIONS
             </h2>
             <p>
-              Builders maintain full sovereignty over their profiles. If you wish to update, modify, or remove your profile or milestones from the index, contact our desk at <span className="text-tsl-blue font-mono">editorial@thestartuplens.com</span>.
+              Builders maintain full sovereignty over their profiles. If you wish to update, modify, or remove your profile or milestones from the index, contact our desk at <span className="text-tsl-blue font-mono"><a href="mailto:editorial@thestartuplens.com" className="text-tsl-blue hover:underline break-all">editorial@thestartuplens.com</a></span>.
             </p>
           </section>
         </div>

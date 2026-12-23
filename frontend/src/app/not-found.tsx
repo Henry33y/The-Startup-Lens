@@ -15,7 +15,7 @@ export default function NotFound() {
         </div>
 
         <div className="space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue uppercase tracking-widest">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-blue/10 border border-tsl-blue/35 text-xs font-mono text-tsl-blue uppercase tracking-widest">
             <span>SIGNAL LOST // ERROR 404</span>
           </div>
           <h1 className="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-tsl-white">
@@ -33,35 +33,35 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-blue text-tsl-black font-display text-xs font-bold uppercase tracking-wider hover:bg-tsl-white transition-colors"
+              className="inline-flex items-center space-x-2 min-h-11 px-4 py-3.5 bg-tsl-blue text-tsl-black font-display text-xs font-bold uppercase tracking-wider hover:bg-tsl-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>RETURN HOME</span>
             </Link>
             <Link
               href="/stories"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
+              className="inline-flex items-center space-x-2 min-h-11 px-4 py-3.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
             >
               <BookOpen className="w-3.5 h-3.5 text-tsl-blue" />
               <span>STORIES</span>
             </Link>
             <Link
               href="/builders"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
+              className="inline-flex items-center space-x-2 min-h-11 px-4 py-3.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
             >
               <Users className="w-3.5 h-3.5 text-tsl-blue" />
               <span>BUILDERS</span>
             </Link>
             <Link
               href="/startups"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
+              className="inline-flex items-center space-x-2 min-h-11 px-4 py-3.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
             >
               <Rocket className="w-3.5 h-3.5 text-tsl-blue" />
               <span>STARTUPS</span>
             </Link>
             <Link
               href="/discover"
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
+              className="inline-flex items-center space-x-2 min-h-11 px-4 py-3.5 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-white hover:border-tsl-blue hover:text-tsl-blue transition-colors uppercase"
             >
               <Compass className="w-3.5 h-3.5 text-tsl-blue" />
               <span>DISCOVER</span>

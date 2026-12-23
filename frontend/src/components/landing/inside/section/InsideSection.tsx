@@ -36,7 +36,7 @@ export default function InsideSection() {
               type="button"
               onClick={() => scrollByDirection(-1)}
               aria-label="Scroll features left"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-tsl-black/15 text-tsl-black/50 transition-colors hover:border-tsl-blue hover:text-tsl-black"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#12202F]/15 text-[#12202F]/60 transition-colors hover:border-[#0277B6] hover:text-[#12202F]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -44,7 +44,7 @@ export default function InsideSection() {
               type="button"
               onClick={() => scrollByDirection(1)}
               aria-label="Scroll features right"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-tsl-black/15 text-tsl-black/50 transition-colors hover:border-tsl-blue hover:text-tsl-black"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#12202F]/15 text-[#12202F]/60 transition-colors hover:border-[#0277B6] hover:text-[#12202F]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
