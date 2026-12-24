@@ -1,23 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Compass,
-  Flame,
-  Layers,
-  LogOut,
-  Plus,
-  Rocket,
-  Send,
-  User,
-  Users,
-} from "lucide-react";
-import SignOutDialog from "@/components/dashboard/SignOutDialog";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+import RouteLoading from "@/components/shared/loading/RouteLoading";
+import DashboardHeader from "@/components/dashboard/header/components/DashboardHeader";
+import DashboardStats from "@/components/dashboard/header/components/DashboardStats";
+import DashboardTabs from "@/components/dashboard/tabs/components/DashboardTabs";
+import OverviewTab from "@/components/dashboard/overview/components/OverviewTab";
+import type { CompletionCheck } from "@/components/dashboard/overview/signal/components/SignalScoreCard";
+import ProfileForm from "@/components/dashboard/profile/components/ProfileForm";
+import StartupForm from "@/components/dashboard/startup/components/StartupForm";
+import BuildLogsTab from "@/components/dashboard/logs/components/BuildLogsTab";
+import type { BuildLogType } from "@/components/dashboard/logs/model/buildLog";
+import SignOutDialog from "@/components/dashboard/sign-out/components/SignOutDialog";
+import type { DashboardTab } from "@/components/dashboard/tabs/model/dashboardTabs";
 import {
   getCurrentUserApi,
   logoutApi,
@@ -31,28 +29,21 @@ import {
   getMyBuilderApi,
   getMyBuilderMatchesApi,
   listConnectionsApi,
-  LOOKING_FOR_OPTIONS,
   updateMyBuilderApi,
   type BackendBuilder,
   type BackendConnection,
 } from "@/lib/api/builders";
 import type { Category, JourneyEntry, Stage } from "@/types";
-import { cn } from "@/lib/utils";
 
-type DashboardTab = "overview" | "profile" | "startup" | "logs";
+const NOTICE_TIMEOUT_MS = 4000;
+const TAB_CONTENT_OFFSET_PX = 14;
+const TAB_CONTENT_TRANSITION_SECONDS = 0.28;
+const TAB_EASE = [0.16, 1, 0.3, 1] as const;
 
-const CATEGORIES: Category[] = [
-  "AI",
-  "Fintech",
-  "Health",
-  "Agriculture",
-  "Climate",
-  "EdTech",
-  "E-Commerce",
-];
-const STAGES: Stage[] = ["Idea", "MVP", "Launched"];
-
-export default function BuilderDashboardPage() {
+// The dashboard depends on the session cookie and private builder payload, so
+// it fetches through the credentialed API on the client instead of trying to
+// pre-render personalized workspace data on the server.
+const BuilderDashboardPage = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
@@ -66,7 +57,6 @@ export default function BuilderDashboardPage() {
   const [signOutDialogOpen, setSignOutDialogOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
-  // Startup form state
   const [startupName, setStartupName] = useState("");
   const [startupTagline, setStartupTagline] = useState("");
   const [startupCategory, setStartupCategory] = useState<Category>("Fintech");
@@ -75,18 +65,19 @@ export default function BuilderDashboardPage() {
   const [startupSolution, setStartupSolution] = useState("");
   const [startupSubmitted, setStartupSubmitted] = useState(false);
 
-  // New log form
   const [logTitle, setLogTitle] = useState("");
   const [logDescription, setLogDescription] = useState("");
-  const [logType, setLogType] = useState<"milestone" | "update" | "launch">(
-    "milestone"
-  );
+  const [logType, setLogType] = useState<BuildLogType>("milestone");
 
   useEffect(() => {
     let active = true;
+
     (async () => {
       const user = await getCurrentUserApi();
       if (!active) return;
+
+      // Preserve the intended destination in the query so signing back in lands
+      // on the dashboard instead of the public homepage.
       if (!user) {
         router.replace("/login?redirect_uri=dash");
         return;
@@ -94,6 +85,8 @@ export default function BuilderDashboardPage() {
 
       const builder = await getMyBuilderApi().catch(() => null);
       if (!active) return;
+
+      // A signed-in account without a builder row still needs onboarding first.
       if (!builder) {
         router.replace("/onboarding");
         return;
@@ -103,6 +96,8 @@ export default function BuilderDashboardPage() {
       setStartupName(builder.startupName || "");
       setStartupStage(builder.stage);
 
+      // Fetch peer data together after the builder profile resolves because
+      // journeys and matches both depend on the builder username.
       const [matchedBuilders, existingConnections, builderLogs] =
         await Promise.all([
           getMyBuilderMatchesApi(),
@@ -116,35 +111,30 @@ export default function BuilderDashboardPage() {
       setLogs(builderLogs);
       setLoading(false);
     })();
+
     return () => {
+      // Ignore late responses after navigation so redirects cannot be overwritten
+      // by stale dashboard data.
       active = false;
     };
   }, [router]);
 
-  const flashNotice = (msg: string) => {
+  const flashNotice = (message: string) => {
     setErrorNotice(null);
-    setStatusNotice(msg);
-    setTimeout(() => setStatusNotice(null), 4000);
+    setStatusNotice(message);
+    setTimeout(() => setStatusNotice(null), NOTICE_TIMEOUT_MS);
   };
 
-  const flashError = (msg: string) => {
+  const flashError = (message: string) => {
     setStatusNotice(null);
-    setErrorNotice(msg);
+    setErrorNotice(message);
   };
 
   if (loading || !profile) {
-    return (
-      <main className="min-h-screen bg-tsl-black-soft text-tsl-white pb-24 pt-32">
-        <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
-          <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-10 text-center font-mono text-xs uppercase tracking-widest text-tsl-grey">
-            Loading builder workspace...
-          </div>
-        </div>
-      </main>
-    );
+    return <RouteLoading variant="profile" label="Loading builder dashboard" />;
   }
 
-  const completionChecks = [
+  const completionChecks: CompletionCheck[] = [
     { label: "Profile bio & location", done: Boolean(profile.bio && profile.city) },
     {
       label: "Skills & looking-for tags",
@@ -157,12 +147,13 @@ export default function BuilderDashboardPage() {
     { label: "First build log posted", done: logs.length > 0 },
   ];
   const completionPct = Math.round(
-    (completionChecks.filter((c) => c.done).length / completionChecks.length) *
+    (completionChecks.filter((item) => item.done).length /
+      completionChecks.length) *
       100
   );
 
-  const handleSaveProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveProfile = async (event: FormEvent) => {
+    event.preventDefault();
     setSaving(true);
     try {
       const updated = await updateMyBuilderApi({
@@ -173,6 +164,8 @@ export default function BuilderDashboardPage() {
         country: profile.country,
         lookingFor: profile.lookingFor,
       });
+      // Replace local state with the API response so server-normalized fields
+      // stay in sync with what other pages will render.
       setProfile(updated);
       flashNotice("Builder profile saved.");
     } catch (err) {
@@ -184,8 +177,8 @@ export default function BuilderDashboardPage() {
     }
   };
 
-  const handleSaveStartup = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveStartup = async (event: FormEvent) => {
+    event.preventDefault();
     setSaving(true);
     try {
       const created = await createStartupApi({
@@ -200,10 +193,10 @@ export default function BuilderDashboardPage() {
         city: profile.city,
         needsRightNow: profile.lookingFor,
       });
+      // Append the new id instead of refetching the profile so the completion
+      // checklist updates immediately after submission.
       setProfile((prev) =>
-        prev
-          ? { ...prev, startupIds: [...prev.startupIds, created.id] }
-          : prev
+        prev ? { ...prev, startupIds: [...prev.startupIds, created.id] } : prev
       );
       setStartupSubmitted(true);
       flashNotice("Startup submitted for editorial review.");
@@ -216,17 +209,21 @@ export default function BuilderDashboardPage() {
     }
   };
 
-  const handlePostLog = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handlePostLog = async (event: FormEvent) => {
+    event.preventDefault();
     if (!logTitle.trim() || !logDescription.trim()) return;
+
     setSaving(true);
     try {
       const entry = await createJourneyApi({
         title: logTitle.trim(),
         description: logDescription.trim(),
         type: logType,
+        // The backend expects a plain date here, matching the timeline entries
+        // already returned by the public builder endpoints.
         date: new Date().toISOString().slice(0, 10),
       });
+      // Prepend because the newest milestone should sit at the top of the list.
       setLogs((prev) => [entry, ...prev]);
       setLogTitle("");
       setLogDescription("");
@@ -246,6 +243,8 @@ export default function BuilderDashboardPage() {
         toUsername: username,
         message: `Hey ${name}, I'm ${profile.displayName} building ${profile.startupName}. Would love to connect!`,
       });
+      // Add the created connection immediately so the peer button switches to
+      // Intro Sent without refetching the whole matches list.
       setConnections((prev) => [created, ...prev]);
       flashNotice(`Intro request sent to ${name}.`);
     } catch (err) {
@@ -255,630 +254,139 @@ export default function BuilderDashboardPage() {
     }
   };
 
+  const handleSignOutClick = () => {
+    setSignOutDialogOpen(true);
+  };
+
+  const handleSignOutCancel = () => {
+    setSignOutDialogOpen(false);
+  };
+
   const handleSignOut = async () => {
     setSigningOut(true);
+    // Clear the cookie before notifying the navbar and navigating away, or the
+    // navbar could refetch a still-active session mid-redirect.
     await logoutApi().catch(() => undefined);
     notifyAuthStateChanged();
     router.replace("/");
   };
 
   return (
-    <main className="min-h-screen bg-tsl-black-soft text-tsl-white pb-24 pt-28 sm:pt-32">
-      <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
-        {/* Top Workspace Header */}
-        <div className="flex flex-col justify-between gap-6 rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="flex items-center gap-4">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-tsl-surface-border">
-              <Image
-                src={profile.avatarUrl}
-                alt={profile.displayName}
-                fill
-                unoptimized
-                sizes="56px"
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white">
-                  {profile.displayName}
-                </h1>
-                <span className="rounded-full bg-tsl-blue/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-tsl-blue">
-                  {profile.stage}
-                </span>
-              </div>
-              <p className="font-mono text-xs text-tsl-grey">
-                @{profile.username} &middot; {profile.city || profile.country},{" "}
-                {profile.country}
-              </p>
-            </div>
-          </div>
+    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
+      <div className="mx-auto w-full max-w-container px-6 pb-10 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
+        <DashboardHeader profile={profile} onSignOutClick={handleSignOutClick} />
+        <DashboardStats
+          completionPct={completionPct}
+          logsCount={logs.length}
+          connectionsCount={connections.length}
+        />
+      </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/builders"
-              className="inline-flex items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
-            >
-              <Compass className="h-3.5 w-3.5" />
-              <span>Browse Builders</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setSignOutDialogOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-grey hover:border-red-400 hover:text-red-500"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Sign Out</span>
-            </button>
-          </div>
-        </div>
+      <section className="lens-section-light">
+        <div className="mx-auto w-full max-w-container px-6 pb-24 pt-12 sm:px-10 sm:pt-16 lg:px-16 xl:px-20">
+          <DashboardTabs
+            activeTab={activeTab}
+            logCount={logs.length}
+            onTabChange={setActiveTab}
+          />
 
-        {/* Navigation Tabs */}
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-tsl-surface-border pb-4">
-          {(
-            [
-              { id: "overview", label: "Overview & Peers", icon: Flame },
-              { id: "profile", label: "My Profile", icon: User },
-              { id: "startup", label: "My Startup", icon: Rocket },
-              { id: "logs", label: `Build Logs (${logs.length})`, icon: Layers },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
-                  active
-                    ? "bg-tsl-blue text-white font-bold"
-                    : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {statusNotice && (
-          <div className="mt-6 flex items-center gap-2 rounded-2xl border border-tsl-blue/40 bg-tsl-blue/10 px-4 py-3 font-mono text-xs text-tsl-blue">
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-            <span>{statusNotice}</span>
-          </div>
-        )}
-
-        {errorNotice && (
-          <div
-            role="alert"
-            className="mt-6 rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-500"
-          >
-            {errorNotice}
-          </div>
-        )}
-
-        {/* TAB 1: OVERVIEW & PEER MATCHING */}
-        {activeTab === "overview" && (
-          <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-6">
-                <div className="flex items-center justify-between">
-                  <p className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
-                    Builder Signal Score
-                  </p>
-                  <span className="font-display text-xl font-bold text-tsl-white">
-                    {completionPct}%
-                  </span>
+          {(statusNotice || errorNotice) && (
+            <div className="mt-6 space-y-3">
+              {statusNotice && (
+                <div className="flex items-center gap-2 rounded-2xl border border-tsl-blue/30 bg-tsl-blue/10 px-4 py-3 font-mono text-xs text-tsl-blue">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <span>{statusNotice}</span>
                 </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-tsl-surface-elevated">
-                  <div
-                    className="h-full bg-tsl-blue transition-all duration-500"
-                    style={{ width: `${completionPct}%` }}
-                  />
-                </div>
-                <ul className="mt-5 space-y-2.5">
-                  {completionChecks.map((item) => (
-                    <li
-                      key={item.label}
-                      className="flex items-center gap-2.5 text-sm text-tsl-white-soft"
-                    >
-                      <CheckCircle2
-                        className={cn(
-                          "h-4 w-4 shrink-0",
-                          item.done ? "text-tsl-blue" : "text-tsl-grey/40"
-                        )}
-                      />
-                      <span className={item.done ? "font-medium" : "text-tsl-grey"}>
-                        {item.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              )}
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-2xl border border-tsl-surface-border bg-tsl-surface p-5">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-tsl-grey">
-                    Build Logs
-                  </p>
-                  <p className="mt-2 font-display text-3xl font-bold text-tsl-white">
-                    {logs.length}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-tsl-surface-border bg-tsl-surface p-5">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-tsl-grey">
-                    Connections
-                  </p>
-                  <p className="mt-2 font-display text-3xl font-bold text-tsl-blue">
-                    {connections.length}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-tsl-surface-border pb-4">
-                  <div>
-                    <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-tsl-blue">
-                      <Users className="h-3.5 w-3.5" />
-                      Recommended Peers
-                    </p>
-                    <h2 className="mt-1 font-display text-xl font-bold uppercase text-tsl-white">
-                      Builders matching your looking-for tags
-                    </h2>
-                  </div>
-                </div>
-
-                {matches.length === 0 ? (
-                  <p className="mt-6 font-inter text-sm text-tsl-grey">
-                    No matching peers yet in the database — as more builders join
-                    with overlapping tags, they will appear here.
-                  </p>
-                ) : (
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    {matches.map((builder) => {
-                      const requested = connections.some(
-                        (c) => c.toUsername === builder.username
-                      );
-                      return (
-                        <div
-                          key={builder.id}
-                          className="flex flex-col justify-between rounded-2xl border border-tsl-surface-border bg-tsl-black-soft p-4"
-                        >
-                          <div>
-                            <div className="flex items-center gap-3">
-                              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
-                                <Image
-                                  src={builder.avatarUrl}
-                                  alt={builder.displayName}
-                                  fill
-                                  unoptimized
-                                  sizes="40px"
-                                  className="object-cover"
-                                />
-                              </div>
-                              <div className="min-w-0">
-                                <Link
-                                  href={`/builders/${builder.username}`}
-                                  className="block truncate font-display text-sm font-bold uppercase text-tsl-white hover:text-tsl-blue"
-                                >
-                                  {builder.displayName}
-                                </Link>
-                                <p className="truncate font-mono text-[10px] text-tsl-grey">
-                                  {builder.startupName} &middot;{" "}
-                                  {builder.city || builder.country}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="mt-3 flex flex-wrap gap-1.5">
-                              {builder.lookingFor.slice(0, 2).map((tag) => (
-                                <span
-                                  key={tag}
-                                  className="rounded-full bg-tsl-blue/10 px-2.5 py-0.5 font-mono text-[10px] text-tsl-blue"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div className="mt-4 flex items-center justify-between border-t border-tsl-surface-border pt-3">
-                            <Link
-                              href={`/builders/${builder.username}`}
-                              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase text-tsl-grey hover:text-tsl-blue"
-                            >
-                              <span>View</span>
-                              <ArrowUpRight className="h-3 w-3" />
-                            </Link>
-
-                            <button
-                              type="button"
-                              disabled={requested}
-                              onClick={() =>
-                                handleConnectPeer(
-                                  builder.username,
-                                  builder.displayName
-                                )
-                              }
-                              className={cn(
-                                "inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase transition-colors",
-                                requested
-                                  ? "bg-tsl-surface-elevated text-tsl-grey"
-                                  : "bg-tsl-blue text-white hover:opacity-90"
-                              )}
-                            >
-                              <Send className="h-3 w-3" />
-                              <span>{requested ? "Intro Sent" : "Connect"}</span>
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: MY PROFILE */}
-        {activeTab === "profile" && (
-          <form
-            onSubmit={handleSaveProfile}
-            className="mt-8 max-w-3xl space-y-5 rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-7 sm:p-9"
-          >
-            <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-              Update Builder Profile
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Display Name
-                </label>
-                <input
-                  type="text"
-                  value={profile.displayName}
-                  onChange={(e) =>
-                    setProfile({ ...profile, displayName: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Role
-                </label>
-                <input
-                  type="text"
-                  value={profile.role}
-                  onChange={(e) =>
-                    setProfile({ ...profile, role: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  City
-                </label>
-                <input
-                  type="text"
-                  value={profile.city || ""}
-                  onChange={(e) =>
-                    setProfile({ ...profile, city: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Country
-                </label>
-                <input
-                  type="text"
-                  value={profile.country}
-                  onChange={(e) =>
-                    setProfile({ ...profile, country: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
-                Bio
-              </label>
-              <textarea
-                rows={3}
-                value={profile.bio}
-                onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <span className="block font-mono text-xs uppercase text-tsl-grey">
-                Looking For
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {LOOKING_FOR_OPTIONS.map((tag) => {
-                  const selected = profile.lookingFor.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() =>
-                        setProfile({
-                          ...profile,
-                          lookingFor: selected
-                            ? profile.lookingFor.filter((t) => t !== tag)
-                            : [...profile.lookingFor, tag],
-                        })
-                      }
-                      className={cn(
-                        "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
-                        selected
-                          ? "bg-tsl-blue text-white font-semibold"
-                          : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
-                      )}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              {saving ? "Saving..." : "Save Profile"}
-            </button>
-          </form>
-        )}
-
-        {/* TAB 3: MY STARTUP */}
-        {activeTab === "startup" && (
-          <form
-            onSubmit={handleSaveStartup}
-            className="mt-8 max-w-3xl space-y-5 rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-7 sm:p-9"
-          >
-            <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-              Submit Your Startup
-            </h2>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Startup Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={startupName}
-                  onChange={(e) => setStartupName(e.target.value)}
-                  placeholder="e.g. Your startup name"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  One-Line Pitch
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={startupTagline}
-                  onChange={(e) => setStartupTagline(e.target.value)}
-                  placeholder="Offline-first POS for market traders"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Sector
-                </label>
-                <select
-                  value={startupCategory}
-                  onChange={(e) =>
-                    setStartupCategory(e.target.value as Category)
-                  }
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+              {errorNotice && (
+                <div
+                  role="alert"
+                  className="rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-500"
                 >
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Stage
-                </label>
-                <select
-                  value={startupStage}
-                  onChange={(e) => setStartupStage(e.target.value as Stage)}
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                >
-                  {STAGES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
-                The Problem on the Ground
-              </label>
-              <textarea
-                rows={3}
-                required
-                value={startupProblem}
-                onChange={(e) => setStartupProblem(e.target.value)}
-                placeholder="What everyday pain point are you solving?"
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="font-mono text-xs uppercase text-tsl-grey">
-                Your Solution
-              </label>
-              <textarea
-                rows={3}
-                required
-                value={startupSolution}
-                onChange={(e) => setStartupSolution(e.target.value)}
-                placeholder="How does your product solve it?"
-                className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-            >
-              {saving ? "Submitting..." : "Submit Startup"}
-            </button>
-          </form>
-        )}
-
-        {/* TAB 4: BUILD LOGS */}
-        {activeTab === "logs" && (
-          <div className="mt-8 grid gap-8 lg:grid-cols-12">
-            <form
-              onSubmit={handlePostLog}
-              className="space-y-4 rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-6 lg:col-span-5"
-            >
-              <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-                Post a Build Log
-              </h2>
-
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Update Type
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {(["milestone", "update", "launch"] as const).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setLogType(t)}
-                      className={cn(
-                        "rounded-xl border py-2 font-mono text-xs uppercase transition-colors",
-                        logType === t
-                          ? "border-tsl-blue bg-tsl-blue text-white font-bold"
-                          : "border-tsl-surface-border bg-tsl-black-soft text-tsl-grey"
-                      )}
-                    >
-                      {t}
-                    </button>
-                  ))}
+                  {errorNotice}
                 </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  Headline
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={logTitle}
-                  onChange={(e) => setLogTitle(e.target.value)}
-                  placeholder="e.g. Shipped offline sync for 20 market stalls"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="font-mono text-xs uppercase text-tsl-grey">
-                  What happened &amp; what you learned
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={logDescription}
-                  onChange={(e) => setLogDescription(e.target.value)}
-                  placeholder="Share real progress, blockers, or metrics..."
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={saving}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-              >
-                <Plus className="h-4 w-4" />
-                <span>{saving ? "Posting..." : "Publish Build Log"}</span>
-              </button>
-            </form>
-
-            <div className="space-y-4 lg:col-span-7">
-              {logs.length === 0 ? (
-                <div className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-10 text-center">
-                  <p className="font-display text-lg font-bold uppercase text-tsl-white">
-                    No build logs yet
-                  </p>
-                  <p className="mt-2 font-inter text-sm text-tsl-grey">
-                    Post your first milestone on the left to start your living
-                    build timeline.
-                  </p>
-                </div>
-              ) : (
-                logs.map((entry) => (
-                  <div
-                    key={entry.id}
-                    className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-6"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full bg-tsl-blue/10 px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-tsl-blue">
-                        {entry.type}
-                      </span>
-                      <span className="font-mono text-xs text-tsl-grey">
-                        {entry.date}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-lg font-bold uppercase text-tsl-white">
-                      {entry.title}
-                    </h3>
-                    <p className="mt-2 font-inter text-sm leading-relaxed text-tsl-white-soft">
-                      {entry.description}
-                    </p>
-                  </div>
-                ))
               )}
             </div>
-          </div>
-        )}
-      </div>
+          )}
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: TAB_CONTENT_OFFSET_PX }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -TAB_CONTENT_OFFSET_PX }}
+              transition={{
+                duration: TAB_CONTENT_TRANSITION_SECONDS,
+                ease: TAB_EASE,
+              }}
+              className="mt-8"
+            >
+              {activeTab === "overview" && (
+                <OverviewTab
+                  completionPct={completionPct}
+                  completionChecks={completionChecks}
+                  matches={matches}
+                  connections={connections}
+                  onSelectTab={setActiveTab}
+                  onConnect={handleConnectPeer}
+                />
+              )}
+
+              {activeTab === "profile" && (
+                <ProfileForm
+                  profile={profile}
+                  saving={saving}
+                  onProfileChange={setProfile}
+                  onSubmit={handleSaveProfile}
+                />
+              )}
+
+              {activeTab === "startup" && (
+                <StartupForm
+                  name={startupName}
+                  tagline={startupTagline}
+                  category={startupCategory}
+                  stage={startupStage}
+                  problem={startupProblem}
+                  solution={startupSolution}
+                  saving={saving}
+                  onNameChange={setStartupName}
+                  onTaglineChange={setStartupTagline}
+                  onCategoryChange={setStartupCategory}
+                  onStageChange={setStartupStage}
+                  onProblemChange={setStartupProblem}
+                  onSolutionChange={setStartupSolution}
+                  onSubmit={handleSaveStartup}
+                />
+              )}
+
+              {activeTab === "logs" && (
+                <BuildLogsTab
+                  logs={logs}
+                  logType={logType}
+                  logTitle={logTitle}
+                  logDescription={logDescription}
+                  saving={saving}
+                  onLogTypeChange={setLogType}
+                  onLogTitleChange={setLogTitle}
+                  onLogDescriptionChange={setLogDescription}
+                  onSubmit={handlePostLog}
+                />
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
 
       <SignOutDialog
         open={signOutDialogOpen}
         busy={signingOut}
-        onCancel={() => setSignOutDialogOpen(false)}
+        onCancel={handleSignOutCancel}
         onConfirm={handleSignOut}
       />
     </main>
   );
-}
+};
+
+export default BuilderDashboardPage;

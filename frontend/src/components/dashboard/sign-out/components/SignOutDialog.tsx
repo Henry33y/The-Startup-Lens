@@ -28,6 +28,8 @@ const SignOutDialog = ({
     if (!open) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      // Escape dismisses the dialog, but not while logout is in flight because
+      // the confirm handler is already closing the session.
       if (event.key === "Escape" && !busy) onCancel();
     };
 
