@@ -80,8 +80,8 @@ export default function LoginPage() {
     <AuthSplitLayout mode="login">
       <div className="space-y-6">
         <div className="space-y-2">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white">
-            WELCOME BACK
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-tsl-white">
+            Welcome <span className="lens-serif lens-highlight">back</span>
           </h2>
           <p className="text-xs sm:text-sm text-tsl-grey font-sans">
             Sign in to access your builder radar, signals, and ecosystem index.
@@ -104,8 +104,8 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="login-email" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-              EMAIL ADDRESS
+            <label htmlFor="login-email" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+              Email address
             </label>
             <input
               id="login-email"
@@ -121,13 +121,13 @@ export default function LoginPage() {
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label htmlFor="login-password" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-                PASSWORD
+              <label htmlFor="login-password" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+                Password
               </label>
               <button
                 type="button"
                 onClick={handleForgotPassword}
-                className="text-[11px] font-mono text-tsl-blue hover:underline uppercase transition-colors"
+                className="text-[11px] font-sans text-tsl-blue hover:underline transition-colors"
               >
                 Forgot Password?
               </button>
@@ -160,7 +160,7 @@ export default function LoginPage() {
               id="remember"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-5 w-5 rounded border-tsl-grey/50 bg-tsl-black-soft text-tsl-blue focus:ring-tsl-blue focus:ring-offset-0 cursor-pointer accent-[#00D4FF]"
+              className="h-5 w-5 rounded border-tsl-grey/50 bg-tsl-black-soft text-tsl-blue focus:ring-tsl-blue focus:ring-offset-0 cursor-pointer accent-[#38BDF8]"
             />
             <label htmlFor="remember" className="text-xs text-tsl-white-soft font-sans cursor-pointer select-none">
               Remember this device for 30 days
@@ -170,17 +170,17 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group relative mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-tsl-blue py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-colors duration-300 hover:bg-tsl-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="group relative mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-3.5 font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
 
             {loading ? (
               <span className="relative z-10 flex items-center justify-center space-x-2">
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>SIGNING IN...</span>
+                <span>Signing in...</span>
               </span>
             ) : (
               <span className="relative z-10 flex items-center justify-center space-x-2">
-                <span>SIGN IN TO THE LENS</span>
+                <span>Sign in to the Lens</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
               </span>
             )}
@@ -191,7 +191,7 @@ export default function LoginPage() {
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-tsl-surface-border" />
           </div>
-          <span className="relative bg-tsl-surface px-3 text-[10px] font-mono uppercase tracking-widest text-tsl-grey">
+          <span className="relative bg-tsl-surface px-3 text-[10px] font-sans tracking-[0.01em] text-tsl-grey">
             OR
           </span>
         </div>
@@ -200,17 +200,17 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={loading || googleLoading}
-          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-tsl-surface-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-tsl-white transition-colors duration-200 hover:border-tsl-blue/60 hover:bg-tsl-blue/10 active:scale-[0.99] disabled:opacity-60"
+          className="group flex min-h-11 w-full items-center justify-center gap-3 rounded-full border border-tsl-surface-border px-4 py-3 font-sans text-sm font-medium text-tsl-white transition-colors duration-200 hover:border-tsl-blue/60 hover:bg-tsl-blue/10 active:scale-[0.99] disabled:opacity-60"
         >
           {googleLoading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin text-tsl-grey" />
-              <span>CONNECTING GOOGLE...</span>
+              <span>Connecting Google...</span>
             </>
           ) : (
             <>
               <GoogleIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-              <span>SIGN IN WITH GOOGLE</span>
+              <span>Sign in with Google</span>
             </>
           )}
         </button>
@@ -219,7 +219,7 @@ export default function LoginPage() {
           <span className="text-xs text-tsl-grey font-sans">Need an account? </span>
           <Link
             href="/signup"
-            className="text-xs font-mono uppercase tracking-wider text-tsl-blue hover:text-tsl-white font-semibold transition-colors ml-1"
+            className="text-xs font-sans tracking-[0.01em] text-tsl-blue hover:text-tsl-white font-semibold transition-colors ml-1"
           >
             Join The Lens →
           </Link>

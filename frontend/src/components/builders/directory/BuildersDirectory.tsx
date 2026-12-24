@@ -76,7 +76,7 @@ export default function BuildersDirectory({
         <div className="border-b border-tsl-dark-grey/60 pb-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+              <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
                 <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 Directory
               </p>
@@ -84,7 +84,7 @@ export default function BuildersDirectory({
                 All profiles
               </h2>
             </div>
-            <p aria-live="polite" className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <p aria-live="polite" className="text-[10px] tracking-[0.01em] text-tsl-grey">
               Showing {filteredBuilders.length}{" "}
               {filteredBuilders.length === 1 ? "builder" : "builders"}
             </p>
@@ -131,7 +131,7 @@ export default function BuildersDirectory({
                       type="button"
                       onClick={() => setSelectedStage(stage)}
                       aria-pressed={isActive}
-                      className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                      className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 font-medium tracking-[0.01em] transition-colors duration-200 ${
                         isActive
                           ? "text-white font-bold"
                           : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
@@ -169,7 +169,7 @@ export default function BuildersDirectory({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <X className="h-3 w-3" />
                   Reset
@@ -190,22 +190,22 @@ export default function BuildersDirectory({
                 transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
                 className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
-                <p className="font-display text-xl font-bold uppercase text-tsl-white">
+                <p className="font-display text-xl font-bold text-tsl-white">
                   No builders match your criteria
                 </p>
                 <p className="mt-2 font-inter text-sm text-tsl-grey">
-                  Try loosening your filters or searching for another skill.
+                  Try loosening yours or searching for another skill.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[11px] font-bold tracking-[0.01em] text-tsl-black transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   Reset all filters
                 </button>
               </motion.div>
             ) : (
-              filteredBuilders.map((builder, index) => (
+             filteredBuilders.map((builder, index) => (
                 <motion.div
                   key={builder.id}
                   layout

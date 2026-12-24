@@ -65,10 +65,10 @@ export default function RadarScope({ builders }: RadarScopeProps) {
 
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-tsl-blue" />
 
-      <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-tsl-black px-3 text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+      <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#0A0F18] px-3 py-1 font-sans text-xs font-medium text-white/70">
         Live radar
       </span>
-      <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-tsl-black px-3 text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+      <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-[#0A0F18] px-3 py-1 font-sans text-xs font-medium text-white/70">
         {builders.length} signals
       </span>
     </div>
@@ -131,7 +131,7 @@ function RadarNodeMarker({ node, isStatic }: RadarNodeMarkerProps) {
           <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-tsl-blue ring-2 ring-tsl-black" />
         )}
 
-        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-tsl-black px-2.5 py-1 text-[8px] uppercase tracking-[0.14em] text-tsl-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0A0F18] px-3 py-1 font-sans text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
           {builder.displayName}
         </span>
       </Link>

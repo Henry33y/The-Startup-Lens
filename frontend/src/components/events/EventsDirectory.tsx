@@ -116,7 +116,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                   onClick={() => setFormat(item)}
                   aria-pressed={format === item}
                   className={cn(
-                    "min-h-11 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors",
+                    "min-h-11 rounded-full px-3.5 py-1.5 font-sans text-[11px] tracking-[0.01em] transition-colors",
                     format === item
                       ? "bg-tsl-blue text-tsl-black font-bold"
                       : "text-tsl-grey hover:text-tsl-white"
@@ -131,7 +131,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               aria-label="Filter by country"
-              className="min-h-11 rounded-full border border-tsl-grey/40 bg-tsl-black-soft px-4 py-2 font-mono text-base sm:text-xs uppercase tracking-wider text-tsl-white focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
+              className="min-h-11 rounded-full border border-tsl-grey/40 bg-tsl-black-soft px-4 py-2 font-sans text-base sm:text-xs tracking-[0.01em] text-tsl-white focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
             >
               {countries.map((c) => (
                 <option key={c} value={c}>
@@ -140,7 +140,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
               ))}
             </select>
 
-            <span aria-live="polite" className="inline-flex min-h-11 items-center rounded-full border border-tsl-blue/35 bg-tsl-blue/10 px-3.5 py-2 font-mono text-xs uppercase tracking-widest text-tsl-blue">
+            <span aria-live="polite" className="inline-flex min-h-11 items-center rounded-full border border-tsl-blue/35 bg-tsl-blue/10 px-3.5 py-2 font-sans text-xs tracking-[0.01em] text-tsl-blue">
               {filteredEvents.length}{" "}
               {filteredEvents.length === 1 ? "event" : "events"}
             </span>
@@ -159,7 +159,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                   onClick={() => setCategory(cat)}
                   aria-pressed={active}
                   className={cn(
-                    "min-h-11 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
+                    "min-h-11 rounded-full px-4 py-2 font-sans text-xs tracking-[0.01em] transition-colors",
                     active
                       ? "bg-tsl-blue text-tsl-black font-bold"
                       : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
@@ -175,7 +175,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-xs uppercase tracking-wider text-tsl-grey hover:text-tsl-blue"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 font-sans text-xs tracking-[0.01em] text-tsl-grey hover:text-tsl-blue"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -185,7 +185,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
 
         {/* Featured Event */}
         {featuredEvent && (
-          <article className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue/60 hover:shadow-[0_20px_50px_-20px_rgba(0,212,255,0.35)] lg:grid-cols-12">
+          <article className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue/60 hover:shadow-[0_20px_50px_-20px_rgba(56,189,248,0.35)] lg:grid-cols-12">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
               <Image
                 src={featuredEvent.flyerUrl}
@@ -195,17 +195,17 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-black">
+              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-black">
                 Featured &middot; {featuredEvent.category}
               </span>
             </div>
 
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
+                <span className="font-sans text-xs tracking-[0.01em] text-tsl-blue">
                   {featuredEvent.type} &middot; {featuredEvent.country}
                 </span>
-                <h2 className="mt-3 break-words font-display text-2xl font-bold uppercase tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-4xl">
+                <h2 className="mt-3 break-words font-display text-2xl font-bold tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-4xl">
                   {featuredEvent.title}
                 </h2>
                 <p className="mt-4 font-inter text-base leading-relaxed text-tsl-white-soft">
@@ -214,7 +214,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-tsl-grey">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-xs text-tsl-grey">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-tsl-blue" />
                     {featuredEvent.date} &middot; {featuredEvent.time}
@@ -229,7 +229,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                   href={featuredEvent.registrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-11 rounded-full bg-tsl-blue px-5 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 min-h-11 rounded-full bg-tsl-blue px-5 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <span>Register on {featuredEvent.registrationPlatform}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -242,8 +242,8 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
         {/* Empty State or Grid */}
         {filteredEvents.length === 0 ? (
           <div className="mt-10 rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated p-12 text-center">
-            <p className="font-display text-xl font-bold uppercase text-tsl-white">
-              No events match those filters
+            <p className="font-display text-xl font-bold text-tsl-white">
+              No events match thoses
             </p>
             <p className="mt-2 font-inter text-sm text-tsl-grey">
               Try switching category, format, or clearing your search.
@@ -251,7 +251,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-6 min-h-11 rounded-full bg-tsl-blue px-5 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black"
+              className="mt-6 min-h-11 rounded-full bg-tsl-blue px-5 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black"
             >
               Show all events
             </button>
@@ -261,9 +261,9 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
             {gridEvents.map((event) => (
               <article
                 key={event.id}
-                className="group flex flex-col overflow-hidden rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue/60 hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.35)]"
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue/60 hover:shadow-[0_16px_40px_-18px_rgba(56,189,248,0.35)]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface">
+                <div className="relative aspect-[5/4] w-full overflow-hidden bg-tsl-surface">
                   <Image
                     src={event.flyerUrl}
                     alt={`${event.title} flyer`}
@@ -271,17 +271,17 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-black">
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-tsl-blue px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-black">
                     {event.category}
                   </span>
-                  <span className="absolute right-3.5 top-3.5 rounded-full bg-black/75 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-sm">
+                  <span className="absolute right-3.5 top-3.5 rounded-full bg-black/75 px-3 py-1 font-sans text-[10px] tracking-[0.01em] text-white backdrop-blur-sm">
                     {event.type}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <h3 className="break-words font-display text-xl font-bold uppercase tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue">
+                    <h3 className="break-words font-display text-xl font-bold tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue">
                       {event.title}
                     </h3>
                     <p className="mt-2.5 line-clamp-3 font-inter text-sm leading-relaxed text-tsl-white-soft">
@@ -290,7 +290,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                   </div>
 
                   <div className="mt-6 space-y-4 border-t border-tsl-surface-border pt-4">
-                    <div className="flex flex-col gap-1.5 font-mono text-xs text-tsl-grey">
+                    <div className="flex flex-col gap-1.5 font-sans text-xs text-tsl-grey">
                       <span className="inline-flex items-center gap-1.5">
                         <Calendar className="h-3.5 w-3.5 text-tsl-blue" />
                         {event.date} &middot; {event.time}
@@ -305,7 +305,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                       href={event.registrationUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 min-h-11 rounded-full bg-tsl-blue px-4 py-3 font-display text-xs font-bold uppercase tracking-wider text-tsl-black transition-opacity hover:opacity-90"
+                      className="inline-flex w-full items-center justify-center gap-2 min-h-11 rounded-full bg-tsl-blue px-4 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                     >
                       <span>Register on {event.registrationPlatform}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

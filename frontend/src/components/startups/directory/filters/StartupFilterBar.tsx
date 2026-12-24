@@ -118,7 +118,7 @@ export default function StartupFilterBar({
                 type="button"
                 onClick={() => onCategoryChange(item)}
                 aria-pressed={isActive}
-                className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 ${
+                className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[11px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 ${
                   isActive
                     ? "text-white font-bold"
                     : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"
@@ -139,7 +139,7 @@ export default function StartupFilterBar({
       </nav>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-tsl-dark-grey/60 pt-4">
-        <p aria-live="polite" className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-tsl-grey">
+        <p aria-live="polite" className="flex items-center gap-2 text-[11px] tracking-[0.01em] text-tsl-grey">
           <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           Showing {resultCount} of {totalCount} startups
         </p>
@@ -148,10 +148,10 @@ export default function StartupFilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[11px] tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
           >
             <X className="h-3 w-3" />
-            Reset filters
+            Resets
           </button>
         )}
       </div>

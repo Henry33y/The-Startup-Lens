@@ -26,7 +26,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
       <Reveal>
         <Link
           href="/startups"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full pr-2 text-[11px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+          className="lens-btn lens-btn-secondary"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to all startups
@@ -35,7 +35,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-tsl-surface">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(0,0,0,0.65)]">
             <Image
               src={profile.coverImageUrl}
               alt=""
@@ -47,11 +47,11 @@ export default function StartupHero({ profile }: StartupHeroProps) {
             />
 
             <span className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
-              <span className="min-w-0 truncate bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-tsl-black">
+              <span className="min-w-0 truncate rounded-full bg-[#BFE6FA] px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#12202F]">
                 {profile.category}
               </span>
               <span
-                className={`inline-flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.12em] ${tone.chip}`}
+                className={`inline-flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium tracking-[0.01em] ${tone.chip}`}
               >
                 <span className={`h-1 w-1 shrink-0 rounded-full ${tone.dot}`} />
                 <span className="truncate">{profile.stage}</span>
@@ -64,7 +64,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
           className="lg:col-span-6"
           delay={COPY_REVEAL_DELAY_SECONDS}
         >
-          <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+          <div className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             Startup index
           </div>
@@ -77,7 +77,7 @@ export default function StartupHero({ profile }: StartupHeroProps) {
             {profile.tagline}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] tracking-[0.01em] text-tsl-grey">
             <span className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-tsl-blue" />
               {profile.city ? `${profile.city}, ` : ""}
@@ -94,14 +94,14 @@ export default function StartupHero({ profile }: StartupHeroProps) {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/signup"
-              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+              className="lens-btn lens-btn-primary group"
             >
               Request an intro
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
               href="/builders"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-tsl-white-soft transition-colors duration-300 hover:border-tsl-blue/60 hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
+              className="lens-btn lens-btn-secondary"
             >
               Meet the builders
             </Link>

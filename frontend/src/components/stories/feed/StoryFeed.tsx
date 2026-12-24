@@ -47,7 +47,7 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
                     type="button"
                     onClick={() => setActiveCategory(tab.id)}
                     aria-pressed={isActive}
-                    className={`relative min-h-11 rounded-full px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 ${
+                    className={`relative min-h-11 rounded-full px-4 py-2 text-[10px] font-medium tracking-[0.01em] transition-colors duration-200 ${
                       isActive
                         ? "text-tsl-black"
                         : "text-tsl-grey hover:bg-tsl-surface-elevated hover:text-tsl-white"
@@ -69,14 +69,14 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+              <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                 Archive
               </p>
               <h2 className="mt-2 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
                 Latest stories
               </h2>
             </div>
-            <p aria-live="polite" className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+            <p aria-live="polite" className="text-[10px] tracking-[0.01em] text-tsl-grey">
               Showing {filteredStories.length}{" "}
               {filteredStories.length === 1 ? "story" : "stories"}
             </p>
@@ -94,7 +94,7 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
             >
           {filteredStories.length === 0 ? (
             <div className="rounded-[28px] bg-tsl-surface-elevated p-10 text-center">
-              <p className="font-display text-xl font-bold uppercase text-tsl-white">
+              <p className="font-display text-xl font-bold text-tsl-white">
                 No stories in this category yet
               </p>
               <p className="mt-2 font-inter text-sm text-tsl-grey">

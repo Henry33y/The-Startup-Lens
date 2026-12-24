@@ -102,8 +102,8 @@ export default function SignUpPage() {
     <AuthSplitLayout mode="signup">
       <div className="space-y-5">
         <div className="space-y-1.5">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white">
-            CREATE YOUR ACCOUNT
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-tsl-white">
+            Create your <span className="lens-serif lens-highlight">account</span>
           </h2>
           <p className="text-xs sm:text-sm text-tsl-grey font-sans">
             Join Africa&apos;s premier early-stage builder radar and signal network.
@@ -120,8 +120,8 @@ export default function SignUpPage() {
         <form onSubmit={handleSignup} className="space-y-3.5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="signup-first-name" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-                FIRST NAME
+              <label htmlFor="signup-first-name" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+                First name
               </label>
               <input
                 id="signup-first-name"
@@ -135,8 +135,8 @@ export default function SignUpPage() {
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="signup-last-name" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-                LAST NAME
+              <label htmlFor="signup-last-name" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+                Last name
               </label>
               <input
                 id="signup-last-name"
@@ -152,8 +152,8 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="signup-email" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-              EMAIL ADDRESS
+            <label htmlFor="signup-email" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+              Email address
             </label>
             <input
               id="signup-email"
@@ -168,7 +168,7 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="signup-sector" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
+            <label htmlFor="signup-sector" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
               WHAT ARE YOU BUILDING?
             </label>
             <select
@@ -186,8 +186,8 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="signup-password" className="text-[11px] font-mono uppercase tracking-wider text-tsl-white-soft font-semibold block">
-              PASSWORD (MIN 6 CHARS)
+            <label htmlFor="signup-password" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+              Password (min 6 chars)
             </label>
             <div className="relative">
               <input
@@ -217,7 +217,7 @@ export default function SignUpPage() {
               id="terms"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 h-5 w-5 rounded border-tsl-grey/50 bg-tsl-black-soft text-tsl-blue focus:ring-tsl-blue focus:ring-offset-0 cursor-pointer accent-[#00D4FF]"
+              className="mt-0.5 h-5 w-5 rounded border-tsl-grey/50 bg-tsl-black-soft text-tsl-blue focus:ring-tsl-blue focus:ring-offset-0 cursor-pointer accent-[#38BDF8]"
             />
             <label htmlFor="terms" className="text-xs text-tsl-white-soft font-sans leading-snug cursor-pointer select-none">
               I agree to the{" "}
@@ -234,17 +234,17 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group relative mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-tsl-blue py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-colors duration-300 hover:bg-tsl-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="group relative mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-3.5 font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
 
             {loading ? (
               <span className="relative z-10 flex items-center justify-center space-x-2">
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>INITIALIZING PROFILE...</span>
+                <span>Creating profile...</span>
               </span>
             ) : (
               <span className="relative z-10 flex items-center justify-center space-x-2">
-                <span>CREATE BUILDER PROFILE</span>
+                <span>Create builder profile</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
               </span>
             )}
@@ -255,7 +255,7 @@ export default function SignUpPage() {
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-tsl-surface-border" />
           </div>
-          <span className="relative bg-tsl-surface px-3 text-[10px] font-mono uppercase tracking-widest text-tsl-grey">
+          <span className="relative bg-tsl-surface px-3 text-[10px] font-sans tracking-[0.01em] text-tsl-grey">
             OR
           </span>
         </div>
@@ -264,17 +264,17 @@ export default function SignUpPage() {
           type="button"
           onClick={handleGoogleSignUp}
           disabled={loading || googleLoading}
-          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-tsl-surface-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-tsl-white transition-colors duration-200 hover:border-tsl-blue/60 hover:bg-tsl-blue/10 active:scale-[0.99] disabled:opacity-60"
+          className="group flex min-h-11 w-full items-center justify-center gap-3 rounded-full border border-tsl-surface-border px-4 py-3 font-sans text-sm font-medium text-tsl-white transition-colors duration-200 hover:border-tsl-blue/60 hover:bg-tsl-blue/10 active:scale-[0.99] disabled:opacity-60"
         >
           {googleLoading ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin text-tsl-grey" />
-              <span>CONNECTING GOOGLE...</span>
+              <span>Connecting Google...</span>
             </>
           ) : (
             <>
               <GoogleIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-              <span>SIGN UP WITH GOOGLE</span>
+              <span>Sign up with Google</span>
             </>
           )}
         </button>
@@ -283,7 +283,7 @@ export default function SignUpPage() {
           <span className="text-xs text-tsl-grey font-sans">Already building? </span>
           <Link
             href="/login"
-            className="text-xs font-mono uppercase tracking-wider text-tsl-blue hover:text-tsl-white font-semibold transition-colors ml-1"
+            className="text-xs font-sans tracking-[0.01em] text-tsl-blue hover:text-tsl-white font-semibold transition-colors ml-1"
           >
             Sign In →
           </Link>

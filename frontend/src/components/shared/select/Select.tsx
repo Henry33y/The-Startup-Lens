@@ -71,7 +71,7 @@ export default function Select({
         event.key === "ArrowDown" ||
         event.key === "ArrowUp" ||
         event.key === "Enter" ||
-        event.key === " "
+        event.key ===""
       ) {
         event.preventDefault();
         openMenu();
@@ -106,7 +106,7 @@ export default function Select({
         setActiveIndex(options.length - 1);
         break;
       case "Enter":
-      case " ": {
+      case" ": {
         event.preventDefault();
         const option = options[activeIndex];
         if (option) selectOption(option);
@@ -130,7 +130,7 @@ export default function Select({
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-full border border-tsl-surface-border bg-tsl-surface py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-tsl-white outline-none hover:border-tsl-blue focus-visible:border-tsl-blue focus-visible:ring-2 focus-visible:ring-tsl-blue/30",
+          "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-full border border-tsl-surface-border bg-tsl-surface py-2 text-[11px] font-medium tracking-[0.01em] text-tsl-white outline-none hover:border-tsl-blue focus-visible:border-tsl-blue focus-visible:ring-2 focus-visible:ring-tsl-blue/30",
           icon ? "pl-3.5 pr-3.5" : "pl-4 pr-3.5",
           isOpen && "border-tsl-blue",
           buttonClassName
@@ -179,7 +179,7 @@ export default function Select({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => selectOption(option)}
                   className={cn(
-                    "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px] font-medium uppercase tracking-[0.16em]",
+                    "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-[11px] font-medium tracking-[0.01em]",
                     isActive
                       ? "bg-white/[0.08] text-tsl-white"
                       : "text-tsl-grey",

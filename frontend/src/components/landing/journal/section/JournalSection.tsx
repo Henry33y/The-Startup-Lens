@@ -22,7 +22,7 @@ export default async function JournalSection() {
               <>
                 Worth your next
                 <br />
-                <span className="text-tsl-grey">five minutes.</span>
+                <span className="lens-serif lens-highlight">five minutes.</span>
               </>
             }
             description="Latest reported stories and field notes."
@@ -30,7 +30,7 @@ export default async function JournalSection() {
 
           <Link
             href="/stories"
-            className="group inline-flex shrink-0 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-white"
+            className="group inline-flex shrink-0 items-center gap-2 text-xs font-medium tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-white"
           >
             All stories
             <ArrowUpRight className="h-4 w-4 text-tsl-blue transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

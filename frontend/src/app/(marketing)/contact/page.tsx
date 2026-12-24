@@ -37,18 +37,13 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24 px-6 sm:px-10">
-      <div className="max-w-4xl mx-auto space-y-12">
+    <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
+      <div className="lens-panel lens-panel-light mx-auto w-full max-w-5xl space-y-12 px-6 py-12 sm:px-10 sm:py-16">
 
         <div className="space-y-4 max-w-2xl">
-          <div className="flex items-center space-x-3">
-            <span className="w-8 h-[2px] bg-tsl-blue" />
-            <span className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
-              COMMUNICATIONS // CONTACT DESK
-            </span>
-          </div>
+          <span className="lens-eyebrow">Communications · Contact desk</span>
           <h1 className="heading-hero text-tsl-white">
-            CONTACT THE TEAM.
+            Contact the <span className="lens-serif lens-highlight">team.</span>
           </h1>
           <p className="text-tsl-white-soft text-lg font-sans">
             Reach our research bureau, editorial reporters, or platform team directly.
@@ -60,38 +55,38 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="surface-card p-6 sm:p-8 space-y-6 border border-tsl-dark-grey">
               <div className="space-y-2">
-                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-                  EDITORIAL TIP LINE
+                <h2 className="font-display text-xl font-bold text-tsl-white">
+                  Editorial tip line
                 </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   Have an unreleased product drop or confidential ecosystem development?
                 </p>
-                <a href="mailto:editorial@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-mono text-tsl-blue pt-1 hover:underline">
+                <a href="mailto:editorial@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
                   editorial@thestartuplens.com
                 </a>
               </div>
 
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
-                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-                  PARTNERSHIPS & SYNDICATES
+                <h2 className="font-display text-xl font-bold text-tsl-white">
+                  Partnerships & syndicates
                 </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   For venture syndicates, accelerators, and university engineering labs looking to integrate with our builder database.
                 </p>
-                <a href="mailto:partners@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-mono text-tsl-blue pt-1 hover:underline">
+                <a href="mailto:partners@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
                   partners@thestartuplens.com
                 </a>
               </div>
 
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
-                <div className="flex items-center space-x-2 text-xs font-mono text-tsl-grey uppercase">
+                <div className="flex items-center space-x-2 text-xs font-sans text-tsl-grey">
                   <MapPin className="w-3.5 h-3.5 text-tsl-blue" />
-                  <span>REGIONAL HUBS</span>
+                  <span>Regional hubs</span>
                 </div>
-                <div className="text-xs text-tsl-white-soft font-mono space-y-1">
-                  <div>• LAGOS: Victoria Island</div>
-                  <div>• NAIROBI: Kilimani</div>
-                  <div>• ACCRA: Airport Residential</div>
+                <div className="text-xs text-tsl-white-soft font-sans space-y-1">
+                  <div>• Lagos: Victoria Island</div>
+                  <div>• Nairobi: Kilimani</div>
+                  <div>• Accra: Airport Residential</div>
                 </div>
               </div>
             </div>
@@ -105,8 +100,8 @@ export default function ContactPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white">
-                    MESSAGE TRANSMITTED
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-tsl-white">
+                    Message sent
                   </h2>
                   <p className="text-sm text-tsl-white-soft font-sans">
                     Thank you, <span className="text-tsl-blue font-bold">{name}</span>. Our desk has received your note and will reply promptly.
@@ -116,21 +111,21 @@ export default function ContactPage() {
                 <div className="pt-4 border-t border-tsl-dark-grey/60">
                   <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center px-6 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
+                    className="inline-flex min-h-11 items-center px-6 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs tracking-[0.01em] hover:bg-tsl-white transition-colors"
                   >
-                    RETURN HOME
+                    Return home
                   </Link>
                 </div>
               </div>
             ) : (
               <div className="surface-card p-6 sm:p-8 border border-tsl-dark-grey space-y-6">
-                <h2 className="font-display text-xl font-bold uppercase text-tsl-white">
-                  TRANSMIT A DIRECT NOTE
+                <h2 className="font-display text-xl font-bold text-tsl-white">
+                  Send a direct note
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-name" className="text-xs font-mono uppercase text-tsl-grey">YOUR NAME</label>
+                    <label htmlFor="contact-name" className="text-xs font-sans text-tsl-grey">Your name</label>
                     <input
                       id="contact-name"
                       type="text"
@@ -144,7 +139,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-email" className="text-xs font-mono uppercase text-tsl-grey">EMAIL ADDRESS</label>
+                    <label htmlFor="contact-email" className="text-xs font-sans text-tsl-grey">Email address</label>
                     <input
                       id="contact-email"
                       type="email"
@@ -158,7 +153,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="text-xs font-mono uppercase text-tsl-grey">MESSAGE</label>
+                    <label htmlFor="contact-message" className="text-xs font-sans text-tsl-grey">Message</label>
                     <textarea
                       id="contact-message"
                       required
@@ -179,9 +174,9 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_0_20px_rgba(0,212,255,0.3)] disabled:opacity-60"
+                    className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs tracking-[0.01em] hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_18px_40px_-18px_rgba(56,189,248,0.55)] disabled:opacity-60"
                   >
-                    <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
+                    <span>{submitting ? "Sending..." : "Send message"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>

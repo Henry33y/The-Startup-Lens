@@ -33,7 +33,7 @@ export default function FounderDropPanel() {
             {drop.founderRole} · {drop.startupName}
           </p>
         </div>
-        <span className="ml-auto rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
+        <span className="ml-auto rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] tracking-[0.01em] text-white/40">
           {drop.duration}
         </span>
       </div>
@@ -74,7 +74,7 @@ export default function FounderDropPanel() {
             />
           ))}
         </div>
-        <span className="shrink-0 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+        <span className="shrink-0 text-[10px] tracking-[0.01em] text-tsl-grey">
           Founder drop
         </span>
       </div>
@@ -85,7 +85,7 @@ export default function FounderDropPanel() {
         </p>
         <Link
           href="/founder-drops"
-          className="group inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
+          className="group inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.01em] text-tsl-blue hover:text-tsl-white"
         >
           All drops
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

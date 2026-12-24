@@ -19,12 +19,12 @@ export default function InteractiveWordmark() {
       href={TOP_ANCHOR}
       aria-label="The Startup Lens. Back to top"
       onKeyDown={(event) => {
-        if (event.key === " ") {
+        if (event.key ===" ") {
           event.preventDefault();
           scrollToTop();
         }
       }}
-      className="lens-wordmark group pointer-events-auto mx-auto flex w-fit items-baseline justify-center whitespace-nowrap font-display text-[12.5vw] font-bold leading-[0.8] tracking-[-0.05em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue/60 focus-visible:ring-offset-4 focus-visible:ring-offset-tsl-black"
+      className="lens-wordmark group pointer-events-auto mx-auto flex w-fit max-w-full items-baseline justify-center overflow-hidden whitespace-nowrap px-2 font-display text-[10.5vw] font-bold leading-[0.8] tracking-[-0.05em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue/60 focus-visible:ring-offset-4 focus-visible:ring-offset-tsl-black sm:text-[12.5vw]"
     >
       {WORDMARK_WORDS.map((word, wordIndex) => (
         <span key={word.text} className="mr-[0.16em] flex items-baseline">

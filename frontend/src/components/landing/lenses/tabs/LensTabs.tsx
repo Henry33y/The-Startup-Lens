@@ -60,7 +60,7 @@ export default function LensTabs({ activeView, onSelect }: LensTabsProps) {
                   >
                     {view.label}
                   </span>
-                  <span className="block text-[10px] uppercase tracking-[0.16em] text-tsl-grey/70">
+                  <span className="block text-[10px] tracking-[0.01em] text-tsl-grey/70">
                     {view.kicker}
                   </span>
                 </span>

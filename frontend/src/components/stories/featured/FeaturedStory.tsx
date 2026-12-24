@@ -16,7 +16,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
     <section className="relative py-16 sm:py-20">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <Reveal>
-          <div className="mb-6 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+          <div className="mb-6 flex items-center justify-between text-[10px] tracking-[0.01em] text-tsl-grey">
             <span className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Featured
@@ -40,14 +40,14 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-            <span className="absolute left-4 top-4 bg-tsl-blue px-3 py-1.5 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
+            <span className="absolute left-4 top-4 rounded-full bg-[#BFE6FA] px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#12202F]">
               {story.category} story
             </span>
           </div>
 
           <div className="flex flex-col justify-between gap-10 p-6 sm:p-8 lg:col-span-5 lg:p-10">
             <div>
-              <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
                 <span className="flex items-center gap-1.5 text-tsl-blue">
                   <Clock className="h-3 w-3" />
                   {story.readingTime} min read
@@ -56,7 +56,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
                 <span>{story.author.name}</span>
               </div>
 
-              <h2 className="mt-5 font-display text-2xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue sm:text-3xl lg:text-4xl">
+              <h2 className="mt-5 font-display text-2xl font-bold leading-[1.08] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue sm:text-3xl lg:text-4xl">
                 {story.title}
               </h2>
 
@@ -87,7 +87,7 @@ export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStory
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors group-hover:text-tsl-white">
+              <span className="inline-flex items-center gap-2 text-[10px] font-medium tracking-[0.01em] text-tsl-blue transition-colors group-hover:text-tsl-white">
                 Read story
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>

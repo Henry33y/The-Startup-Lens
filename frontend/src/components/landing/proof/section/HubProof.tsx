@@ -7,16 +7,16 @@ import {
 
 export default function HubProof() {
   return (
-    <section className="lens-section-light relative border-y border-tsl-dark-grey py-16 sm:py-20">
+    <section className="lens-section-light relative py-16 sm:py-20">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-tsl-grey">
+            <div className="lens-eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Across the continent
             </div>
             <h2 className="mt-4 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
-              Built for the hubs shaping what&apos;s next.
+              Built for the hubs shaping <span className="lens-serif lens-highlight">what&apos;s next.</span>
             </h2>
           </div>
           <p className="max-w-sm font-inter text-sm leading-relaxed text-tsl-grey">
@@ -32,13 +32,13 @@ export default function HubProof() {
       </div>
 
       <div className="mx-auto mt-14 w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
-        <div className="grid grid-cols-3 gap-4 border-t border-tsl-dark-grey/60 pt-8 sm:gap-8">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {HUB_STATS.map((stat) => (
-            <div key={stat.label}>
+            <div key={stat.label} className="rounded-[1.5rem] border border-tsl-surface-border bg-white/70 px-4 py-5 sm:px-6">
               <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-tsl-white sm:text-4xl">
                 {stat.value}
               </p>
-              <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-tsl-grey sm:text-[11px]">
+              <p className="mt-1 text-[10px] tracking-[0.01em] text-tsl-grey sm:text-[11px]">
                 {stat.label}
               </p>
             </div>

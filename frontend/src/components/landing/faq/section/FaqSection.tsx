@@ -16,7 +16,7 @@ export default function FaqSection() {
                 <>
                   Frequently asked
                   <br />
-                  <span className="text-tsl-grey">questions.</span>
+                  <span className="lens-serif lens-highlight">questions.</span>
                 </>
               }
               description="The short version of how the Lens works, who it is for, and how to get your work in front of the right people."
@@ -24,7 +24,7 @@ export default function FaqSection() {
 
             <Link
               href="/about"
-              className="group mt-8 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-white"
+              className="group mt-8 inline-flex items-center gap-2 text-xs font-medium tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-white"
             >
               More about the Lens
               <ArrowUpRight className="h-4 w-4 text-tsl-blue transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

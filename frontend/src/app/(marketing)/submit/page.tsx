@@ -45,16 +45,16 @@ export default function SubmitPage() {
   };
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24 px-6 sm:px-10">
-      <div className="max-w-2xl mx-auto space-y-12">
+    <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
+      <div className="lens-panel lens-panel-light mx-auto w-full max-w-3xl space-y-12 px-6 py-12 sm:px-10 sm:py-16">
 
         <div className="space-y-4 text-center">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue uppercase tracking-widest">
+          <div className="lens-eyebrow">
             <Send className="w-3.5 h-3.5" />
-            <span>EDITORIAL DESK // DISPATCH</span>
+            <span>Editorial desk</span>
           </div>
           <h1 className="heading-hero text-tsl-white">
-            SUBMIT TO THE LENS.
+            Submit to the <span className="lens-serif lens-highlight">Lens.</span>
           </h1>
           <p className="text-tsl-white-soft text-base sm:text-lg font-sans">
             Submit your early-stage African startup for radar tracking or pitch an authentic behind-the-scenes building story to our editorial team.
@@ -68,8 +68,8 @@ export default function SubmitPage() {
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white">
-                SUBMISSION RECEIVED // IN REVIEW
+              <h2 className="font-display text-2xl font-bold tracking-tight text-tsl-white">
+                Submission received · In review
               </h2>
               <p className="text-sm text-tsl-white-soft font-sans leading-relaxed">
                 Thank you for submitting <span className="text-tsl-blue font-bold">{title}</span>. Our research and editorial team reviews incoming dispatches within 48 hours.
@@ -79,9 +79,9 @@ export default function SubmitPage() {
             <div className="pt-4 border-t border-tsl-dark-grey/60 flex justify-center">
               <Link
                 href="/discover"
-                className="inline-flex min-h-11 items-center px-8 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors"
+                className="inline-flex min-h-11 items-center px-8 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs tracking-[0.01em] hover:bg-tsl-white transition-colors"
               >
-                RETURN TO DISCOVERY ENGINE
+                Return to discovery
               </Link>
             </div>
           </div>
@@ -95,12 +95,12 @@ export default function SubmitPage() {
                 aria-pressed={type === "startup"}
                 className={`min-h-11 p-4 border flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition-all ${
                   type === "startup"
-                    ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display uppercase tracking-wider text-xs"
-                    : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-mono uppercase"
+                    ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display tracking-[0.01em] text-xs"
+                    : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-sans"
                 }`}
               >
                 <Building2 className="w-4 h-4" />
-                <span>SUBMIT STARTUP</span>
+                <span>Submit startup</span>
               </button>
 
               <button
@@ -109,19 +109,19 @@ export default function SubmitPage() {
                 aria-pressed={type === "story"}
                 className={`min-h-11 p-4 border flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition-all ${
                   type === "story"
-                    ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display uppercase tracking-wider text-xs"
-                    : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-mono uppercase"
+                    ? "bg-tsl-blue text-tsl-black border-tsl-blue font-bold font-display tracking-[0.01em] text-xs"
+                    : "bg-tsl-surface text-tsl-grey border-tsl-dark-grey hover:text-tsl-white text-xs font-sans"
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
-                <span>PITCH STORY</span>
+                <span>Pitch story</span>
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label htmlFor="submit-title" className="text-xs font-mono uppercase text-tsl-grey">
-                  {type === "startup" ? "STARTUP NAME" : "STORY / ESSAY HEADLINE"}
+                <label htmlFor="submit-title" className="text-xs font-sans text-tsl-grey">
+                  {type === "startup" ? "Startup name" : "Story / essay headline"}
                 </label>
                 <input
                   id="submit-title"
@@ -136,8 +136,8 @@ export default function SubmitPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="submit-name" className="text-xs font-mono uppercase text-tsl-grey">
-                    YOUR NAME & ROLE
+                  <label htmlFor="submit-name" className="text-xs font-sans text-tsl-grey">
+                    Your name & role
                   </label>
                   <input
                     id="submit-name"
@@ -152,8 +152,8 @@ export default function SubmitPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="submit-email" className="text-xs font-mono uppercase text-tsl-grey">
-                    CONTACT EMAIL
+                  <label htmlFor="submit-email" className="text-xs font-sans text-tsl-grey">
+                    Contact email
                   </label>
                   <input
                     id="submit-email"
@@ -169,8 +169,8 @@ export default function SubmitPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="submit-category" className="text-xs font-mono uppercase text-tsl-grey">
-                  PRIMARY SECTOR
+                <label htmlFor="submit-category" className="text-xs font-sans text-tsl-grey">
+                  Primary sector
                 </label>
                 <select
                   id="submit-category"
@@ -189,8 +189,8 @@ export default function SubmitPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="submit-description" className="text-xs font-mono uppercase text-tsl-grey">
-                  {type === "startup" ? "WHAT ARE YOU BUILDING & WHY?" : "SUMMARY OF THE STORY / LESSON"}
+                <label htmlFor="submit-description" className="text-xs font-sans text-tsl-grey">
+                  {type === "startup" ? "What are you building & why?" : "Summary of the story / lesson"}
                 </label>
                 <textarea
                   id="submit-description"
@@ -212,9 +212,9 @@ export default function SubmitPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_0_20px_rgba(0,212,255,0.3)] disabled:opacity-60"
+                className="w-full py-4 bg-tsl-blue text-tsl-black font-display font-bold text-xs tracking-[0.01em] hover:bg-tsl-white transition-colors flex items-center justify-center space-x-2 shadow-[0_18px_40px_-18px_rgba(56,189,248,0.55)] disabled:opacity-60"
               >
-                <span>{submitting ? "TRANSMITTING..." : "TRANSMIT DISPATCH TO EDITORS"}</span>
+                <span>{submitting ? "Sending..." : "Send to editors"}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>

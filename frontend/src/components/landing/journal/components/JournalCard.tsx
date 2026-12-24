@@ -18,13 +18,13 @@ export default function JournalCard({ story }: JournalCardProps) {
           sizes="(max-width: 768px) 100vw, 360px"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-[#050505] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-white/70">
+        <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-[#050505] px-2.5 py-1 text-[9px] tracking-[0.01em] text-white/70">
           {story.category}
         </span>
       </div>
 
       <div className="mt-4 flex items-center gap-2 text-[11px] text-tsl-grey">
-        <span className="uppercase tracking-[0.16em]">{story.category}</span>
+        <span className="tracking-[0.01em]">{story.category}</span>
         <span>·</span>
         <span>{story.readingTime} min read</span>
       </div>

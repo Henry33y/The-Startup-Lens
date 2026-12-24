@@ -122,7 +122,7 @@ export default async function StartupDetailPage({
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
-      <div className="mx-auto w-full max-w-container px-6 pb-16 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
+      <div className="lens-page-shell lens-panel-dark mx-auto w-full max-w-[1400px] px-6 pb-16 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
         <StartupHero profile={profile} />
       </div>
 
@@ -162,7 +162,7 @@ export default async function StartupDetailPage({
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-container space-y-14 px-6 py-16 sm:px-10 sm:py-24 lg:px-16 xl:px-20">
+      <div className="lens-page-shell lens-panel-dark mx-auto w-full max-w-[1400px] space-y-14 px-6 py-16 sm:px-10 sm:py-24 lg:px-16 xl:px-20">
         {(live || story) && (
           <StartupCheer
             startupId={live?.id}

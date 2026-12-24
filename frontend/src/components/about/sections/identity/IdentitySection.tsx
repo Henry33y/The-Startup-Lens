@@ -22,7 +22,7 @@ export default function IdentitySection() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
-            <blockquote className="border-l-2 border-tsl-blue pl-6 font-display text-2xl font-bold uppercase leading-[1.12] tracking-[-0.02em] text-tsl-blue sm:text-3xl">
+            <blockquote className="border-l-2 border-tsl-blue pl-6 font-display text-2xl font-bold leading-[1.12] tracking-[-0.02em] text-tsl-blue sm:text-3xl">
               &ldquo;{QUOTE}&rdquo;
             </blockquote>
 
@@ -36,7 +36,7 @@ export default function IdentitySection() {
           <div className="grid gap-4 lg:col-span-5">
             <Reveal delay={0.06}>
               <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-7">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
+                <p className="text-[10px] tracking-[0.01em] text-tsl-blue">
                   Our mission
                 </p>
                 <p className="mt-3 font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
@@ -47,7 +47,7 @@ export default function IdentitySection() {
 
             <Reveal delay={0.12}>
               <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-7">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
+                <p className="text-[10px] tracking-[0.01em] text-tsl-blue">
                   Our vision
                 </p>
                 <p className="mt-3 font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">

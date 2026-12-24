@@ -53,7 +53,7 @@ export default function BuildLogPanel() {
               </div>
               <div className="flex-1 pb-1">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+                  <span className="text-[10px] tracking-[0.01em] text-tsl-grey">
                     {step.month}
                   </span>
                   <span
@@ -75,7 +75,7 @@ export default function BuildLogPanel() {
 
       <Link
         href={`/builders/${builder.username}`}
-        className="group inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
+        className="group inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.01em] text-tsl-blue hover:text-tsl-white"
       >
         Follow this build
         <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

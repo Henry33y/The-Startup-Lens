@@ -6,10 +6,10 @@ const HEADLINE_SECOND_LINE_DELAY = 0.12;
 
 export default function ClosingSection() {
   return (
-    <section className="relative overflow-hidden border-t border-tsl-dark-grey/60 pt-28 sm:pt-36">
+    <section className="relative overflow-hidden pt-24 sm:pt-32">
       <div className="relative z-10 mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <div className="mx-auto max-w-3xl">
-          <div className="flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-tsl-grey">
+          <div className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The next story
           </div>
@@ -17,7 +17,7 @@ export default function ClosingSection() {
           <h2 className="mt-6 font-inter text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-tsl-white sm:text-6xl">
             <MaskedLine>The next story is already</MaskedLine>
             <MaskedLine delay={HEADLINE_SECOND_LINE_DELAY}>
-              <span className="text-tsl-grey">being built.</span>
+              <span className="lens-serif lens-highlight">being built.</span>
             </MaskedLine>
           </h2>
 
@@ -43,12 +43,10 @@ export default function ClosingSection() {
             </LandingButton>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-            <span>1,420+ builders</span>
-            <span className="h-1 w-1 rounded-full bg-tsl-grey/50" />
-            <span>380+ startups</span>
-            <span className="h-1 w-1 rounded-full bg-tsl-grey/50" />
-            <span>12 hubs</span>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+            <span className="lens-chip">1,420+ builders</span>
+            <span className="lens-chip">380+ startups</span>
+            <span className="lens-chip">12 hubs</span>
           </div>
         </div>
       </div>
@@ -58,7 +56,7 @@ export default function ClosingSection() {
 
         <div className="mx-auto mt-6 flex w-full max-w-container items-center justify-center gap-5 px-6 pb-10 sm:px-10 lg:px-16 xl:px-20">
           <span className="h-px flex-1 bg-white/10" />
-          <p className="text-center text-[10px] font-medium uppercase tracking-[0.32em] text-tsl-grey sm:text-[11px]">
+          <p className="text-center text-[10px] font-medium tracking-[0.01em] text-tsl-grey sm:text-[11px]">
             The continent, in focus.
           </p>
           <span className="h-px flex-1 bg-white/10" />

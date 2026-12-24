@@ -56,13 +56,13 @@ export default function FounderSection() {
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 text-white">
-                  <span className="inline-block rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-black">
+                  <span className="inline-flex min-h-8 items-center rounded-full bg-[#BFE6FA] px-3 py-1 font-sans text-xs font-semibold text-[#12202F]">
                     Founder
                   </span>
-                  <p className="mt-2 font-display text-2xl font-bold uppercase tracking-tight">
+                  <p className="lens-serif mt-2 text-3xl">
                     Dennis Opoku Asiedu
                   </p>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-white/75">
+                  <p className="font-sans text-[11px] tracking-[0.01em] text-white/75">
                     Software Engineer &amp; AI Researcher
                   </p>
                 </div>
@@ -73,7 +73,7 @@ export default function FounderSection() {
           {/* Concise Story + Interactive Team Reveal */}
           <Reveal className="lg:col-span-7" delay={0.08}>
             <div className="rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 sm:p-9">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-tsl-blue">
+              <p className="font-sans text-xs tracking-[0.01em] text-tsl-blue">
                 The Origin Story
               </p>
 
@@ -95,7 +95,7 @@ export default function FounderSection() {
                   type="button"
                   onClick={() => setShowTeam((prev) => !prev)}
                   aria-expanded={showTeam}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <Users className="h-3.5 w-3.5" />
                   <span>{showTeam ? "Hide TSL Team" : "Meet the TSL Team"}</span>
@@ -108,7 +108,7 @@ export default function FounderSection() {
 
                 <Link
                   href="/submit"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-tsl-blue hover:underline"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-bold tracking-[0.01em] text-tsl-blue hover:underline"
                 >
                   <span>Pitch a builder story</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -122,10 +122,10 @@ export default function FounderSection() {
                       key={member.name}
                       className="rounded-2xl border border-tsl-surface-border bg-tsl-surface p-4"
                     >
-                      <p className="font-display text-sm font-bold uppercase tracking-tight text-tsl-white">
+                      <p className="font-display text-sm font-bold tracking-tight text-tsl-white">
                         {member.name}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-tsl-blue">
+                      <p className="mt-0.5 font-sans text-[10px] tracking-[0.01em] text-tsl-blue">
                         {member.role}
                       </p>
                       <p className="mt-2 font-inter text-xs text-tsl-grey">

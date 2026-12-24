@@ -150,11 +150,11 @@ export default function VoiceDispatch({
     <section className="border-t border-tsl-dark-grey/60 pt-12">
       <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-tsl-blue">
+          <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
             <Volume2 className="h-4 w-4" />
             {spotifyEmbedUrl ? "Spotify Episode" : "Voice dispatch"}
           </p>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+          <span className="font-sans text-[10px] tracking-[0.01em] text-tsl-grey">
             {spotifyEmbedUrl
               ? clip.durationLabel
               : `${formatSeconds(currentSeconds)} / ${clip.durationLabel}`}
@@ -231,7 +231,7 @@ export default function VoiceDispatch({
             <button
               type="button"
               onClick={() => setShowTranscript((current) => !current)}
-              className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue"
+              className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-blue"
             >
               <FileText className="h-3.5 w-3.5" />
               {showTranscript ? "Hide transcript" : "Read transcript"}
@@ -253,7 +253,7 @@ export default function VoiceDispatch({
           </div>
         )}
 
-        <p className="mt-6 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+        <p className="mt-6 text-[10px] tracking-[0.01em] text-tsl-grey">
           {startupName} on the reality behind the build
         </p>
       </div>

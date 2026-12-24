@@ -107,7 +107,7 @@ export default function LandingHero() {
           </p>
 
           <h1
-            className="lens-rise mt-6 font-inter text-[clamp(2.9rem,6.4vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[#12202F]"
+            className="lens-rise mt-6 font-inter text-[clamp(2.9rem,6.4vw,5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[#12202F]"
             style={{ animationDelay: "80ms" }}
           >
             <span className="block">See what&apos;s being built{" "}</span>

@@ -43,7 +43,7 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
   return (
     <div className="relative min-h-screen overflow-hidden bg-tsl-black text-tsl-white">
       <motion.div
-        className="pointer-events-none absolute inset-0 hidden bg-[#00D4FF] md:block"
+        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(720px_420px_at_12%_0%,rgba(186,230,253,0.72),transparent_68%),linear-gradient(145deg,#F8F2E7_0%,#F3EFE4_46%,#E6F2FA_100%)] md:block"
         style={{
           clipPath: isSignup ? MIRRORED_PANEL_CLIP : PANEL_CLIP,
         }}
@@ -61,7 +61,7 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
           }`}
         >
           <motion.div
-            className="pointer-events-none absolute inset-0 bg-[#00D4FF] md:hidden"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(720px_420px_at_12%_0%,rgba(186,230,253,0.72),transparent_68%),linear-gradient(145deg,#F8F2E7_0%,#F3EFE4_46%,#E6F2FA_100%)] md:hidden"
             aria-hidden="true"
             initial={animateIntro ? { clipPath: FULL_CLIP } : false}
             animate={{ clipPath: CAP_CLIP }}
@@ -84,30 +84,30 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
             >
               <Logo variant="dark" size="header" className="mb-10" />
 
-              <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-[#0A0A0A]/75">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]" />
+              <span className="mt-10 flex w-fit items-center gap-2 rounded-full border border-[#0277B6]/35 bg-[#0277B6]/10 px-4 py-1.5 font-sans text-sm font-semibold text-[#0277B6]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0277B6]" />
                 {isSignup ? "Builder access" : "Member access"}
-              </div>
+              </span>
 
-              <h1 className="mt-8 max-w-xl font-display text-[clamp(2.7rem,5.6vw,5rem)] font-bold uppercase leading-[0.92] tracking-[-0.04em] text-[#0A0A0A]">
+              <h1 className="mt-8 max-w-xl font-sans text-[clamp(2.7rem,5.6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-[#12202F]">
                 {isSignup ? (
                   <>
                     Put your
                     <br />
                     build on
                     <br />
-                    the record.
+                    <span className="lens-serif lens-highlight">the record.</span>
                   </>
                 ) : (
                   <>
                     Sign in
                     <br />
-                    to the lens.
+                    to the <span className="lens-serif lens-highlight">lens.</span>
                   </>
                 )}
               </h1>
 
-              <p className="mt-6 max-w-sm font-inter text-sm leading-relaxed text-[#0A0A0A]/65 sm:text-base">
+              <p className="mt-6 max-w-sm font-inter text-sm leading-relaxed text-[#3D5064] sm:text-base">
                 {isSignup
                   ? "Create a profile, document the work, and get discovered while you are still building."
                   : "Pick up your radar, your signals, and the builders you were following."}
@@ -127,17 +127,12 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
               ease: EASE,
             }}
           >
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-[#0A0A0A]/70">
-              {HUB_LABELS.map((hub, index) => (
-                <React.Fragment key={hub}>
-                  <span>{hub}</span>
-                  {index < HUB_LABELS.length - 1 && (
-                    <span className="text-[#0A0A0A]/50">/</span>
-                  )}
-                </React.Fragment>
+            <div className="flex flex-wrap items-center gap-2">
+              {HUB_LABELS.map((hub) => (
+                <span key={hub} className="inline-flex min-h-8 items-center rounded-full border border-[#E4DAC6] bg-white/70 px-3.5 py-1 font-sans text-xs font-semibold text-[#12202F]">{hub}</span>
               ))}
             </div>
-            <p className="mt-5 text-[10px] uppercase tracking-[0.18em] text-[#0A0A0A]/65">
+            <p className="mt-5 font-sans text-xs text-[#3D5064]">
               © {new Date().getFullYear()} The Startup Lens · Built for African
               builders
             </p>
@@ -151,7 +146,7 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
         >
           <ViewTransition name="auth-form" share="morph" default="none">
             <motion.div
-              className="-mt-16 w-full max-w-md rounded-[28px] border border-tsl-blue/25 bg-tsl-surface p-6 shadow-[0_30px_80px_-30px_rgba(0,140,220,0.55)] sm:p-8 md:mt-0"
+              className="-mt-16 w-full max-w-md rounded-[2rem] border border-white/10 bg-tsl-surface p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.75)] sm:p-8 md:mt-0"
               initial={animateIntro ? { opacity: 0, y: CARD_RISE_PX } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{

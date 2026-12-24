@@ -17,7 +17,7 @@ export default function StoryPanel() {
           className="object-cover"
         />
         <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-          <span className="rounded-full bg-[#090909] px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
+          <span className="rounded-full bg-[#090909] px-2.5 py-1 text-[9px] tracking-[0.01em] text-tsl-blue">
             Featured story
           </span>
           <span className="flex items-center gap-1 rounded-full bg-[#090909] px-2.5 py-1 text-[10px] text-white/60">
@@ -28,7 +28,7 @@ export default function StoryPanel() {
       </div>
 
       <div>
-        <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+        <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
           {story.author.name} · {story.category}
         </p>
         <h3 className="mt-2 font-inter text-2xl font-semibold leading-snug tracking-[-0.03em] text-tsl-white sm:text-3xl">
@@ -59,7 +59,7 @@ export default function StoryPanel() {
         </div>
         <Link
           href={`/stories/${story.slug}`}
-          className="group inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue hover:text-tsl-white"
+          className="group inline-flex items-center gap-1.5 text-[10px] font-medium tracking-[0.01em] text-tsl-blue hover:text-tsl-white"
         >
           Read the story
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -17,7 +17,7 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
       <section className="border-t border-tsl-dark-grey/60 pt-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+            <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Founding team
             </p>
@@ -51,11 +51,11 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
                   <p className="truncate text-sm font-medium text-tsl-white">
                     {founder.name}
                   </p>
-                  <p className="mt-0.5 truncate text-[10px] uppercase tracking-[0.14em] text-tsl-blue">
+                  <p className="mt-0.5 truncate text-[10px] tracking-[0.01em] text-tsl-blue">
                     {founder.role}
                   </p>
                   {founder.context && (
-                    <p className="mt-1 truncate text-[10px] uppercase tracking-[0.14em] text-tsl-grey">
+                    <p className="mt-1 truncate text-[10px] tracking-[0.01em] text-tsl-grey">
                       {founder.context}
                     </p>
                   )}

@@ -32,7 +32,7 @@ export default function StartupsMasthead({
   );
 
   return (
-    <section className="relative overflow-hidden pb-16 pt-44 sm:pb-24 sm:pt-52 lg:pt-56">
+    <section className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="lens-fade-y absolute inset-0">
         <Image
           src={HERO_IMAGE}
@@ -41,26 +41,26 @@ export default function StartupsMasthead({
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-center opacity-50 grayscale-[35%]"
+          className="object-cover object-center opacity-55"
         />
-        <div className="absolute inset-0 bg-tsl-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F18]/90 via-[#0A0F18]/55 to-[#0A0F18]/35" />
       </div>
 
       <div className="relative mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-tsl-grey">
+          <div className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The Index
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-            <span>Vol. 01</span>
-            <span>{new Date().getFullYear()}</span>
-            <span>{startups.length} ventures</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="lens-chip">Vol. 01</span>
+            <span className="lens-chip">{new Date().getFullYear()}</span>
+            <span className="lens-chip">{startups.length} ventures</span>
           </div>
         </div>
 
         <motion.h1
-          className="mt-10 max-w-5xl font-inter text-[clamp(2.8rem,7.4vw,6.6rem)] font-semibold leading-[1.22] tracking-[-0.06em] text-tsl-white"
+          className="mt-10 max-w-5xl font-inter text-[clamp(2.8rem,7.4vw,6.6rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-tsl-white"
           initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
@@ -88,7 +88,7 @@ export default function StartupsMasthead({
         </motion.p>
 
         <motion.div
-          className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey"
+          className="mt-10 flex flex-wrap items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{
@@ -96,18 +96,15 @@ export default function StartupsMasthead({
             delay: DETAIL_DELAY_SECONDS,
           }}
         >
-          {cities.map((city, index) => (
-            <span key={city} className="flex items-center gap-3">
+          {cities.map((city) => (
+            <span key={city} className="lens-chip">
               {city}
-              {index < cities.length - 1 && (
-                <span className="text-tsl-grey/40">/</span>
-              )}
             </span>
           ))}
         </motion.div>
 
         <motion.dl
-          className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[24px] bg-tsl-dark-grey/60 sm:grid-cols-3"
+          className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3"
           initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -116,36 +113,36 @@ export default function StartupsMasthead({
             ease: EASE,
           }}
         >
-          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
-            <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+          <div className="rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-6 backdrop-blur sm:p-8">
+            <dt className="font-sans text-sm font-medium text-white/70">
               Documented
             </dt>
-            <dd className="mt-3 font-display text-4xl font-bold tracking-[-0.03em] text-tsl-white">
+            <dd className="mt-3 font-sans text-4xl font-semibold tracking-[-0.03em] text-white">
               {startups.length}
             </dd>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-tsl-blue">
+            <p className="lens-serif mt-1 text-lg text-sky-200">
               startups
             </p>
           </div>
-          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
-            <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+          <div className="rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-6 backdrop-blur sm:p-8">
+            <dt className="font-sans text-sm font-medium text-white/70">
               On the ground
             </dt>
-            <dd className="mt-3 font-display text-4xl font-bold tracking-[-0.03em] text-tsl-white">
+            <dd className="mt-3 font-sans text-4xl font-semibold tracking-[-0.03em] text-white">
               {cities.length}
             </dd>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-tsl-blue">
+            <p className="lens-serif mt-1 text-lg text-sky-200">
               cities
             </p>
           </div>
-          <div className="bg-tsl-surface-elevated p-6 sm:p-8">
-            <dt className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+          <div className="rounded-[1.75rem] border border-white/15 bg-white/[0.08] p-6 backdrop-blur sm:p-8">
+            <dt className="font-sans text-sm font-medium text-white/70">
               Across
             </dt>
-            <dd className="mt-3 font-display text-4xl font-bold tracking-[-0.03em] text-tsl-white">
+            <dd className="mt-3 font-sans text-4xl font-semibold tracking-[-0.03em] text-white">
               {countries.length}
             </dd>
-            <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-tsl-blue">
+            <p className="lens-serif mt-1 text-lg text-sky-200">
               countries
             </p>
           </div>
