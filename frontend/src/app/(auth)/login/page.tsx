@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import AuthSplitLayout from "@/components/auth/AuthSplitLayout";
 import { ApiError } from "@/lib/api/client";
-import { loginWithEmailApi } from "@/lib/api/auth";
+import {
+  getCurrentUserApi,
+  loginWithEmailApi,
+  notifyAuthStateChanged,
+} from "@/lib/api/auth";
 
 function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -31,6 +35,24 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+// Dashboard sends signed-out visitors here with redirect_uri=dash. Resolve
+// that short alias, and only trust same-site relative paths from the query.
+function resolvePostLoginPath(): string {
+  if (typeof window === "undefined") return "/dashboard";
+
+  const redirectUri = new URLSearchParams(window.location.search).get(
+    "redirect_uri"
+  );
+  if (!redirectUri) return "/dashboard";
+  if (redirectUri === "dash" || redirectUri === "/dashboard") {
+    return "/dashboard";
+  }
+  if (redirectUri.startsWith("/") && !redirectUri.startsWith("//")) {
+    return redirectUri;
+  }
+  return "/dashboard";
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -42,6 +64,22 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const resetSent = false;
 
+  // A signed-in builder should never land on the login form again; send them
+  // to the dashboard or the route that originally asked them to sign in.
+  useEffect(() => {
+    let active = true;
+
+    (async () => {
+      const user = await getCurrentUserApi();
+      if (!active || !user) return;
+      router.replace(resolvePostLoginPath());
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -52,7 +90,8 @@ export default function LoginPage() {
         email: email.trim(),
         password,
       });
-      router.push("/dashboard");
+      notifyAuthStateChanged();
+      router.push(resolvePostLoginPath());
     } catch (err: unknown) {
       if (err instanceof ApiError) {
         if (err.code === "INVALID_CREDENTIALS") {

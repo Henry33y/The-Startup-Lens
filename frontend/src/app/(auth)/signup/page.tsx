@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
 import AuthSplitLayout from "@/components/auth/AuthSplitLayout";
 import { ApiError } from "@/lib/api/client";
-import { signupWithEmailApi } from "@/lib/api/auth";
+import { getCurrentUserApi, signupWithEmailApi } from "@/lib/api/auth";
 
 const SECTORS = [
   "Fintech",
@@ -54,6 +54,22 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
   const googleLoading = false;
   const [error, setError] = useState<string | null>(null);
+
+  // Signed-in users cannot create a second account, so send them straight to
+  // the dashboard workspace instead of showing the signup form.
+  useEffect(() => {
+    let active = true;
+
+    (async () => {
+      const user = await getCurrentUserApi();
+      if (!active || !user) return;
+      router.replace("/dashboard");
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();

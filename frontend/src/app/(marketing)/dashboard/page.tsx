@@ -17,7 +17,12 @@ import {
   User,
   Users,
 } from "lucide-react";
-import { getCurrentUserApi, logoutApi } from "@/lib/api/auth";
+import SignOutDialog from "@/components/dashboard/SignOutDialog";
+import {
+  getCurrentUserApi,
+  logoutApi,
+  notifyAuthStateChanged,
+} from "@/lib/api/auth";
 import {
   createConnectionApi,
   createJourneyApi,
@@ -58,6 +63,8 @@ export default function BuilderDashboardPage() {
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [signOutDialogOpen, setSignOutDialogOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   // Startup form state
   const [startupName, setStartupName] = useState("");
@@ -81,7 +88,7 @@ export default function BuilderDashboardPage() {
       const user = await getCurrentUserApi();
       if (!active) return;
       if (!user) {
-        router.replace("/login");
+        router.replace("/login?redirect_uri=dash");
         return;
       }
 
@@ -249,8 +256,10 @@ export default function BuilderDashboardPage() {
   };
 
   const handleSignOut = async () => {
+    setSigningOut(true);
     await logoutApi().catch(() => undefined);
-    router.push("/");
+    notifyAuthStateChanged();
+    router.replace("/");
   };
 
   return (
@@ -295,7 +304,7 @@ export default function BuilderDashboardPage() {
             </Link>
             <button
               type="button"
-              onClick={handleSignOut}
+              onClick={() => setSignOutDialogOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-full border border-tsl-surface-border px-4 py-2 font-mono text-xs uppercase text-tsl-grey hover:border-red-400 hover:text-red-500"
             >
               <LogOut className="h-3.5 w-3.5" />
@@ -863,6 +872,13 @@ export default function BuilderDashboardPage() {
           </div>
         )}
       </div>
+
+      <SignOutDialog
+        open={signOutDialogOpen}
+        busy={signingOut}
+        onCancel={() => setSignOutDialogOpen(false)}
+        onConfirm={handleSignOut}
+      />
     </main>
   );
 }
