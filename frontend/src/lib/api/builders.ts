@@ -83,12 +83,17 @@ export async function updateMyBuilderApi(input: {
   return data.builder;
 }
 
+interface BackendBuilderMatch {
+  builder: BackendBuilder;
+  sharedTags: string[];
+}
+
 export async function getMyBuilderMatchesApi(): Promise<BackendBuilder[]> {
   try {
-    const data = await apiFetch<{ builders: BackendBuilder[] }>(
+    const data = await apiFetch<{ matches: BackendBuilderMatch[] }>(
       "/builders/me/matches"
     );
-    return data.builders;
+    return (data.matches ?? []).map((match) => match.builder);
   } catch {
     return [];
   }

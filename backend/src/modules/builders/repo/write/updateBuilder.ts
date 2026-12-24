@@ -40,7 +40,7 @@ export const updateBuilder = async (
          updated_at = now()
      WHERE id = $1 AND user_id = $13
      RETURNING id, user_id, username, display_name, role, bio, country, city,
-               avatar_url, skills, looking_for, startup_name, startup_ids,
+               avatar_url, skills, looking_for::text[] AS looking_for, startup_name, startup_ids,
                stage, featured, badges, created_at, updated_at`,
     [
       input.id,

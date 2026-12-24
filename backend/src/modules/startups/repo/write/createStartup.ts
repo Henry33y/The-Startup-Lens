@@ -43,7 +43,9 @@ export const createStartup = async (
     // partial write would leave public profiles missing their own ventures.
     await client.query("BEGIN");
 
-      const result = await client.query<StartupRow>(
+    // node-postgres serializes JS arrays as Postgres array literals, so the jsonb
+    // founders payload must be stringified explicitly before it reaches the query.
+    const result = await client.query<StartupRow>(
       `INSERT INTO startups
          (founder_uid, name, slug, tagline, description, problem, solution,
           category, stage, country, city, founder_ids, founders, logo_url,
@@ -65,7 +67,7 @@ export const createStartup = async (
         input.country,
         input.city ?? null,
         input.founderIds,
-        input.founders,
+        JSON.stringify(input.founders),
         input.logoUrl ?? null,
         input.coverImageUrl ?? null,
         input.metrics ?? null,

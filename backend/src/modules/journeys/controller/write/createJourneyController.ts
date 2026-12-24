@@ -32,8 +32,8 @@ export const createJourneyController = (pool: pg.Pool) => {
       }
 
       const input: CreateJourneyServiceInput = {
-        builderId: readOptionalUuid(body, "builderId"),
-        startupId: readOptionalUuid(body, "startupId"),
+        builderId: readOptionalUuid(body.builderId, "builderId"),
+        startupId: readOptionalUuid(body.startupId, "startupId"),
         title: readRequiredString(body, "title"),
         description: readRequiredString(body, "description"),
         type,
