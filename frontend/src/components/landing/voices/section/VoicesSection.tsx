@@ -3,11 +3,19 @@ import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
 import Reveal from "@/components/shared/motion/Reveal";
 import VoiceCard from "@/components/landing/voices/components/VoiceCard";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { FounderDrop } from "@/types";
 
 const CARD_STAGGER_SECONDS = 0.09;
 
-export default function VoicesSection() {
+interface VoicesSectionProps {
+  drops: FounderDrop[];
+}
+
+export default function VoicesSection({ drops }: VoicesSectionProps) {
+  const visibleDrops = drops.slice(0, 3);
+
+  if (visibleDrops.length === 0) return null;
+
   return (
     <section className="relative bg-lens-navy py-24 sm:py-32">
       <div
@@ -38,7 +46,7 @@ export default function VoicesSection() {
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {DEMO_FOUNDER_DROPS.map((drop, index) => (
+          {visibleDrops.map((drop, index) => (
             <Reveal
               key={drop.id}
               delay={index * CARD_STAGGER_SECONDS}

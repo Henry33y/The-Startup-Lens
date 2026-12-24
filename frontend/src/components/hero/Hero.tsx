@@ -91,7 +91,7 @@ export default function Hero() {
           className="mt-8 flex items-center space-x-6 text-xs text-tsl-grey font-mono bg-tsl-black/60 backdrop-blur-sm px-5 sm:px-6 py-2.5 sm:py-3 border border-tsl-dark-grey/40 rounded-full"
         >
           <div className="flex items-center">
-            <span className="text-tsl-white font-semibold">1,420+ ACTIVE BUILDERS</span>
+            <span className="text-tsl-white font-semibold">BUILDERS DOCUMENTED IN PUBLIC</span>
           </div>
         </motion.div>
       </div>

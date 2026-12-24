@@ -1,11 +1,59 @@
 import MarqueeRow from "@/components/landing/proof/marquee/MarqueeRow";
-import {
-  FIRST_HUB_ROW,
-  HUB_STATS,
-  SECOND_HUB_ROW,
-} from "@/components/landing/proof/data/city-hubs";
+import type { CityHub } from "@/components/landing/proof/data/city-hubs";
+import type { Builder } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
+import { getCountryCode } from "@/data/startupTaxonomy";
 
-export default function HubProof() {
+interface HubProofProps {
+  builders: Builder[];
+  startups: PublicStartup[];
+}
+
+function buildCityHubs(
+  builders: Builder[],
+  startups: PublicStartup[]
+): CityHub[] {
+  const hubs = new Map<string, { city: string; country: string; count: number }>();
+
+  for (const record of [...builders, ...startups]) {
+    if (!record.city) continue;
+    const key = `${record.city}|${record.country}`;
+    const existing = hubs.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      hubs.set(key, {
+        city: record.city,
+        country: record.country,
+        count: 1,
+      });
+    }
+  }
+
+  return Array.from(hubs.values())
+    .sort(
+      (a, b) =>
+        b.count - a.count ||
+        a.city.localeCompare(b.city) ||
+        a.country.localeCompare(b.country)
+    )
+    .map((hub) => ({
+      name: hub.city,
+      code: getCountryCode(hub.country),
+    }));
+}
+
+export default function HubProof({ builders, startups }: HubProofProps) {
+  const hubs = buildCityHubs(builders, startups);
+  const midpoint = Math.ceil(hubs.length / 2);
+  const firstRow = hubs.slice(0, midpoint);
+  const secondRow = hubs.slice(midpoint);
+  const stats = [
+    { value: String(builders.length), label: "builders on the radar" },
+    { value: String(startups.length), label: "startups mapped" },
+    { value: String(hubs.length), label: "hubs across Africa" },
+  ];
+
   return (
     <section className="lens-section-light relative border-y border-tsl-dark-grey py-16 sm:py-20">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -26,14 +74,18 @@ export default function HubProof() {
         </div>
       </div>
 
-      <div className="lens-fade-x mt-12 space-y-5 overflow-hidden">
-        <MarqueeRow cities={FIRST_HUB_ROW} direction="left" />
-        <MarqueeRow cities={SECOND_HUB_ROW} direction="right" />
-      </div>
+      {hubs.length > 0 && (
+        <div className="lens-fade-x mt-12 space-y-5 overflow-hidden">
+          <MarqueeRow cities={firstRow} direction="left" />
+          {secondRow.length > 0 && (
+            <MarqueeRow cities={secondRow} direction="right" />
+          )}
+        </div>
+      )}
 
       <div className="mx-auto mt-14 w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid grid-cols-3 gap-4 border-t border-tsl-dark-grey/60 pt-8 sm:gap-8">
-          {HUB_STATS.map((stat) => (
+          {stats.map((stat) => (
             <div key={stat.label}>
               <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-tsl-white sm:text-4xl">
                 {stat.value}

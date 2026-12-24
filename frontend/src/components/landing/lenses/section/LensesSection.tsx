@@ -16,8 +16,21 @@ import StoryPanel from "@/components/landing/lenses/story/StoryPanel";
 import BuildLogPanel from "@/components/landing/lenses/log/BuildLogPanel";
 import FounderDropPanel from "@/components/landing/lenses/drop/FounderDropPanel";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
+import type { Builder, FounderDrop, JourneyEntry, Story } from "@/types";
 
-export default function LensesSection() {
+interface LensesSectionProps {
+  story?: Story;
+  builder?: Builder;
+  journeys?: JourneyEntry[];
+  drop?: FounderDrop;
+}
+
+export default function LensesSection({
+  story,
+  builder,
+  journeys = [],
+  drop,
+}: LensesSectionProps) {
   const [activeView, setActiveView] = useState<LensViewId>(DEFAULT_LENS_VIEW);
 
   const activeConfig =
@@ -58,9 +71,11 @@ export default function LensesSection() {
                   role="tabpanel"
                   aria-label={activeConfig.label}
                 >
-                  {activeView === "story" && <StoryPanel />}
-                  {activeView === "log" && <BuildLogPanel />}
-                  {activeView === "drop" && <FounderDropPanel />}
+                  {activeView === "story" && <StoryPanel story={story} />}
+                  {activeView === "log" && (
+                    <BuildLogPanel builder={builder} journeys={journeys} />
+                  )}
+                  {activeView === "drop" && <FounderDropPanel drop={drop} />}
                 </motion.div>
               </AnimatePresence>
             </div>

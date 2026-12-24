@@ -2,11 +2,15 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
 import Reveal from "@/components/shared/motion/Reveal";
-import { MOMENTUM_HUBS } from "@/components/landing/momentum/data/momentum-hubs";
+import type { MomentumHub } from "@/components/landing/momentum/data/momentum-hubs";
 
 const HUB_STAGGER_SECONDS = 0.07;
 
-export default function MomentumSection() {
+interface MomentumSectionProps {
+  hubs?: MomentumHub[];
+}
+
+export default function MomentumSection({ hubs = [] }: MomentumSectionProps) {
   return (
     <section className="relative bg-lens-cream py-24 sm:py-32">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -23,7 +27,7 @@ export default function MomentumSection() {
                 </span>
               </>
             }
-            description="Thousands of builders. Hundreds of ideas. Every city adding its own chapter to the same story."
+            description="Every city and hub in the index adds its own chapter to the same story."
           />
 
           <Link
@@ -35,8 +39,15 @@ export default function MomentumSection() {
           </Link>
         </div>
 
+        {hubs.length === 0 ? (
+          <div className="mt-14 rounded-2xl border border-tsl-black/10 bg-white/40 p-10 text-center">
+            <p className="font-inter text-sm text-tsl-black/55">
+              Hubs appear here as builders and startups join the index.
+            </p>
+          </div>
+        ) : (
         <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {MOMENTUM_HUBS.map((hub, index) => (
+          {hubs.map((hub, index) => (
             <Reveal key={hub.city} delay={index * HUB_STAGGER_SECONDS}>
               <div className="border-t border-tsl-black/15 pt-5">
                 <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-black/50">
@@ -52,6 +63,7 @@ export default function MomentumSection() {
             </Reveal>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

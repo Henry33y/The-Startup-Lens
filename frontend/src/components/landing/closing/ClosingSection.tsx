@@ -4,7 +4,17 @@ import InteractiveWordmark from "@/components/landing/closing/wordmark/Interacti
 
 const HEADLINE_SECOND_LINE_DELAY = 0.12;
 
-export default function ClosingSection() {
+interface ClosingSectionProps {
+  builders: number;
+  startups: number;
+  hubs: number;
+}
+
+export default function ClosingSection({
+  builders,
+  startups,
+  hubs,
+}: ClosingSectionProps) {
   return (
     <section className="relative overflow-hidden border-t border-tsl-dark-grey/60 pt-28 sm:pt-36">
       <div className="relative z-10 mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
@@ -44,11 +54,11 @@ export default function ClosingSection() {
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-            <span>1,420+ builders</span>
+            <span>{builders} builders</span>
             <span className="h-1 w-1 rounded-full bg-tsl-grey/50" />
-            <span>380+ startups</span>
+            <span>{startups} startups</span>
             <span className="h-1 w-1 rounded-full bg-tsl-grey/50" />
-            <span>12 hubs</span>
+            <span>{hubs} hubs</span>
           </div>
         </div>
       </div>

@@ -3,7 +3,8 @@ import LandingButton from "@/components/landing/shared/LandingButton";
 import HeroBadge from "@/components/landing/hero/badge/HeroBadge";
 import RotatingHeadline from "@/components/landing/hero/headline/RotatingHeadline";
 import SideRays from "@/components/landing/hero/rays/components/SideRays";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
+import type { Builder, FounderDrop, Story } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 import HeroProductFrame from "./HeroProductFrame";
 
 const RAYS = {
@@ -23,15 +24,30 @@ const RAYS = {
   intro: true,
 } as const;
 
-const HERO_AVATARS = DEMO_BUILDERS.slice(0, 4);
-
 const HERO_HEADLINE_DELAY = "80ms";
 const HERO_COPY_DELAY = "180ms";
 const HERO_CTA_DELAY = "260ms";
 const HERO_PROOF_DELAY = "340ms";
 const HERO_FRAME_DELAY = "420ms";
 
-export default function LandingHero() {
+interface LandingHeroProps {
+  builders: Builder[];
+  startups: PublicStartup[];
+  stories: Story[];
+  drops: FounderDrop[];
+}
+
+export default function LandingHero({
+  builders,
+  startups,
+  stories,
+  drops,
+}: LandingHeroProps) {
+  const heroAvatars = builders.slice(0, 4);
+  const builderLabel = `${builders.length} ${
+    builders.length === 1 ? "builder" : "builders"
+  }`;
+
   return (
     <section className="relative isolate overflow-hidden pb-24 pt-32 sm:pt-40 lg:pt-44">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -76,38 +92,47 @@ export default function LandingHero() {
           </LandingButton>
         </div>
 
-        <div
-          className="lens-rise mt-8 flex items-center gap-3 text-xs text-tsl-grey"
-          style={{ animationDelay: HERO_PROOF_DELAY }}
-        >
-          <div className="flex -space-x-2">
-            {HERO_AVATARS.map((builder) => (
-              <div
-                key={builder.id}
-                className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-tsl-black"
-              >
-                <Image
-                  src={builder.avatarUrl}
-                  alt={builder.displayName}
-                  fill
-                  sizes="28px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
+        {builders.length > 0 && (
+          <div
+            className="lens-rise mt-8 flex items-center gap-3 text-xs text-tsl-grey"
+            style={{ animationDelay: HERO_PROOF_DELAY }}
+          >
+            <div className="flex -space-x-2">
+              {heroAvatars.map((builder) => (
+                <div
+                  key={builder.id}
+                  className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-tsl-black bg-tsl-surface"
+                >
+                  <Image unoptimized
+                    src={builder.avatarUrl}
+                    alt={builder.displayName}
+                    fill
+                    sizes="28px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <span>
+              <span className="font-medium text-tsl-white-soft/80">
+                {builderLabel}
+              </span>{" "}
+              documenting in public
+            </span>
           </div>
-          <span>
-            <span className="font-medium text-tsl-white-soft/80">1,420+</span>{" "}
-            builders documenting in public
-          </span>
-        </div>
+        )}
       </div>
 
       <div
         className="lens-rise relative z-10 mt-16 sm:mt-20"
         style={{ animationDelay: HERO_FRAME_DELAY }}
       >
-        <HeroProductFrame />
+        <HeroProductFrame
+          builders={builders}
+          startups={startups}
+          stories={stories}
+          drops={drops}
+        />
       </div>
     </section>
   );

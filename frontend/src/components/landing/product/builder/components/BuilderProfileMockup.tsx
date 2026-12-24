@@ -1,22 +1,42 @@
 import Image from "next/image";
 import { ArrowUpRight, MapPin, Plus } from "lucide-react";
-import {
-  PROFILE_STATS,
-  PROFILE_TIMELINE,
-} from "@/components/landing/product/builder/data/profile-content";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
+import type { Builder, JourneyEntry } from "@/types";
 
 const PROFILE_TABS = ["Build log", "Story", "Drops"];
 
-export default function BuilderProfileMockup() {
-  const builder = DEMO_BUILDERS[0];
+interface BuilderProfileMockupProps {
+  builder?: Builder;
+  journeys?: JourneyEntry[];
+}
+
+export default function BuilderProfileMockup({
+  builder,
+  journeys = [],
+}: BuilderProfileMockupProps) {
+  if (!builder) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex min-h-[320px] items-center justify-center rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center text-[11px] text-white/35"
+      >
+        Builder profiles appear here once builders join.
+      </div>
+    );
+  }
+
+  const stats = [
+    { value: String(journeys.length), label: "milestones" },
+    { value: String(builder.skills.length), label: "domains" },
+    { value: builder.stage.toUpperCase(), label: "stage" },
+  ];
+  const timeline = journeys.slice(0, 3);
 
   return (
     <div aria-hidden="true">
       <div className="flex flex-wrap items-center justify-between gap-5">
         <div className="flex items-center gap-4">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl">
-            <Image
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-tsl-surface">
+            <Image unoptimized
               src={builder.avatarUrl}
               alt=""
               fill
@@ -33,7 +53,8 @@ export default function BuilderProfileMockup() {
             </p>
             <p className="mt-1 flex items-center gap-1 text-[10px] text-white/30">
               <MapPin className="h-2.5 w-2.5 text-tsl-blue" />
-              {builder.city}, {builder.country}
+              {builder.city ? `${builder.city}, ` : ""}
+              {builder.country}
             </p>
           </div>
         </div>
@@ -45,7 +66,7 @@ export default function BuilderProfileMockup() {
       </div>
 
       <div className="mt-8 grid grid-cols-3 gap-6">
-        {PROFILE_STATS.map((stat) => (
+        {stats.map((stat) => (
           <div key={stat.label}>
             <p className="font-display text-2xl font-semibold tracking-tight text-white">
               {stat.value}
@@ -62,9 +83,7 @@ export default function BuilderProfileMockup() {
           <span
             key={tab}
             className={
-              index === 0
-                ? "font-medium text-tsl-blue"
-                : "text-white/35"
+              index === 0 ? "font-medium text-tsl-blue" : "text-white/35"
             }
           >
             {tab}
@@ -77,22 +96,28 @@ export default function BuilderProfileMockup() {
       </div>
 
       <div className="mt-5 space-y-5">
-        {PROFILE_TIMELINE.map((entry) => (
-          <div key={entry.title} className="flex gap-3">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tsl-blue/70" />
-            <div className="min-w-0">
-              <p className="text-[12px] font-medium text-white/75">
-                {entry.title}
-              </p>
-              <p className="mt-0.5 text-[10px] text-white/35">
-                {entry.note}
-              </p>
+        {timeline.length > 0 ? (
+          timeline.map((entry) => (
+            <div key={entry.id} className="flex gap-3">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tsl-blue/70" />
+              <div className="min-w-0">
+                <p className="text-[12px] font-medium text-white/75">
+                  {entry.title}
+                </p>
+                <p className="mt-0.5 text-[10px] text-white/35">
+                  {entry.description}
+                </p>
+              </div>
+              <span className="ml-auto shrink-0 text-[9px] text-white/25">
+                {entry.date}
+              </span>
             </div>
-            <span className="ml-auto shrink-0 text-[9px] text-white/25">
-              {entry.time}
-            </span>
-          </div>
-        ))}
+          ))
+        ) : (
+          <p className="text-[11px] text-white/30">
+            No build logs published yet.
+          </p>
+        )}
       </div>
     </div>
   );

@@ -185,7 +185,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
         {featuredEvent && (
           <article className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl lg:grid-cols-12">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[340px]">
-              <Image
+              <Image unoptimized
                 src={featuredEvent.flyerUrl}
                 alt={`${featuredEvent.title} flyer`}
                 fill
@@ -262,7 +262,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
                 className="group flex flex-col overflow-hidden rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface">
-                  <Image
+                  <Image unoptimized
                     src={event.flyerUrl}
                     alt={`${event.title} flyer`}
                     fill

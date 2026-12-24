@@ -10,7 +10,6 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase/config";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
 import type { Builder, Category, Stage } from "@/types";
 
 export const LOOKING_FOR_OPTIONS = [
@@ -96,14 +95,14 @@ function writeLocal<T>(key: string, value: T): void {
   try {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Ignore storage quota errors in demo mode
+    // Ignore storage quota errors in local cache
   }
 }
 
 export async function getBuilderProfileByUid(
   uid: string
 ): Promise<BuilderWorkspaceProfile | null> {
-  if (isFirebaseConfigured() && uid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     try {
       const snap = await getDoc(doc(db, "builders", uid));
       if (snap.exists()) {
@@ -120,7 +119,7 @@ export async function saveBuilderProfile(
   profile: BuilderWorkspaceProfile
 ): Promise<void> {
   writeLocal(STORAGE_KEYS.profile, profile);
-  if (isFirebaseConfigured() && profile.uid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     await setDoc(
       doc(db, "builders", profile.uid),
       { ...profile, updatedAt: serverTimestamp() },
@@ -132,7 +131,7 @@ export async function saveBuilderProfile(
 export async function getBuilderStartup(
   uid: string
 ): Promise<BuilderStartupSubmission | null> {
-  if (isFirebaseConfigured() && uid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     try {
       const q = query(
         collection(db, "startups"),
@@ -157,7 +156,7 @@ export async function saveBuilderStartup(
   startup: BuilderStartupSubmission
 ): Promise<void> {
   writeLocal(STORAGE_KEYS.startup, startup);
-  if (isFirebaseConfigured() && startup.founderUid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     await setDoc(
       doc(db, "startups", startup.id),
       { ...startup, updatedAt: serverTimestamp() },
@@ -167,7 +166,7 @@ export async function saveBuilderStartup(
 }
 
 export async function getBuilderLogs(uid: string): Promise<BuilderLogEntry[]> {
-  if (isFirebaseConfigured() && uid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     try {
       const q = query(
         collection(db, "journeys"),
@@ -190,7 +189,7 @@ export async function getBuilderLogs(uid: string): Promise<BuilderLogEntry[]> {
 export async function addBuilderLog(entry: BuilderLogEntry): Promise<void> {
   const existing = readLocal<BuilderLogEntry[]>(STORAGE_KEYS.logs, []);
   writeLocal(STORAGE_KEYS.logs, [entry, ...existing]);
-  if (isFirebaseConfigured() && entry.builderUid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     await addDoc(collection(db, "journeys"), {
       ...entry,
       createdAt: serverTimestamp(),
@@ -209,7 +208,7 @@ export async function requestBuilderIntro(payload: {
   if (!existing.includes(payload.toUsername)) {
     writeLocal(STORAGE_KEYS.intros, [...existing, payload.toUsername]);
   }
-  if (isFirebaseConfigured() && payload.fromUid !== "demo-builder") {
+  if (isFirebaseConfigured()) {
     await addDoc(collection(db, "connections"), {
       ...payload,
       status: "pending",
@@ -224,13 +223,14 @@ export function getSentIntros(): string[] {
 
 export function getPeerMatches(
   profile: BuilderWorkspaceProfile,
+  builders: Builder[] = [],
   limit = 4
 ): PeerMatch[] {
   const userSkills = new Set(profile.skills.map((s) => s.toLowerCase()));
   const userCity = profile.city.trim().toLowerCase();
   const userCountry = profile.country.trim().toLowerCase();
 
-  return DEMO_BUILDERS.filter(
+  return builders.filter(
     (b) => b.username.toLowerCase() !== profile.username.toLowerCase()
   )
     .map((builder) => {

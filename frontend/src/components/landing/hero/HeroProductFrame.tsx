@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -13,12 +13,11 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
-import { DEMO_STORIES } from "@/data/demo/stories";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { Builder, FounderDrop, Story } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 import CommandPalette from "@/components/landing/hero/command/components/CommandPalette";
 import { useCommandPalette } from "@/components/landing/hero/command/state/useCommandPalette";
+import { buildCommandItems } from "@/components/landing/hero/command/data/search-index";
 
 const SIDEBAR_ITEMS = [
   { label: "Discover", icon: Compass, active: true },
@@ -28,22 +27,43 @@ const SIDEBAR_ITEMS = [
   { label: "Drops", icon: Mic, active: false },
 ];
 
-const TODAY_SIGNALS = [
-  "KubeSolar shipped v0.4",
-  "Teranga Ledger opens pilot",
-  "OmniHealth AI adds 3 clinics",
-];
-
 const WEEKLY_BUILD_LOG_BARS = [35, 55, 40, 70, 52, 85, 64];
 
-export default function HeroProductFrame() {
+interface HeroProductFrameProps {
+  builders: Builder[];
+  startups: PublicStartup[];
+  stories: Story[];
+  drops: FounderDrop[];
+}
+
+export default function HeroProductFrame({
+  builders,
+  startups,
+  stories,
+  drops,
+}: HeroProductFrameProps) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const palette = useCommandPalette(frameRef);
-  const story = DEMO_STORIES[0];
-  const builder = DEMO_BUILDERS[0];
-  const startups = DEMO_STARTUPS.slice(0, 2);
-  const drop = DEMO_FOUNDER_DROPS[0];
-  const radarBuilders = DEMO_BUILDERS.slice(1, 4);
+  const commandItems = useMemo(
+    () => buildCommandItems({ builders, startups, stories, drops }),
+    [builders, startups, stories, drops]
+  );
+  const palette = useCommandPalette(frameRef, commandItems);
+
+  const story = stories.find((item) => item.featured) ?? stories[0];
+  const builder = builders.find((item) => item.featured) ?? builders[0];
+  const previewStartups = startups.slice(0, 2);
+  const drop = drops[0];
+  const radarBuilders = builders
+    .filter((item) => item.id !== builder?.id)
+    .slice(0, 3);
+  const todaySignals = startups.slice(0, 3).map(
+    (startup) => `${startup.name} · ${startup.stage}`
+  );
+  const hubCount = new Set([
+    ...builders.flatMap((item) => (item.city ? [item.city] : [])),
+    ...startups.flatMap((item) => (item.city ? [item.city] : [])),
+  ]).size;
+  const profileCount = builders.length + startups.length;
 
   return (
     <div
@@ -76,15 +96,19 @@ export default function HeroProductFrame() {
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Live
             </span>
-            <div className="relative h-7 w-7 overflow-hidden rounded-full">
-              <Image
-                src={builder.avatarUrl}
-                alt=""
-                fill
-                sizes="28px"
-                className="object-cover"
-              />
-            </div>
+            {builder ? (
+              <div className="relative h-7 w-7 overflow-hidden rounded-full bg-tsl-surface">
+                <Image unoptimized
+                  src={builder.avatarUrl}
+                  alt=""
+                  fill
+                  sizes="28px"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <span className="h-7 w-7 rounded-full bg-white/[0.06]" />
+            )}
           </div>
         </div>
 
@@ -118,12 +142,12 @@ export default function HeroProductFrame() {
 
             <div className="mt-6 rounded-2xl bg-white/[0.03] p-4">
               <p className="text-[10px] uppercase tracking-[0.16em] text-white/30">
-                This week
+                In the index
               </p>
               <p className="mt-1.5 text-lg font-semibold tracking-tight text-white">
-                +38
+                {profileCount}
               </p>
-              <p className="text-[10px] text-white/35">new build logs</p>
+              <p className="text-[10px] text-white/35">live profiles</p>
               <div className="mt-3 flex items-end gap-1">
                 {WEEKLY_BUILD_LOG_BARS.map((height, index) => (
                   <span
@@ -146,25 +170,35 @@ export default function HeroProductFrame() {
 
             <div className="mt-4 grid gap-5 sm:grid-cols-[1.5fr_1fr]">
               <div>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-                  <Image
-                    src={story.coverImageUrl}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, 420px"
-                    className="object-cover"
-                  />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#0A0A0A] px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
-                    Featured story
-                  </span>
-                </div>
-                <p className="mt-3 line-clamp-2 font-inter text-sm font-semibold leading-snug text-white sm:text-base">
-                  {story.title}
-                </p>
-                <span className="mt-1.5 flex items-center gap-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
-                  <Clock className="h-2.5 w-2.5" />
-                  {story.readingTime} min read
-                </span>
+                {story ? (
+                  <>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.04]">
+                      {story.coverImageUrl ? (
+                        <Image unoptimized
+                          src={story.coverImageUrl}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 100vw, 420px"
+                          className="object-cover"
+                        />
+                      ) : null}
+                      <span className="absolute left-3 top-3 rounded-full bg-[#0A0A0A] px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
+                        Featured story
+                      </span>
+                    </div>
+                    <p className="mt-3 line-clamp-2 font-inter text-sm font-semibold leading-snug text-white sm:text-base">
+                      {story.title}
+                    </p>
+                    <span className="mt-1.5 flex items-center gap-1 text-[9px] uppercase tracking-[0.16em] text-white/40">
+                      <Clock className="h-2.5 w-2.5" />
+                      {story.readingTime} min read
+                    </span>
+                  </>
+                ) : (
+                  <div className="flex aspect-[16/10] items-center justify-center rounded-2xl bg-white/[0.04] text-[10px] uppercase tracking-[0.16em] text-white/30">
+                    No stories published yet
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-col gap-5">
@@ -176,60 +210,76 @@ export default function HeroProductFrame() {
                     <TrendingUp className="h-3 w-3 text-tsl-blue" />
                   </div>
                   <div className="mt-3 space-y-2.5">
-                    {startups.map((startup) => (
-                      <div
-                        key={startup.id}
-                        className="flex items-center gap-2.5"
-                      >
-                        <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-lg">
-                          <Image
-                            src={startup.logoUrl || story.coverImageUrl}
-                            alt=""
-                            fill
-                            sizes="28px"
-                            className="object-cover"
-                          />
+                    {previewStartups.map((startup) => {
+                      const startupImage =
+                        startup.logoUrl || startup.coverImageUrl;
+                      return (
+                        <div
+                          key={startup.id}
+                          className="flex items-center gap-2.5"
+                        >
+                          <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-lg bg-white/[0.06]">
+                            {startupImage ? (
+                              <Image unoptimized
+                                src={startupImage}
+                                alt=""
+                                fill
+                                sizes="28px"
+                                className="object-cover"
+                              />
+                            ) : null}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate text-[11px] font-medium text-white/85">
+                              {startup.name}
+                            </p>
+                            <p className="truncate text-[9px] text-white/35">
+                              {startup.category}
+                              {startup.city ? ` · ${startup.city}` : ""}
+                            </p>
+                          </div>
                         </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-[11px] font-medium text-white/85">
-                            {startup.name}
-                          </p>
-                          <p className="truncate text-[9px] text-white/35">
-                            {startup.category} · {startup.city}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
+                    {previewStartups.length === 0 && (
+                      <p className="text-[10px] text-white/35">
+                        No startups in the index yet.
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-tsl-blue/[0.06] p-4">
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
-                    Founder drop
-                  </span>
-                  <p className="mt-2 line-clamp-3 font-inter text-[11px] leading-relaxed text-white/70">
-                    &ldquo;{drop.quote}&rdquo;
-                  </p>
-                  <p className="mt-2 text-[9px] text-white/30">
-                    {drop.founderName} · {drop.duration}
-                  </p>
-                </div>
+                {drop ? (
+                  <div className="rounded-2xl bg-tsl-blue/[0.06] p-4">
+                    <span className="text-[9px] uppercase tracking-[0.16em] text-tsl-blue">
+                      Founder drop
+                    </span>
+                    <p className="mt-2 line-clamp-3 font-inter text-[11px] leading-relaxed text-white/70">
+                      &ldquo;{drop.quote}&rdquo;
+                    </p>
+                    <p className="mt-2 text-[9px] text-white/30">
+                      {drop.founderName} · {drop.duration}
+                    </p>
+                  </div>
+                ) : null}
               </div>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[9px] uppercase tracking-[0.16em] text-white/25">
-                Today
-              </span>
-              {TODAY_SIGNALS.map((signal) => (
-                <span
-                  key={signal}
-                  className="rounded-full bg-white/[0.03] px-2.5 py-1 text-[9px] text-white/45"
-                >
-                  {signal}
+            {todaySignals.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[9px] uppercase tracking-[0.16em] text-white/25">
+                  Live
                 </span>
-              ))}
-            </div>
+                {todaySignals.map((signal) => (
+                  <span
+                    key={signal}
+                    className="rounded-full bg-white/[0.03] px-2.5 py-1 text-[9px] text-white/45"
+                  >
+                    {signal}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <aside className="hidden px-5 pb-5 pt-4 xl:block">
@@ -245,8 +295,8 @@ export default function HeroProductFrame() {
                   key={radarBuilder.id}
                   className="flex items-center gap-2.5"
                 >
-                  <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full">
-                    <Image
+                  <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-white/[0.06]">
+                    <Image unoptimized
                       src={radarBuilder.avatarUrl}
                       alt=""
                       fill
@@ -267,17 +317,22 @@ export default function HeroProductFrame() {
                   </span>
                 </div>
               ))}
+              {radarBuilders.length === 0 && (
+                <p className="text-[10px] text-white/35">
+                  The builder directory is still growing.
+                </p>
+              )}
             </div>
 
             <div className="mt-6 rounded-2xl bg-white/[0.03] p-4">
               <p className="text-[10px] text-white/35">Builder signal</p>
               <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-white">
-                1,420+
+                {builders.length}
               </p>
-              <p className="text-[10px] text-white/35">on the radar</p>
+              <p className="text-[10px] text-white/35">builders on the lens</p>
               <div className="mt-3 flex items-center gap-1.5 text-[9px] text-tsl-blue">
                 <span className="h-1 w-1 rounded-full bg-tsl-blue" />
-                Live across 12 hubs
+                Live across {hubCount} {hubCount === 1 ? "hub" : "hubs"}
               </div>
             </div>
 

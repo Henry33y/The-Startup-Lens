@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { STORY_STARTUPS } from "@/data/startupsStoryData";
+import { fetchPublicStartups } from "@/lib/api/public";
 import { normalizeStartupFilters } from "@/components/startups/directory/model/filterStartups";
 import StartupsMasthead from "@/components/startups/hero/StartupsMasthead";
 import StartupDirectory from "@/components/startups/directory/StartupDirectory";
@@ -46,6 +46,7 @@ function firstValue(value: string | string[] | undefined): string {
 
 export default async function StartupsPage({ searchParams }: StartupsPageProps) {
   const params = await searchParams;
+  const startups = await fetchPublicStartups();
   const initialFilters = normalizeStartupFilters({
     q: firstValue(params.q),
     category: firstValue(params.category),
@@ -55,10 +56,10 @@ export default async function StartupsPage({ searchParams }: StartupsPageProps) 
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
-      <StartupsMasthead startups={STORY_STARTUPS} />
+      <StartupsMasthead startups={startups} />
       <div className="lens-section-light">
         <StartupDirectory
-          startups={STORY_STARTUPS}
+          startups={startups}
           initialFilters={initialFilters}
         />
       </div>

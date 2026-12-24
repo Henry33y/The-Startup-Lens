@@ -2,15 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { Story } from "@/types";
-import { DEMO_STORIES } from "@/data/demo/stories";
 import Reveal from "@/components/shared/motion/Reveal";
 
 interface FeaturedStoryProps {
-  story?: Story;
+  story: Story;
 }
 
-export default function FeaturedStory({ story = DEMO_STORIES[0] }: FeaturedStoryProps) {
-  if (!story) return null;
+export default function FeaturedStory({ story }: FeaturedStoryProps) {
 
   return (
     <section className="relative py-16 sm:py-20">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -12,10 +13,13 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/shared/motion/Reveal";
 import JourneyTimeline from "@/components/builders/detail/timeline/JourneyTimeline";
-import { getBuilderProfile } from "@/components/builders/detail/model/builderProfile";
+import { getBuilderProfileData } from "@/components/builders/detail/model/builderProfile";
 import {
   fetchPublicBuilderByUsername,
   fetchPublicBuilderJourneys,
+  fetchPublicBuilders,
+  fetchPublicFounderDrops,
+  fetchPublicStartups,
 } from "@/lib/api/public";
 
 interface BuilderProfilePageProps {
@@ -26,9 +30,14 @@ export async function generateMetadata({
   params,
 }: BuilderProfilePageProps): Promise<Metadata> {
   const { username } = await params;
-  const liveBuilder = await fetchPublicBuilderByUsername(username);
-  const { builder: fallbackBuilder } = getBuilderProfile(username);
-  const builder = liveBuilder ?? fallbackBuilder;
+  const builder = await fetchPublicBuilderByUsername(username);
+
+  if (!builder) {
+    return {
+      title: "Builder Not Found | The Startup Lens",
+    };
+  }
+
   const title = `${builder.displayName} (${builder.role}) | The Startup Lens`;
 
   return {
@@ -57,14 +66,17 @@ export default async function BuilderProfilePage({
   params,
 }: BuilderProfilePageProps) {
   const { username } = await params;
-  const [liveBuilder, liveJourneys] = await Promise.all([
-    fetchPublicBuilderByUsername(username),
-    fetchPublicBuilderJourneys(username),
-  ]);
-  const fallback = getBuilderProfile(username);
-  const builder = liveBuilder ?? fallback.builder;
-  const journeys =
-    liveJourneys && liveJourneys.length > 0 ? liveJourneys : fallback.journeys;
+  const [builder, journeys, allBuilders, startups, founderDrops] =
+    await Promise.all([
+      fetchPublicBuilderByUsername(username),
+      fetchPublicBuilderJourneys(username),
+      fetchPublicBuilders(),
+      fetchPublicStartups(),
+      fetchPublicFounderDrops(),
+    ]);
+
+  if (!builder) notFound();
+
   const {
     builderIndex,
     startup,
@@ -72,7 +84,13 @@ export default async function BuilderProfilePage({
     relatedBuilders,
     joinedDate,
     stats,
-  } = fallback;
+  } = getBuilderProfileData({
+    builder,
+    allBuilders,
+    startups,
+    journeys,
+    founderDrops,
+  });
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
@@ -186,21 +204,23 @@ export default async function BuilderProfilePage({
                     {builder.bio}
                   </p>
 
-                  <div className="mt-6 border-t border-tsl-surface-border pt-5">
-                    <p className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
-                      Core domains
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {builder.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-white-soft"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+                  {builder.skills.length > 0 && (
+                    <div className="mt-6 border-t border-tsl-surface-border pt-5">
+                      <p className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+                        Core domains
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {builder.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-white-soft"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </Reveal>
 
@@ -278,7 +298,13 @@ export default async function BuilderProfilePage({
                   </p>
                 </div>
 
-                <JourneyTimeline entries={journeys} />
+                {journeys.length > 0 ? (
+                  <JourneyTimeline entries={journeys} />
+                ) : (
+                  <p className="py-10 font-inter text-sm text-tsl-grey">
+                    No build logs published yet.
+                  </p>
+                )}
               </div>
             </Reveal>
           </div>

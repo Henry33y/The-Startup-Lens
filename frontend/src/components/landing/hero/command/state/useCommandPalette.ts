@@ -3,11 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  COMMAND_ITEMS,
   MAX_COMMAND_RESULTS,
+  type CommandItem,
 } from "@/components/landing/hero/command/data/search-index";
 
-export function useCommandPalette(frameRef: React.RefObject<HTMLDivElement | null>) {
+export function useCommandPalette(
+  frameRef: React.RefObject<HTMLDivElement | null>,
+  items: CommandItem[]
+) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -16,18 +19,18 @@ export function useCommandPalette(frameRef: React.RefObject<HTMLDivElement | nul
   const results = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     const matches = normalized
-      ? COMMAND_ITEMS.filter((item) =>
+      ? items.filter((item) =>
           `${item.title} ${item.meta} ${item.kind}`
             .toLowerCase()
             .includes(normalized)
         )
-      : COMMAND_ITEMS;
+      : items;
 
     return matches.slice(0, MAX_COMMAND_RESULTS);
-  }, [query]);
+  }, [query, items]);
 
   // A keyboard shortcut fired from the top of the page should still reveal
-  // the demo, so opening the palette brings the frame into the viewport.
+  // the product frame, so opening the palette brings it into the viewport.
   const revealFrame = () => {
     frameRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };

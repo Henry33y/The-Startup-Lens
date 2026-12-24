@@ -201,7 +201,7 @@ export default function ServicesShowcase() {
           <div className="lg:col-span-7">
             <div className="flex h-full flex-col overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface shadow-sm">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-tsl-surface-elevated">
-                <Image
+                <Image unoptimized
                   src={activeService.imageUrl}
                   alt={activeService.title}
                   fill

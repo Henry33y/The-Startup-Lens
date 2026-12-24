@@ -57,14 +57,16 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
                 className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface">
-                  <Image
-                    src={startup.coverImageUrl}
-                    alt={startup.name}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                  />
+                  {startup.coverImageUrl ? (
+                    <Image
+                      src={startup.coverImageUrl}
+                      alt={startup.name}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  ) : null}
                   <span className="absolute left-4 top-4 bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
                     {startup.category}
                   </span>

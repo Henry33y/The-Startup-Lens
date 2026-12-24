@@ -3,15 +3,74 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import type { Builder } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 
-const ECOSYSTEM_STATS = [
-  { country: "GHANA", count: "124", label: "BUILDERS", hub: "Accra" },
-  { country: "NIGERIA", count: "318", label: "BUILDERS", hub: "Lagos" },
-  { country: "KENYA", count: "187", label: "BUILDERS", hub: "Nairobi" },
-  { country: "SOUTH AFRICA", count: "231", label: "BUILDERS", hub: "Cape Town" },
-];
+interface AfricaBuildingProps {
+  builders?: Builder[];
+  startups?: PublicStartup[];
+}
 
-export default function AfricaBuilding() {
+interface CountryStat {
+  country: string;
+  count: number;
+  hub: string;
+}
+
+function buildCountryStats(
+  builders: Builder[],
+  startups: PublicStartup[]
+): CountryStat[] {
+  const countryMap = new Map<
+    string,
+    { builders: number; cities: Map<string, number> }
+  >();
+
+  const ensure = (country: string) => {
+    const existing = countryMap.get(country);
+    if (existing) return existing;
+    const next = { builders: 0, cities: new Map<string, number>() };
+    countryMap.set(country, next);
+    return next;
+  };
+
+  for (const builder of builders) {
+    const entry = ensure(builder.country);
+    entry.builders += 1;
+    if (builder.city) {
+      entry.cities.set(builder.city, (entry.cities.get(builder.city) ?? 0) + 1);
+    }
+  }
+
+  for (const startup of startups) {
+    const entry = ensure(startup.country);
+    if (startup.city) {
+      entry.cities.set(startup.city, (entry.cities.get(startup.city) ?? 0) + 1);
+    }
+  }
+
+  return Array.from(countryMap.entries())
+    .map(([country, data]) => {
+      const topCity = Array.from(data.cities.entries()).sort(
+        (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+      )[0]?.[0];
+      return {
+        country: country.toUpperCase(),
+        count: data.builders,
+        hub: topCity ?? country,
+      };
+    })
+    .filter((stat) => stat.count > 0)
+    .sort((a, b) => b.count - a.count || a.country.localeCompare(b.country))
+    .slice(0, 4);
+}
+
+export default function AfricaBuilding({
+  builders = [],
+  startups = [],
+}: AfricaBuildingProps) {
+  const stats = buildCountryStats(builders, startups);
+
   return (
     <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-32 bg-tsl-black relative overflow-hidden">
 
@@ -30,34 +89,42 @@ export default function AfricaBuilding() {
             AFRICA IS BUILDING.
           </h2>
           <p className="text-tsl-white-soft/80 text-lg sm:text-xl font-sans font-light">
-            Thousands of builders. Hundreds of ideas. One ecosystem.
+            Builders across the continent, mapped by the cities they build in.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-14 border-b border-tsl-dark-grey/50">
-          {ECOSYSTEM_STATS.map((stat, idx) => (
-            <motion.div
-              key={stat.country}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="space-y-2 flex flex-col"
-            >
-              <div className="flex items-center space-x-1.5 text-xs font-mono text-tsl-grey">
-                <span className="tracking-widest">{stat.country}</span>
-                <span>•</span>
-                <span className="text-tsl-blue/80">{stat.hub}</span>
-              </div>
-              <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-tsl-white">
-                {stat.count}
-              </div>
-              <div className="text-xs font-mono text-tsl-grey uppercase tracking-wider">
-                {stat.label} ON RADAR
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        {stats.length === 0 ? (
+          <div className="rounded-2xl border border-tsl-dark-grey p-10 text-center">
+            <p className="text-sm font-sans text-tsl-grey">
+              Builder activity appears here as profiles join the index.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-14 border-b border-tsl-dark-grey/50">
+            {stats.map((stat, idx) => (
+              <motion.div
+                key={stat.country}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="space-y-2 flex flex-col"
+              >
+                <div className="flex items-center space-x-1.5 text-xs font-mono text-tsl-grey">
+                  <span className="tracking-widest">{stat.country}</span>
+                  <span>•</span>
+                  <span className="text-tsl-blue/80">{stat.hub}</span>
+                </div>
+                <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-tsl-white">
+                  {stat.count}
+                </div>
+                <div className="text-xs font-mono text-tsl-grey uppercase tracking-wider">
+                  {stat.count === 1 ? "BUILDER" : "BUILDERS"} ON RADAR
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 15 }}

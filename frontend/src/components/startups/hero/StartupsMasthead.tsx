@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 const HERO_IMAGE = "/logos/pexels-kingjulas-10353711 (1).jpg";
 const ROTATING_PHRASES = [
@@ -20,13 +20,15 @@ const STATS_DELAY_OFFSET_SECONDS = 0.06;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 interface StartupsMastheadProps {
-  startups: StoryStartup[];
+  startups: PublicStartup[];
 }
 
 export default function StartupsMasthead({
   startups,
 }: StartupsMastheadProps) {
-  const cities = Array.from(new Set(startups.map((startup) => startup.city)));
+  const cities = Array.from(
+    new Set(startups.map((startup) => startup.city).filter(Boolean))
+  );
   const countries = Array.from(
     new Set(startups.map((startup) => startup.country))
   );

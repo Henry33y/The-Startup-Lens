@@ -4,11 +4,16 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Play, Volume2, ArrowUpRight, Mic } from "lucide-react";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { FounderDrop as FounderDropRecord } from "@/types";
 
-export default function FounderDrop() {
-  const drop = DEMO_FOUNDER_DROPS[0];
+interface FounderDropProps {
+  drop?: FounderDropRecord;
+}
+
+export default function FounderDrop({ drop }: FounderDropProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+
+  if (!drop) return null;
 
   return (
     <section className="pt-36 sm:pt-48 lg:pt-56 pb-24 sm:pb-32 bg-tsl-black-soft border-y border-tsl-dark-grey/40 relative overflow-hidden">
@@ -40,7 +45,7 @@ export default function FounderDrop() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-tsl-black border border-tsl-dark-grey p-6 sm:p-10 relative">
 
           <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/9] bg-tsl-surface border border-tsl-dark-grey overflow-hidden group">
-            <Image
+            <Image unoptimized
               src={drop.videoThumbnailUrl}
               alt={drop.title}
               fill
@@ -84,7 +89,7 @@ export default function FounderDrop() {
             <div className="pt-6 border-t border-tsl-dark-grey/60 flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 <div className="relative w-12 h-12 rounded-full overflow-hidden border border-tsl-dark-grey">
-                  <Image
+                  <Image unoptimized
                     src={drop.avatarUrl}
                     alt={drop.founderName}
                     fill

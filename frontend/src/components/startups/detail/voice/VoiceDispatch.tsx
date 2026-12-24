@@ -3,7 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FileText, Pause, Play, Volume2 } from "lucide-react";
-import type { VoiceNoteClip } from "@/data/startupsStoryData";
+interface VoiceNoteClip {
+  title: string;
+  durationSeconds: number;
+  durationLabel: string;
+  transcriptSnippet?: string;
+  spotifyEpisodeUrl?: string;
+  audioUrl?: string;
+}
 
 const WAVEFORM_HEIGHTS = [
   42, 68, 88, 46, 96, 74, 54, 82, 100, 60, 44, 84, 70, 90, 50, 64, 80, 40, 94,

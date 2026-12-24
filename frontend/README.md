@@ -78,13 +78,13 @@ The legacy Firebase helper in `src/lib/firebase/config.ts` still reads `NEXT_PUB
 
 ## Content and data
 
-The frontend reads public content from the backend API and falls back to the demo records in `src/data` when the API is unavailable or returns no records.
+The frontend reads public content exclusively from the backend API. There are no demo datasets or fallback records: public pages render empty states when the API returns no records, and detail pages return 404 for unknown slugs or usernames.
 
 - `src/lib/api/public.ts` fetches builders, startups, stories, founder drops, and events for public pages.
 - `src/lib/api/auth.ts` and `src/lib/api/client.ts` handle cookie-based auth and credentialed API requests.
 - `src/lib/api/builders.ts` covers builder profiles, matches, journeys, startups, connections, and cheers.
 - `src/lib/api/intake.ts` posts submissions, contact messages, and newsletter signups.
-- `src/data/startupsStoryData.ts` and `src/data/demo/*` provide fallback content used when the API is unreachable.
+- `src/data/startupTaxonomy.ts` defines startup categories, stages, countries, and flag helpers.
 - `src/lib/firebase/*` contains legacy Firebase helpers that are not used by the current pages.
 
 ## Project structure

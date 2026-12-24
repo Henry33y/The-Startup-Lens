@@ -659,7 +659,7 @@ export default function BuilderDashboardPage() {
                   required
                   value={startupName}
                   onChange={(e) => setStartupName(e.target.value)}
-                  placeholder="e.g. KudoPOS"
+                  placeholder="e.g. Your startup name"
                   className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
                 />
               </div>

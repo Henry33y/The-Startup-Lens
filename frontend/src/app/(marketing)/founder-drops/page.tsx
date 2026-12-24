@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Play, ArrowUpRight, Clock } from "lucide-react";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
 import { fetchPublicFounderDrops } from "@/lib/api/public";
 
 export const metadata: Metadata = {
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export default async function FounderDropsPage() {
-  const drops = await fetchPublicFounderDrops(DEMO_FOUNDER_DROPS);
+  const drops = await fetchPublicFounderDrops();
 
   return (
     <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 sm:pt-40 pb-24 sm:pb-32">
@@ -55,6 +54,16 @@ export default async function FounderDropsPage() {
           </p>
         </div>
 
+        {drops.length === 0 ? (
+          <div className="surface-card border border-tsl-dark-grey p-10 text-center sm:p-14">
+            <p className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white">
+              No founder drops published yet
+            </p>
+            <p className="mt-2 font-inter text-sm text-tsl-grey">
+              Check back soon for new lessons from founders in the field.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {drops.map((drop) => (
             <Link
@@ -65,7 +74,7 @@ export default async function FounderDropsPage() {
               <div>
 
                 <div className="relative h-52 w-full bg-tsl-surface overflow-hidden">
-                  <Image
+                  <Image unoptimized
                     src={drop.videoThumbnailUrl}
                     alt={drop.title}
                     fill
@@ -99,7 +108,7 @@ export default async function FounderDropsPage() {
               <div className="p-6 pt-0 border-t border-tsl-dark-grey/60 mt-4 flex items-center justify-between">
                 <div className="flex items-center space-x-3 pt-4">
                   <div className="relative w-9 h-9 rounded-full overflow-hidden border border-tsl-dark-grey shrink-0">
-                    <Image src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
+                    <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-tsl-white">{drop.founderName}</div>
@@ -114,6 +123,7 @@ export default async function FounderDropsPage() {
             </Link>
           ))}
         </div>
+        )}
       </div>
     </main>
   );

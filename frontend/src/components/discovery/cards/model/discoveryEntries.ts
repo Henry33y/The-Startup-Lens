@@ -1,5 +1,5 @@
 import type { Builder, Story } from "@/types";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 export type DiscoveryEntryKind = "Builder" | "Startup" | "Story";
 
@@ -38,22 +38,17 @@ export function toBuilderEntry(builder: Builder): DiscoveryEntry {
   };
 }
 
-export function toStartupEntry(startup: StoryStartup): DiscoveryEntry {
-  const categories = [
-    startup.category,
-    ...(startup.additionalCategories ?? []),
-  ];
-
+export function toStartupEntry(startup: PublicStartup): DiscoveryEntry {
   return {
     id: startup.id,
     kind: "Startup",
     title: startup.name,
     subtitle: startup.stage,
-    summary: startup.oneLiner,
-    imageUrl: startup.coverImageUrl,
+    summary: startup.tagline,
+    imageUrl: startup.coverImageUrl ?? "",
     href: `/startups/${startup.slug}`,
     meta: locationLabel(startup.city, startup.country),
-    tags: categories.slice(0, TAG_LIMIT),
+    tags: [startup.category],
   };
 }
 

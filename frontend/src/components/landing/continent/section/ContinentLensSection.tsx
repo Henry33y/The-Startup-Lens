@@ -12,8 +12,8 @@ import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
 import { useLensTicks } from "@/components/landing/continent/audio/useLensTicks";
 import {
-  LENS_HUB_STEP_DEGREES,
-  LENS_HUBS,
+  getHubStepDegrees,
+  type LensHub,
 } from "@/components/landing/continent/data/lens-hubs";
 
 const VIEWBOX_SIZE = 1000;
@@ -25,7 +25,6 @@ const MAJOR_TICK_INTERVAL = 10;
 const PARALLAX_LIMIT_PX = 10;
 const PARALLAX_DIVISOR = 60;
 const SPRING_CONFIG = { stiffness: 70, damping: 20, mass: 0.6 } as const;
-const ARC_LENGTH = (2 * Math.PI * ARC_RADIUS) / LENS_HUBS.length;
 const ARC_CIRCUMFERENCE = 2 * Math.PI * ARC_RADIUS;
 const FRICTION_PER_FRAME = 0.94;
 const MIN_FRAME_MS = 16;
@@ -50,8 +49,10 @@ const TICK_MARKS = Array.from({ length: 120 }, (_, index) => {
   );
 });
 
-export default function ContinentLensSection() {
+function ContinentLensDial({ hubs }: { hubs: LensHub[] }) {
   const router = useRouter();
+  const hubStepDegrees = getHubStepDegrees(hubs.length);
+  const arcLength = (2 * Math.PI * ARC_RADIUS) / hubs.length;
   const lensRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [rotation, setRotation] = useState(0);
@@ -70,10 +71,10 @@ export default function ContinentLensSection() {
   const shiftY = useSpring(0, SPRING_CONFIG);
 
   const activeIndex =
-    ((Math.round(-rotation / LENS_HUB_STEP_DEGREES) % LENS_HUBS.length) +
-      LENS_HUBS.length) %
-    LENS_HUBS.length;
-  const activeHub = LENS_HUBS[activeIndex];
+    ((Math.round(-rotation / hubStepDegrees) % hubs.length) +
+      hubs.length) %
+    hubs.length;
+  const activeHub = hubs[activeIndex];
 
   const cancelMotion = () => {
     if (inertiaFrameRef.current !== null) {
@@ -93,8 +94,8 @@ export default function ContinentLensSection() {
   // eases the nearest hub label to the top marker.
   const settleToNearestHub = () => {
     const target =
-      Math.round(rotationRef.current / LENS_HUB_STEP_DEGREES) *
-      LENS_HUB_STEP_DEGREES;
+      Math.round(rotationRef.current / hubStepDegrees) *
+      hubStepDegrees;
 
     snapRef.current?.stop();
     snapRef.current = animate(rotationRef.current, target, {
@@ -234,9 +235,9 @@ export default function ContinentLensSection() {
   const rotateByStep = (steps: number) => {
     cancelMotion();
     const target =
-      Math.round(rotationRef.current / LENS_HUB_STEP_DEGREES) *
-        LENS_HUB_STEP_DEGREES +
-      steps * LENS_HUB_STEP_DEGREES;
+      Math.round(rotationRef.current / hubStepDegrees) *
+        hubStepDegrees +
+      steps * hubStepDegrees;
 
     snapRef.current = animate(rotationRef.current, target, {
       duration: SNAP_DURATION_SECONDS,
@@ -284,7 +285,7 @@ export default function ContinentLensSection() {
           eyebrow="Scan the continent"
           title={
             <>
-              Eight hubs.
+              {hubs.length} {hubs.length === 1 ? "hub." : "hubs."}
               <br />
               <span className="text-tsl-grey">One lens.</span>
             </>
@@ -390,12 +391,12 @@ export default function ContinentLensSection() {
               r={ARC_RADIUS}
               strokeWidth={3}
               className="stroke-tsl-blue/80"
-              strokeDasharray={`${ARC_LENGTH} ${ARC_CIRCUMFERENCE - ARC_LENGTH}`}
-              transform={`rotate(${activeIndex * LENS_HUB_STEP_DEGREES + rotation - 90 - LENS_HUB_STEP_DEGREES / 2} ${CENTER} ${CENTER})`}
+              strokeDasharray={`${arcLength} ${ARC_CIRCUMFERENCE - arcLength}`}
+              transform={`rotate(${activeIndex * hubStepDegrees + rotation - 90 - hubStepDegrees / 2} ${CENTER} ${CENTER})`}
             />
 
-            {LENS_HUBS.map((hub, index) => {
-              const baseAngle = index * LENS_HUB_STEP_DEGREES;
+            {hubs.map((hub, index) => {
+              const baseAngle = index * hubStepDegrees;
               const worldAngle = baseAngle + rotation;
               const radians = (worldAngle * Math.PI) / 180;
               const x = CENTER + LABEL_RADIUS * Math.sin(radians);
@@ -474,4 +475,39 @@ export default function ContinentLensSection() {
       </div>
     </section>
   );
+}
+
+interface ContinentLensSectionProps {
+  hubs?: LensHub[];
+}
+
+export default function ContinentLensSection({
+  hubs = [],
+}: ContinentLensSectionProps) {
+  if (hubs.length === 0) {
+    return (
+      <section className="relative overflow-hidden border-y border-tsl-dark-grey/60 bg-lens-navy py-24 sm:py-32">
+        <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
+          <SectionIntro
+            eyebrow="Scan the continent"
+            title={
+              <>
+                Every hub.
+                <br />
+                <span className="text-tsl-grey">One lens.</span>
+              </>
+            }
+            description="Cities appear on the dial as builders and startups join the index."
+          />
+          <div className="mt-14 rounded-3xl border border-white/10 bg-white/[0.02] p-10 text-center">
+            <p className="font-inter text-sm text-tsl-grey">
+              No hub activity published yet.
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return <ContinentLensDial hubs={hubs} />;
 }

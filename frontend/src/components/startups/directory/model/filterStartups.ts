@@ -1,21 +1,22 @@
+import type { PublicStartup } from "@/lib/api/public";
 import {
-  COUNTRIES,
-  JOURNEY_STAGES,
+  ALL_CATEGORIES,
+  ALL_COUNTRIES,
+  ALL_STAGES,
   SECTOR_CATEGORIES,
-  type JourneyStage,
-  type SectorCategory,
-  type StoryStartup,
-} from "@/data/startupsStoryData";
+  STARTUP_STAGES,
+  type StartupStage,
+} from "@/data/startupTaxonomy";
+import type { Category } from "@/types";
 
-export const ALL_CATEGORIES: SectorCategory = "All Ideas";
-export const ALL_COUNTRIES = "All Countries";
-export const ALL_STAGES = "All Stages";
+export { ALL_CATEGORIES, ALL_COUNTRIES, ALL_STAGES };
 
-export type StageFilter = JourneyStage | typeof ALL_STAGES;
+export type CategoryFilter = Category | typeof ALL_CATEGORIES;
+export type StageFilter = StartupStage | typeof ALL_STAGES;
 
 export interface StartupFilterState {
   query: string;
-  category: SectorCategory;
+  category: CategoryFilter;
   country: string;
   stage: StageFilter;
 }
@@ -27,7 +28,7 @@ export interface StartupFilterParams {
   stage?: string;
 }
 
-function parseCategory(value: string | undefined): SectorCategory {
+function parseCategory(value: string | undefined): CategoryFilter {
   return (
     SECTOR_CATEGORIES.find(
       (category) => category.toLowerCase() === (value ?? "").toLowerCase()
@@ -36,18 +37,15 @@ function parseCategory(value: string | undefined): SectorCategory {
 }
 
 function parseCountry(value: string | undefined): string {
-  return (
-    COUNTRIES.find(
-      (country) => country.name.toLowerCase() === (value ?? "").toLowerCase()
-    )?.name ?? ALL_COUNTRIES
-  );
+  const trimmed = (value ?? "").trim();
+  return trimmed === "" ? ALL_COUNTRIES : trimmed;
 }
 
 function parseStage(value: string | undefined): StageFilter {
   return (
-    JOURNEY_STAGES.find(
-      (stage) => stage.stage.toLowerCase() === (value ?? "").toLowerCase()
-    )?.stage ?? ALL_STAGES
+    STARTUP_STAGES.find(
+      (stage) => stage.toLowerCase() === (value ?? "").toLowerCase()
+    ) ?? ALL_STAGES
   );
 }
 
@@ -66,17 +64,17 @@ export function normalizeStartupFilters(
 }
 
 export function filterStartups(
-  startups: StoryStartup[],
+  startups: PublicStartup[],
   filters: StartupFilterState
-): StoryStartup[] {
+): PublicStartup[] {
   const query = filters.query.trim().toLowerCase();
 
   return startups.filter((startup) => {
-    if (filters.category !== ALL_CATEGORIES) {
-      const matchesPrimary = startup.category === filters.category;
-      const matchesAdditional =
-        startup.additionalCategories?.includes(filters.category) ?? false;
-      if (!matchesPrimary && !matchesAdditional) return false;
+    if (
+      filters.category !== ALL_CATEGORIES &&
+      startup.category.toLowerCase() !== filters.category.toLowerCase()
+    ) {
+      return false;
     }
 
     if (
@@ -86,7 +84,10 @@ export function filterStartups(
       return false;
     }
 
-    if (filters.stage !== ALL_STAGES && startup.stage !== filters.stage) {
+    if (
+      filters.stage !== ALL_STAGES &&
+      startup.stage.toLowerCase() !== filters.stage.toLowerCase()
+    ) {
       return false;
     }
 
@@ -94,15 +95,19 @@ export function filterStartups(
 
     return (
       startup.name.toLowerCase().includes(query) ||
-      startup.oneLiner.toLowerCase().includes(query) ||
-      startup.everydayReality.toLowerCase().includes(query) ||
-      startup.city.toLowerCase().includes(query) ||
+      startup.tagline.toLowerCase().includes(query) ||
+      startup.description.toLowerCase().includes(query) ||
+      startup.problem.toLowerCase().includes(query) ||
+      startup.solution.toLowerCase().includes(query) ||
+      (startup.city ?? "").toLowerCase().includes(query) ||
       startup.country.toLowerCase().includes(query) ||
       startup.founders.some(
         (founder) =>
           founder.name.toLowerCase().includes(query) ||
-          founder.role.toLowerCase().includes(query) ||
-          founder.context.toLowerCase().includes(query)
+          founder.role.toLowerCase().includes(query)
+      ) ||
+      (startup.needsRightNow ?? []).some((need) =>
+        need.toLowerCase().includes(query)
       )
     );
   });

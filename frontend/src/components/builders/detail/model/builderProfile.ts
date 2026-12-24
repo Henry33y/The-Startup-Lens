@@ -1,7 +1,4 @@
-import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
-import { DEMO_JOURNEYS } from "@/data/demo/journeys";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { Builder, FounderDrop, JourneyEntry, Startup } from "@/types";
 
 const JOINED_DATE_FORMAT: Intl.DateTimeFormatOptions = {
   month: "short",
@@ -10,49 +7,87 @@ const JOINED_DATE_FORMAT: Intl.DateTimeFormatOptions = {
 
 const RELATED_BUILDERS_LIMIT = 3;
 
-function normalizeUsername(value: string): string {
-  return value.toLowerCase().replace(/[-_]/g, "");
+interface BuilderProfileInput {
+  builder: Builder;
+  allBuilders: Builder[];
+  startups: Startup[];
+  journeys: JourneyEntry[];
+  founderDrops: FounderDrop[];
 }
 
-// Demo profiles fall back to the first builder so any test username still
-// renders a profile. The real API should return null instead and let the
-// page call notFound().
-export function getBuilderProfile(username: string) {
-  const normalized = normalizeUsername(username);
+function formatJoinedDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Recently";
+  return date.toLocaleDateString("en-US", JOINED_DATE_FORMAT);
+}
 
-  const builder =
-    DEMO_BUILDERS.find((b) => normalizeUsername(b.username) === normalized) ||
-    DEMO_BUILDERS.find((b) => normalizeUsername(b.displayName) === normalized) ||
-    DEMO_BUILDERS[0];
+function relatedScore(builder: Builder, candidate: Builder): number {
+  let score = 0;
 
-  const builderIndex = DEMO_BUILDERS.indexOf(builder);
+  if (
+    builder.country &&
+    candidate.country.toLowerCase() === builder.country.toLowerCase()
+  ) {
+    score += 20;
+  }
 
-  const startup = DEMO_STARTUPS.find(
-    (s) =>
-      s.id === builder.startupIds[0] ||
-      s.name.toLowerCase() === builder.startupName.toLowerCase()
+  if (
+    builder.city &&
+    candidate.city &&
+    candidate.city.toLowerCase() === builder.city.toLowerCase()
+  ) {
+    score += 15;
+  }
+
+  if (builder.stage.toLowerCase() === candidate.stage.toLowerCase()) {
+    score += 10;
+  }
+
+  const skills = new Set(builder.skills.map((skill) => skill.toLowerCase()));
+  score += candidate.skills.filter((skill) => skills.has(skill.toLowerCase()))
+    .length * 5;
+
+  return score;
+}
+
+// Everything on the builder profile is derived from live records: the builder
+// itself, their startups, journeys, founder drops, and the wider directory for
+// related profiles.
+export function getBuilderProfileData({
+  builder,
+  allBuilders,
+  startups,
+  journeys,
+  founderDrops,
+}: BuilderProfileInput) {
+  const builderIndex = Math.max(
+    allBuilders.findIndex((item) => item.id === builder.id),
+    0
   );
 
-  // A builder without their own journey entries still gets the demo timeline
-  // so the profile never renders an empty chronology.
-  const builderJourneys = DEMO_JOURNEYS.filter(
-    (j) => j.builderId === builder.id
-  );
-  const journeys =
-    builderJourneys.length > 0 ? builderJourneys : DEMO_JOURNEYS;
+  const startup =
+    startups.find((item) => builder.startupIds.includes(item.id)) ??
+    startups.find(
+      (item) => item.name.toLowerCase() === builder.startupName.toLowerCase()
+    ) ??
+    null;
 
-  const founderDrop = DEMO_FOUNDER_DROPS.find(
-    (fd) => fd.founderName.toLowerCase() === builder.displayName.toLowerCase()
-  );
+  const founderDrop =
+    founderDrops.find(
+      (drop) =>
+        drop.founderName.toLowerCase() === builder.displayName.toLowerCase()
+    ) ?? null;
 
-  const relatedBuilders = DEMO_BUILDERS.filter(
-    (b) => b.id !== builder.id
-  ).slice(0, RELATED_BUILDERS_LIMIT);
+  const relatedBuilders = allBuilders
+    .filter((candidate) => candidate.id !== builder.id)
+    .sort(
+      (a, b) =>
+        relatedScore(builder, b) - relatedScore(builder, a) ||
+        a.displayName.localeCompare(b.displayName)
+    )
+    .slice(0, RELATED_BUILDERS_LIMIT);
 
-  const joinedDate = new Date(builder.createdAt).toLocaleDateString(
-    "en-US",
-    JOINED_DATE_FORMAT
-  );
+  const joinedDate = formatJoinedDate(builder.createdAt);
 
   const stats = [
     {

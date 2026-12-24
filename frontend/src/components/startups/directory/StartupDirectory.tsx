@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Heart, MapPin } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 import StartupCard from "@/components/startups/cards/StartupCard";
 import StartupFilterBar from "@/components/startups/directory/filters/StartupFilterBar";
 import useStartupFilters from "@/components/startups/directory/model/useStartupFilters";
@@ -21,7 +21,7 @@ const CARD_STAGGER_MAX_SECONDS = 0.18;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 interface StartupDirectoryProps {
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   initialFilters: StartupFilterState;
 }
 
@@ -41,6 +41,11 @@ export default function StartupDirectory({
     hasFilters,
     resetFilters,
   } = useStartupFilters(initialFilters);
+
+  const countries = useMemo(
+    () => Array.from(new Set(startups.map((startup) => startup.country))).sort(),
+    [startups]
+  );
 
   const filteredStartups = useMemo(
     () =>
@@ -96,6 +101,7 @@ export default function StartupDirectory({
             onCategoryChange={setSelectedCategory}
             country={selectedCountry}
             onCountryChange={setSelectedCountry}
+            countries={countries}
             stage={selectedStage}
             onStageChange={setSelectedStage}
             resultCount={filteredStartups.length}
@@ -111,15 +117,17 @@ export default function StartupDirectory({
             className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl lg:grid-cols-12"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[320px]">
-              <Image
-                src={spotlight.coverImageUrl}
-                alt={spotlight.name}
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+              {spotlight.coverImageUrl ? (
+                <Image
+                  src={spotlight.coverImageUrl}
+                  alt={spotlight.name}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : null}
               <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
                 Spotlight &middot; {spotlight.category}
               </span>
@@ -134,10 +142,10 @@ export default function StartupDirectory({
                   {spotlight.name}
                 </h3>
                 <p className="mt-3 font-inter text-base leading-relaxed text-tsl-white-soft">
-                  {spotlight.oneLiner}
+                  {spotlight.tagline}
                 </p>
                 <p className="mt-4 line-clamp-2 border-l-2 border-tsl-blue pl-4 font-inter text-sm italic text-tsl-grey">
-                  &ldquo;{spotlight.everydayReality}&rdquo;
+                  &ldquo;{spotlight.description}&rdquo;
                 </p>
               </div>
 
@@ -145,11 +153,11 @@ export default function StartupDirectory({
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-tsl-grey">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-tsl-blue" />
-                    {spotlight.city}, {spotlight.country}
+                    {spotlight.city ? `${spotlight.city}, ` : ""}{spotlight.country}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Heart className="h-3.5 w-3.5 text-tsl-blue" />
-                    {spotlight.cheersCount} cheers
+                    {spotlight.cheersCount ?? 0} cheers
                   </span>
                 </div>
 
