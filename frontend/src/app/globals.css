@@ -688,6 +688,63 @@ html:has(.lens-theme-dark) {
   }
 }
 
+/* Homepage hero only: a soft cream/pale-blue editorial panel inset on the
+   dark page. These classes are intentionally scoped so no other route or
+   homepage section inherits the treatment. */
+.lens-hero-panel {
+  color-scheme: light;
+  background:
+    radial-gradient(720px 420px at 12% 0%, rgba(186, 230, 253, 0.72), transparent 68%),
+    radial-gradient(760px 460px at 92% 18%, rgba(125, 211, 252, 0.34), transparent 70%),
+    linear-gradient(145deg, #f8f2e7 0%, #f3efe4 46%, #e6f2fa 100%);
+}
+
+.lens-hero-panel :focus-visible {
+  outline-color: #0277b6;
+}
+
+.lens-hero-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.lens-hero-highlight {
+  background-image: linear-gradient(
+    to top,
+    transparent 4%,
+    rgba(147, 211, 247, 0.78) 4%,
+    rgba(147, 211, 247, 0.78) 42%,
+    transparent 42%
+  );
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+@keyframes lens-hero-sway {
+  0%,
+  100% {
+    transform: rotate(-0.7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.7deg) translateY(-5px);
+  }
+}
+
+.lens-hero-sway {
+  animation: lens-hero-sway 8s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-hero-sway {
+    animation: none !important;
+  }
+}
+
 /* Keep browser autofill on-palette instead of pale yellow on dark forms. */
 input:-webkit-autofill {
   box-shadow: inset 0 0 0 100px var(--color-tsl-black-soft);
