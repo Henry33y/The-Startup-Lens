@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import LandingHero from "@/components/landing/hero/LandingHero";
 import HubProof from "@/components/landing/proof/section/HubProof";
 import ManifestoSection from "@/components/landing/manifesto/section/ManifestoSection";
@@ -5,6 +6,7 @@ import LensesSection from "@/components/landing/lenses/section/LensesSection";
 import JournalSection from "@/components/landing/journal/section/JournalSection";
 import FaqSection from "@/components/landing/faq/section/FaqSection";
 import ClosingSection from "@/components/landing/closing/ClosingSection";
+import RouteLoading from "@/components/shared/loading/RouteLoading";
 import {
   fetchPublicBuilderJourneys,
   fetchPublicBuilders,
@@ -13,7 +15,10 @@ import {
   fetchPublicStories,
 } from "@/lib/api/public";
 
-export default async function MarketingHomePage() {
+// Homepage is the only page in the marketing route group that fetches without
+// owning a dedicated segment, so its fallback lives here instead of a group
+// loading.tsx that would also flash skeleton UI on static pages.
+const MarketingHomeContent = async () => {
   const [builders, startups, stories, drops] = await Promise.all([
     fetchPublicBuilders(),
     fetchPublicStartups(),
@@ -56,4 +61,16 @@ export default async function MarketingHomePage() {
       />
     </main>
   );
-}
+};
+
+const MarketingHomePage = () => {
+  return (
+    <Suspense
+      fallback={<RouteLoading variant="overview" label="Loading homepage" />}
+    >
+      <MarketingHomeContent />
+    </Suspense>
+  );
+};
+
+export default MarketingHomePage;
