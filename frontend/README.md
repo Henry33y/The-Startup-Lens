@@ -10,7 +10,8 @@ The public site is a dark, interactive marketing experience built around a singl
 - TypeScript
 - Tailwind CSS v4 with project tokens in `src/app/globals.css`
 - Framer Motion for entrance, scroll, and text animations
-- Firebase Auth, Firestore, and Storage
+- Backend API client in `src/lib/api` using cookie credentials
+- Legacy Firebase helpers in `src/lib/firebase`
 - Lucide icons
 
 ## Getting started
@@ -22,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Start the backend API on `http://localhost:4000` for auth, dashboard, onboarding, startup actions, and intake forms. Public pages fall back to demo data when the API is unavailable.
 
 ### Scripts
 
@@ -36,18 +37,23 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment
 
-Copy the values into `.env.local` for local development. The marketing pages run without secrets because Firebase falls back to a demo config, but authentication needs real credentials.
+Copy the values into `.env.local` for local development. The API base URL defaults to `http://localhost:4000/api`; the app URL defaults to `http://localhost:3000`.
 
 ```bash
-NEXT_PUBLIC_APP_URL=
-
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:4000/api
 ```
+
+Optional integrations:
+
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID=
+NEXT_PUBLIC_YOUTUBE_CHANNEL_ID=
+NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL=
+NEXT_PUBLIC_WHATSAPP_CHANNEL_URL=
+```
+
+The legacy Firebase helper in `src/lib/firebase/config.ts` still reads `NEXT_PUBLIC_FIREBASE_*` values, but current pages use the backend API.
 
 ## Routes
 
@@ -72,15 +78,14 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 
 ## Content and data
 
-Content is currently static demo data. There is no CMS or application API yet.
+The frontend reads public content from the backend API and falls back to the demo records in `src/data` when the API is unavailable or returns no records.
 
-- `src/data/startupsStoryData.ts` drives the rich startup records used by `/startups` and `/discover`.
-- `src/data/demo/builders.ts` provides builder records and usernames.
-- `src/data/demo/stories.ts` provides editorial stories and slugs.
-- `src/data/demo/startups.ts` provides the demo startup fallback set.
-- `src/data/demo/founder-drops.ts` and `src/data/demo/journeys.ts` provide the remaining demo surfaces.
-
-Firebase is wired for authentication and ready for persistence, but the public site is still seeded from these files.
+- `src/lib/api/public.ts` fetches builders, startups, stories, founder drops, and events for public pages.
+- `src/lib/api/auth.ts` and `src/lib/api/client.ts` handle cookie-based auth and credentialed API requests.
+- `src/lib/api/builders.ts` covers builder profiles, matches, journeys, startups, connections, and cheers.
+- `src/lib/api/intake.ts` posts submissions, contact messages, and newsletter signups.
+- `src/data/startupsStoryData.ts` and `src/data/demo/*` provide fallback content used when the API is unreachable.
+- `src/lib/firebase/*` contains legacy Firebase helpers that are not used by the current pages.
 
 ## Project structure
 
@@ -98,8 +103,10 @@ src/
     stories/
     landing/
     shared/           reusable primitives and design-system pieces
-  data/               static demo content
-  lib/                Firebase and shared utilities
+  data/               demo fallback content
+  lib/
+    api/              backend API client modules
+    firebase/         legacy Firebase helpers
 ```
 
 Feature folders are grouped by capability first. A folder never holds more than three files, and `.ts` files live in model, state, or hook subfolders instead of being mixed with `.tsx` components.
@@ -118,14 +125,14 @@ The redesigned pages use a dark editorial palette with flat surfaces and rounded
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pushes to `main`, pull requests, and manual dispatch:
+`.github/workflows/ci.yml` runs on pushes to `main`, pull requests, and manual dispatch. The frontend job:
 
-1. Install with `npm ci` on Node 22 with npm caching.
-2. Run `npm run lint`.
-3. Run `npx tsc --noEmit`.
-4. Run `npm run build`.
+1. Installs with `npm ci` on Node 22 with npm caching.
+2. Runs `npm run lint`.
+3. Runs `npx tsc --noEmit`.
+4. Runs `npm run build`.
 
-Run the same checks locally before pushing.
+A separate backend job runs typecheck, tests, and build for `backend/`. Run the same checks locally before pushing.
 
 ## Deployment
 

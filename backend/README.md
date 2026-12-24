@@ -2,7 +2,7 @@
 
 Express + TypeScript API for The Startup Lens. It uses Postgres for persistence and JWT access tokens stored in an httpOnly cookie.
 
-The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend has not been migrated to this API yet, so it still reads demo content and uses Firebase Auth.
+The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend reads public content from this API with demo-data fallbacks, and auth, onboarding, dashboard, startup actions, and intake forms call it with cookie sessions.
 
 ## Stack
 
@@ -20,10 +20,11 @@ npm install
 cp .env.example .env
 docker compose up -d postgres
 npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
-The API listens on [http://localhost:4000](http://localhost:4000). Stop Postgres with `docker compose down`. Data is kept in the `tsl_postgres_data` volume, so `down` does not delete it.
+The API listens on [http://localhost:4000](http://localhost:4000). `db:seed` is optional and idempotent. Stop Postgres with `docker compose down`. Data is kept in the `tsl_postgres_data` volume, so `down` does not delete it.
 
 ### Scripts
 
@@ -35,6 +36,7 @@ The API listens on [http://localhost:4000](http://localhost:4000). Stop Postgres
 | `npm run typecheck` | Typecheck without emitting files |
 | `npm test` | Run dependency-free HTTP smoke tests |
 | `npm run db:migrate` | Apply SQL migrations in filename order |
+| `npm run db:seed` | Load idempotent demo accounts and content |
 
 ## Environment
 
@@ -45,7 +47,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 | `PORT` | `4000` | API port |
 | `CORS_ORIGIN` | `http://localhost:3000` | Exact allowed origin for credentialed requests |
 | `NODE_ENV` | `development` | `production` forces secure cookies |
-| `DATABASE_URL` | `postgres://tsl:tsl@localhost:5432/the_startup_lens` | Matches `docker-compose.yml` |
+| `DATABASE_URL` | `postgres://tsl:tsl@localhost:5432/the_startup_lens` | Matches `docker-compose.yml`; non-local hosts use SSL automatically |
 | `JWT_SECRET` | development placeholder | Set a long random value in deployed environments |
 | `JWT_COOKIE_NAME` | `tsl_access` | Name of the httpOnly access cookie |
 | `JWT_EXPIRES_IN_SECONDS` | `604800` | Seven days |
@@ -78,6 +80,7 @@ Missing, OAuth-only, and wrong-password logins all return the same `401 INVALID_
 | --- | --- | --- | --- |
 | `GET` | `/builders` | Public | List builders with `q`, `country`, `stage`, `lookingFor`, `limit`, and `page` |
 | `GET` | `/builders/:username` | Public | Builder profile by username |
+| `GET` | `/builders/me` | Cookie | Return the authenticated user's builder profile |
 | `POST` | `/builders/me` | Cookie | Create the authenticated user's builder profile |
 | `PUT` | `/builders/me` | Cookie | Update the authenticated user's builder profile |
 | `GET` | `/builders/me/matches` | Cookie | Builders sharing the caller's `lookingFor` tags |
@@ -118,7 +121,7 @@ One pending request is allowed per sender and target. The database enforces this
 | `GET` | `/founder-drops/:slug` | Public | Founder drop by slug |
 | `GET` | `/events` | Public | Events with `q`, `type`, `category`, `country`, `featured`, `limit`, and `page` |
 
-These content tables are read-only in the API today. Admin writes are not exposed yet.
+Founder drops return `data.drops` on list and `data.drop` on detail. The frontend client reads those keys. These content tables are read-only in the API today. Admin writes are not exposed yet.
 
 ### Intake
 
@@ -171,8 +174,13 @@ SQL migrations live in `src/db/migrations/sql/init/` and are applied in filename
 
 - `001_init.sql` creates enums, tables, and lookup indexes from the data model spec.
 - `002_connection_pending_unique.sql` adds the partial unique index for pending introduction requests.
+- `003_enable_rls.sql` enables row-level security on all application tables. The API's owner role still has access; public PostgREST roles are locked out.
 
 Migrations run outside the API process. Apply them after starting Postgres and before serving requests.
+
+## Seed data
+
+`npm run db:seed` loads demo accounts, builders, startups, build logs, stories, founder drops, events, a connection, and a newsletter subscriber. It is safe to rerun. The seeded users share the password `Password123!`, including `kwame@kudopos.test`, `aminata@terangaledger.test`, and `tunde@omnihealth.test`.
 
 ## Project layout
 
@@ -180,7 +188,7 @@ Migrations run outside the API process. Apply them after starting Postgres and b
 src/
   app/              Express composition, health route, route registry, startup logs
   config/           Env and auth config loaders
-  db/               Pool, migration runner, SQL, DB error classifiers
+  db/               Pool, migration runner, SQL migrations, seed script, DB error classifiers
   http/             Envelope, AppError, middleware, request validation
   modules/          Feature code grouped by capability
     auth/           Signup, login, Google, me, logout, cookies, password, tokens
@@ -204,6 +212,6 @@ Each capability splits into small `controller`, `service`, `repo`, `mappers`, an
 
 ## Tests and CI
 
-`npm test` starts the real Express app with a stub pool and checks the response envelope, protected-route guard, pagination validation, and UUID validation. It does not replace database-backed integration testing.
+`npm test` starts the real Express app with a stub pool and checks the response envelope, protected-route guard, pagination validation, UUID validation, and founder-drops response keys. It does not replace database-backed integration testing.
 
 `.github/workflows/ci.yml` runs `npm run typecheck`, `npm test`, and `npm run build` for the backend alongside the frontend checks.

@@ -93,11 +93,11 @@ export async function fetchPublicStoryBySlug(
 export async function fetchPublicFounderDrops(
   fallback: FounderDrop[]
 ): Promise<FounderDrop[]> {
-  const data = await serverGet<{ founderDrops: FounderDrop[] }>(
+  const data = await serverGet<{ drops: FounderDrop[] }>(
     "/founder-drops?limit=50"
   );
-  if (data && data.founderDrops.length > 0) {
-    return data.founderDrops;
+  if (data && data.drops.length > 0) {
+    return data.drops;
   }
   return fallback;
 }
@@ -105,10 +105,10 @@ export async function fetchPublicFounderDrops(
 export async function fetchPublicFounderDropBySlug(
   slug: string
 ): Promise<FounderDrop | null> {
-  const data = await serverGet<{ founderDrop: FounderDrop }>(
+  const data = await serverGet<{ drop: FounderDrop }>(
     `/founder-drops/${encodeURIComponent(slug)}`
   );
-  return data?.founderDrop ?? null;
+  return data?.drop ?? null;
 }
 
 export async function fetchPublicEvents(

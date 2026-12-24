@@ -11,7 +11,7 @@ Monorepo for The Startup Lens: an editorial platform for discovering the builder
 | `frontend/docs/BACKEND_DATA_MODELS.md` | Source-of-truth data models and endpoint spec shared by both workspaces |
 | `.github/workflows/ci.yml` | Frontend and backend CI checks |
 
-The frontend is not wired to the backend yet. It still renders demo content and uses Firebase Auth. The backend API is implemented and ready for that migration.
+The frontend reads public content from the backend API with demo-data fallbacks, and auth, onboarding, dashboard, startup actions, and intake forms use the API with cookie sessions. Legacy Firebase helpers remain in `frontend/src/lib/firebase`.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). See `frontend/README.md` for routes, environment variables, and design-system notes.
+Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` to the backend base URL, which defaults to `http://localhost:4000/api`. See `frontend/README.md` for routes, environment variables, and design-system notes.
 
 ## Backend
 
@@ -37,10 +37,11 @@ npm install
 cp .env.example .env
 docker compose up -d postgres
 npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
-The API listens on [http://localhost:4000](http://localhost:4000) by default. See `backend/README.md` for environment variables, scripts, endpoints, response envelope, and project layout.
+The API listens on [http://localhost:4000](http://localhost:4000) by default. `db:seed` is optional and idempotent; it loads demo accounts and content for local testing. See `backend/README.md` for environment variables, scripts, endpoints, response envelope, and project layout.
 
 ## Checks
 

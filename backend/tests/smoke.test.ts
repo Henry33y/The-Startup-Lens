@@ -22,10 +22,32 @@ const auth: AuthConfig = {
   cookieSameSite: "lax",
 };
 
-// Route wiring can be verified without Postgres by returning empty result sets.
-// Database-backed behavior still needs a migration-backed integration run.
+const founderDropRow = {
+  id: "11111111-1111-4111-8111-111111111111",
+  title: "The Six-Month Pivot",
+  slug: "the-six-month-pivot",
+  quote: "We had to choose between shipping and surviving.",
+  founder_name: "Kwame Mensah",
+  founder_role: "Founder & CTO",
+  startup_name: "KudoPOS",
+  avatar_url: "https://example.com/avatar.jpg",
+  video_thumbnail_url: "https://example.com/thumb.jpg",
+  video_url: null,
+  duration: "02:14",
+  created_at: new Date("2026-01-01T00:00:00.000Z"),
+  total_count: "1",
+};
+
+// Route wiring can be verified without Postgres by returning fixed rows for the
+// endpoint under test. Database-backed behavior still needs an integration run.
 const pool = {
-  query: async () => ({ rows: [] }),
+  query: async (text: string) => {
+    if (text.includes("FROM founder_drops")) {
+      return { rows: [founderDropRow] };
+    }
+
+    return { rows: [] };
+  },
 } as unknown as pg.Pool;
 
 const server = createApp({ env, auth, pool }).listen(0);
@@ -93,4 +115,24 @@ test("uuid boundary rejects malformed identifiers", () => {
     () => readUuid("not-a-uuid", "id"),
     (error: unknown) => error instanceof AppError && error.code === "VALIDATION_ERROR",
   );
+});
+
+test("founder drops return the documented response keys", async () => {
+  const listResponse = await fetch(`${baseUrl}/api/founder-drops`);
+  const listBody = (await listResponse.json()) as {
+    data?: { drops?: Array<{ slug: string }> };
+  };
+
+  assert.equal(listResponse.status, 200);
+  assert.equal(listBody.data?.drops?.[0]?.slug, "the-six-month-pivot");
+
+  const detailResponse = await fetch(
+    `${baseUrl}/api/founder-drops/the-six-month-pivot`,
+  );
+  const detailBody = (await detailResponse.json()) as {
+    data?: { drop?: { slug: string } };
+  };
+
+  assert.equal(detailResponse.status, 200);
+  assert.equal(detailBody.data?.drop?.slug, "the-six-month-pivot");
 });
