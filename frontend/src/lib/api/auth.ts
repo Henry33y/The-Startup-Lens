@@ -32,6 +32,14 @@ export async function loginWithEmailApi(input: {
   return data.user;
 }
 
+export async function loginWithGoogleApi(idToken: string): Promise<PublicUser> {
+  const data = await apiFetch<{ user: PublicUser }>("/auth/google", {
+    method: "POST",
+    body: JSON.stringify({ idToken }),
+  });
+  return data.user;
+}
+
 export async function getCurrentUserApi(): Promise<PublicUser | null> {
   try {
     const data = await apiFetch<{ user: PublicUser }>("/auth/me", {

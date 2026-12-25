@@ -2,7 +2,7 @@
 
 Express + TypeScript API for The Startup Lens. It uses Postgres for persistence and JWT access tokens stored in an httpOnly cookie.
 
-The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend reads public content from this API with demo-data fallbacks, and auth, onboarding, dashboard, startup actions, and intake forms call it with cookie sessions.
+The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend reads public content from this API with live records only, and auth, onboarding, dashboard, startup actions, and intake forms call it with cookie sessions.
 
 ## Stack
 
@@ -56,7 +56,20 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 | `COOKIE_DOMAIN` | unset | Only needed for cross-subdomain cookies |
 | `GOOGLE_CLIENT_ID` | unset | Required for `POST /api/auth/google` |
 
-Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience against `GOOGLE_CLIENT_ID`. No Google SDK is needed.
+Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience, issuer, subject, and expiry against `GOOGLE_CLIENT_ID`. No Google SDK or client secret is needed for this ID-token flow. Use the same OAuth web client ID as the frontend `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, and add the frontend origins to that client's Authorized JavaScript origins in Google Cloud.
+
+For a deployed frontend and API on different origins, set `CORS_ORIGIN` to the exact frontend origin, `COOKIE_SECURE=true`, and `COOKIE_SAMESITE=none` so the browser accepts the cross-site session cookie. Same-site deployments can keep `COOKIE_SAMESITE=lax`.
+
+## Deploying the backend
+
+The repository root contains a `render.yaml` Blueprint for the Express API. It creates a Render web service from `backend/`, runs the idempotent migrations before startup, and health-checks `/api/health`.
+
+Before deploying, create a production Postgres database (for example Neon, Supabase, or Render Postgres) and copy its connection string. In Render, create a Blueprint from this repository and provide:
+
+- `DATABASE_URL`: the production Postgres connection string
+- `GOOGLE_CLIENT_ID`: the same Google OAuth web client ID used by the frontend
+
+The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
 
 ## API
 
