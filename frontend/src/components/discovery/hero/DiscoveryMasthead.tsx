@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 import ReticleField from "@/components/discovery/hero/ReticleField";
 import type { Builder, Story } from "@/types";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
@@ -21,7 +21,7 @@ const ROTATION_INTERVAL_MS = 2600;
 
 interface DiscoveryMastheadProps {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   stories: Story[];
 }
 
@@ -32,7 +32,7 @@ export default function DiscoveryMasthead({
 }: DiscoveryMastheadProps) {
   const cities = new Set<string>([
     ...builders.flatMap((builder) => (builder.city ? [builder.city] : [])),
-    ...startups.map((startup) => startup.city),
+    ...startups.flatMap((startup) => (startup.city ? [startup.city] : [])),
   ]);
 
   const stats = [

@@ -6,7 +6,7 @@ import { parseJsonObject } from "../../../../http/validation/parseJsonBody.js";
 import { readParam } from "../../../../http/validation/params/readParam.js";
 import { readUuid } from "../../../../http/validation/uuid/readUuid.js";
 import { updateStartup } from "../../service/write/updateStartup.js";
-import { parseStartupBody } from "../../validation/parseStartupBody.js";
+import { parseStartupUpdateBody } from "../../validation/parseStartupUpdateBody.js";
 
 export const updateStartupController = (pool: pg.Pool) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
@@ -19,22 +19,14 @@ export const updateStartupController = (pool: pg.Pool) => {
         });
       }
 
-      const input = parseStartupBody(parseJsonObject(req.body));
-      if (!input.slug) {
-        throw new AppError({
-          statusCode: 400,
-          code: "VALIDATION_ERROR",
-          message: "Validation failed",
-          errors: { slug: ["This field is required"] },
-        });
-      }
+      const input = parseStartupUpdateBody(parseJsonObject(req.body));
 
       const startup = await updateStartup(
         pool,
         readUuid(readParam(req.params.id), "id"),
         req.auth.id,
         req.auth.role,
-        { ...input, slug: input.slug },
+        input,
       );
 
       res.status(200).json(

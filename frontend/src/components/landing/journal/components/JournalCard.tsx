@@ -11,7 +11,7 @@ export default function JournalCard({ story }: JournalCardProps) {
   return (
     <Link href={`/stories/${story.slug}`} className="group block">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-        <Image
+        <Image unoptimized
           src={story.coverImageUrl}
           alt=""
           fill

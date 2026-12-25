@@ -3,14 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
 import Reveal from "@/components/shared/motion/Reveal";
 import JournalCard from "@/components/landing/journal/components/JournalCard";
-import { DEMO_STORIES } from "@/data/demo/stories";
-import { fetchPublicStories } from "@/lib/api/public";
+import type { Story } from "@/types";
 
 const CARD_STAGGER_SECONDS = 0.09;
 
-export default async function JournalSection() {
-  const allStories = await fetchPublicStories(DEMO_STORIES);
-  const stories = allStories.slice(0, 3);
+interface JournalSectionProps {
+  stories: Story[];
+}
+
+export default function JournalSection({ stories }: JournalSectionProps) {
+  const latestStories = stories.slice(0, 3);
 
   return (
     <section className="lens-section-light relative bg-tsl-black-soft py-24 sm:py-32">
@@ -37,13 +39,21 @@ export default async function JournalSection() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {stories.map((story, index) => (
-            <Reveal key={story.id} delay={index * CARD_STAGGER_SECONDS}>
-              <JournalCard story={story} />
-            </Reveal>
-          ))}
-        </div>
+        {latestStories.length > 0 ? (
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            {latestStories.map((story, index) => (
+              <Reveal key={story.id} delay={index * CARD_STAGGER_SECONDS}>
+                <JournalCard story={story} />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-12 rounded-2xl border border-tsl-dark-grey/60 bg-tsl-surface p-10 text-center">
+            <p className="font-inter text-sm text-tsl-grey">
+              No stories published yet.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

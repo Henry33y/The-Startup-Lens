@@ -8,7 +8,7 @@ export const findBuilderByUsername = async (
 ): Promise<Builder | null> => {
   const result = await pool.query<BuilderRow>(
     `SELECT id, user_id, username, display_name, role, bio, country, city,
-            avatar_url, skills, looking_for, startup_name, startup_ids,
+            avatar_url, skills, looking_for::text[] AS looking_for, startup_name, startup_ids,
             stage, featured, badges, created_at, updated_at
      FROM builders
      WHERE username = $1

@@ -5,14 +5,14 @@ import {
   buildCountrySummaries,
   buildSectorSummaries,
 } from "@/components/discovery/sections/browse/model/browseIndex";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 import type { Builder } from "@/types";
 
 const ORDER_MIN_LENGTH = 2;
 
 interface BrowseIndexProps {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
 }
 
 export default function BrowseIndex({

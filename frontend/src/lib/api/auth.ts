@@ -48,3 +48,13 @@ export async function logoutApi(): Promise<void> {
     method: "POST",
   });
 }
+
+export const AUTH_STATE_CHANGED_EVENT = "tsl:auth-state-changed";
+
+// The navbar lives in the root layout, so it does not remount when a page
+// signs in or out. Pages emit this event after auth changes so the navbar
+// refreshes its account links without waiting for a hard page reload.
+export function notifyAuthStateChanged(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(AUTH_STATE_CHANGED_EVENT));
+}

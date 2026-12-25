@@ -32,9 +32,9 @@ const STAGE_TONES: Record<string, StageTone> = {
 
 const DEFAULT_TONE = STAGE_TONES.idea;
 
-// Demo startups use the short stages (Idea, MVP, Launched) while story
-// startups use the longer journey labels. One lookup keeps both surfaces in
-// sync instead of duplicating a switch in every card and header.
+// Startup records use the short stages (Idea, MVP, Launched) while legacy
+// journey labels are also mapped. One lookup keeps every card and header in
+// sync instead of duplicating a switch in each component.
 export function getStageTone(stage: string): StageTone {
   return STAGE_TONES[stage.toLowerCase()] ?? DEFAULT_TONE;
 }

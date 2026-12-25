@@ -2,10 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/shared/motion/Reveal";
-import {
-  getFounderBuilder,
-  type StartupFounder,
-} from "@/components/startups/detail/model/startupProfile";
+import type { StartupFounder } from "@/components/startups/detail/model/startupProfile";
 
 interface StartupFoundersProps {
   founders: StartupFounder[];
@@ -29,8 +26,6 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {founders.map((founder) => {
-            const builder = getFounderBuilder(founder.name);
-
             return (
               <div
                 key={founder.name}
@@ -61,9 +56,9 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
                   )}
                 </div>
 
-                {builder && (
+                {founder.builderUsername && (
                   <Link
-                    href={`/builders/${builder.username}`}
+                    href={`/builders/${founder.builderUsername}`}
                     aria-label={`View ${founder.name}'s builder profile`}
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white transition-colors hover:bg-tsl-blue hover:text-tsl-black"
                   >

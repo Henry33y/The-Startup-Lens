@@ -5,10 +5,73 @@ import SectionIntro from "@/components/landing/shared/SectionIntro";
 import HighlightText from "@/components/shared/highlight/HighlightText";
 import { INSIDE_FEATURES } from "@/components/landing/inside/data/features";
 import InsideCard from "@/components/landing/inside/cards/components/InsideCard";
+import type { FeatureVisualData } from "@/components/landing/inside/cards/components/FeatureVisual";
 import { useInsideRail } from "@/components/landing/inside/state/useInsideRail";
+import type { Builder, FounderDrop, JourneyEntry, Story } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 
-export default function InsideSection() {
+interface InsideSectionProps {
+  builders?: Builder[];
+  startups?: PublicStartup[];
+  stories?: Story[];
+  drops?: FounderDrop[];
+  journeys?: JourneyEntry[];
+}
+
+export default function InsideSection({
+  builders = [],
+  startups = [],
+  stories = [],
+  drops = [],
+  journeys = [],
+}: InsideSectionProps) {
   const { railRef, scrollByDirection } = useInsideRail();
+  const primaryBuilder = builders.find((builder) => builder.featured) ?? builders[0];
+  const primaryDrop = drops[0];
+
+  const visualData: FeatureVisualData = {
+    logSteps: journeys.map((entry) => ({
+      id: entry.id,
+      title: entry.title,
+      date: entry.date,
+    })),
+    drop: primaryDrop
+      ? {
+          title: primaryDrop.title,
+          founderName: primaryDrop.founderName,
+          duration: primaryDrop.duration,
+        }
+      : undefined,
+    startupRows: startups.slice(0, 3).map((startup) => ({
+      id: startup.id,
+      name: startup.name,
+      meta: [startup.category, startup.city].filter(Boolean).join(" · "),
+      stage: startup.stage,
+    })),
+    totalStartups: startups.length,
+    builderSkills: primaryBuilder?.skills.slice(0, 4) ?? [],
+    discoveryChips: Array.from(
+      new Set([
+        ...startups.flatMap((startup) =>
+          startup.city ? [startup.city] : []
+        ),
+        ...startups.map((startup) => startup.stage),
+        ...startups.map((startup) => startup.category),
+      ])
+    ).slice(0, 4),
+    discoveryRows: [
+      ...startups.slice(0, 2).map((startup) => ({
+        id: startup.id,
+        name: startup.name,
+        meta: [startup.category, startup.city].filter(Boolean).join(" · "),
+      })),
+      ...stories.slice(0, 1).map((story) => ({
+        id: story.id,
+        name: story.title,
+        meta: story.category,
+      })),
+    ],
+  };
 
   return (
     <section className="relative bg-lens-cream py-24 sm:py-32">
@@ -56,7 +119,7 @@ export default function InsideSection() {
           className="no-scrollbar -mr-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:-mr-10 lg:-mr-16 xl:-mr-20"
         >
           {INSIDE_FEATURES.map((feature) => (
-            <InsideCard key={feature.id} feature={feature} />
+            <InsideCard key={feature.id} feature={feature} data={visualData} />
           ))}
           <div className="w-6 shrink-0 sm:w-10" aria-hidden="true" />
         </div>

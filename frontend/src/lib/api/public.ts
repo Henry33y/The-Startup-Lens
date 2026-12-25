@@ -29,14 +29,9 @@ async function serverGet<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function fetchPublicBuilders(
-  fallback: Builder[]
-): Promise<Builder[]> {
+export async function fetchPublicBuilders(): Promise<Builder[]> {
   const data = await serverGet<{ builders: Builder[] }>("/builders?limit=50");
-  if (data && data.builders.length > 0) {
-    return data.builders;
-  }
-  return fallback;
+  return data?.builders ?? [];
 }
 
 export async function fetchPublicBuilderByUsername(
@@ -50,18 +45,18 @@ export async function fetchPublicBuilderByUsername(
 
 export async function fetchPublicBuilderJourneys(
   username: string
-): Promise<JourneyEntry[] | null> {
+): Promise<JourneyEntry[]> {
   const data = await serverGet<{ journeys: JourneyEntry[] }>(
     `/builders/${encodeURIComponent(username)}/journeys`
   );
-  return data ? data.journeys : null;
+  return data?.journeys ?? [];
 }
 
-export async function fetchPublicStartups(): Promise<PublicStartup[] | null> {
+export async function fetchPublicStartups(): Promise<PublicStartup[]> {
   const data = await serverGet<{ startups: PublicStartup[] }>(
     "/startups?limit=50"
   );
-  return data ? data.startups : null;
+  return data?.startups ?? [];
 }
 
 export async function fetchPublicStartupBySlug(
@@ -73,12 +68,9 @@ export async function fetchPublicStartupBySlug(
   return data?.startup ?? null;
 }
 
-export async function fetchPublicStories(fallback: Story[]): Promise<Story[]> {
+export async function fetchPublicStories(): Promise<Story[]> {
   const data = await serverGet<{ stories: Story[] }>("/stories?limit=50");
-  if (data && data.stories.length > 0) {
-    return data.stories;
-  }
-  return fallback;
+  return data?.stories ?? [];
 }
 
 export async function fetchPublicStoryBySlug(
@@ -90,33 +82,23 @@ export async function fetchPublicStoryBySlug(
   return data?.story ?? null;
 }
 
-export async function fetchPublicFounderDrops(
-  fallback: FounderDrop[]
-): Promise<FounderDrop[]> {
-  const data = await serverGet<{ founderDrops: FounderDrop[] }>(
+export async function fetchPublicFounderDrops(): Promise<FounderDrop[]> {
+  const data = await serverGet<{ drops: FounderDrop[] }>(
     "/founder-drops?limit=50"
   );
-  if (data && data.founderDrops.length > 0) {
-    return data.founderDrops;
-  }
-  return fallback;
+  return data?.drops ?? [];
 }
 
 export async function fetchPublicFounderDropBySlug(
   slug: string
 ): Promise<FounderDrop | null> {
-  const data = await serverGet<{ founderDrop: FounderDrop }>(
+  const data = await serverGet<{ drop: FounderDrop }>(
     `/founder-drops/${encodeURIComponent(slug)}`
   );
-  return data?.founderDrop ?? null;
+  return data?.drop ?? null;
 }
 
-export async function fetchPublicEvents(
-  fallback: EventItem[]
-): Promise<EventItem[]> {
+export async function fetchPublicEvents(): Promise<EventItem[]> {
   const data = await serverGet<{ events: EventItem[] }>("/events?limit=50");
-  if (data && data.events.length > 0) {
-    return data.events;
-  }
-  return fallback;
+  return data?.events ?? [];
 }

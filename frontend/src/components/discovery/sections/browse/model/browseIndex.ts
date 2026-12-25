@@ -1,25 +1,9 @@
-import {
-  SECTOR_CATEGORIES,
-  type SectorCategory,
-  type StoryStartup,
-} from "@/data/startupsStoryData";
-import type { Builder } from "@/types";
-
-const ALL_IDEAS = "All Ideas";
-const FALLBACK_FLAG = "🌍";
-
-const COUNTRY_FLAGS: Record<string, string> = {
-  Ghana: "🇬🇭",
-  Nigeria: "🇳🇬",
-  Kenya: "🇰🇪",
-  Tunisia: "🇹🇳",
-  Rwanda: "🇷🇼",
-  Senegal: "🇸🇳",
-  "South Africa": "🇿🇦",
-};
+import { STARTUP_CATEGORIES, getCountryFlag } from "@/data/startupTaxonomy";
+import type { Builder, Category } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 
 export interface SectorSummary {
-  name: SectorCategory;
+  name: Category;
   ventures: number;
 }
 
@@ -32,18 +16,12 @@ export interface CountrySummary {
 }
 
 export function buildSectorSummaries(
-  startups: StoryStartup[]
+  startups: PublicStartup[]
 ): SectorSummary[] {
-  return SECTOR_CATEGORIES.filter((sector) => sector !== ALL_IDEAS).map(
-    (sector) => ({
-      name: sector,
-      ventures: startups.filter(
-        (startup) =>
-          startup.category === sector ||
-          (startup.additionalCategories?.includes(sector) ?? false)
-      ).length,
-    })
-  );
+  return STARTUP_CATEGORIES.map((sector) => ({
+    name: sector,
+    ventures: startups.filter((startup) => startup.category === sector).length,
+  }));
 }
 
 // Countries come from both records, because a builder can sit in a hub that
@@ -51,7 +29,7 @@ export function buildSectorSummaries(
 // the top without hardcoding an editorial order.
 export function buildCountrySummaries(
   builders: Builder[],
-  startups: StoryStartup[]
+  startups: PublicStartup[]
 ): CountrySummary[] {
   const counts = new Map<string, { ventures: number; builders: number }>();
 
@@ -75,12 +53,10 @@ export function buildCountrySummaries(
   return Array.from(counts.entries())
     .map(([name, count]) => ({
       name,
-      flag: COUNTRY_FLAGS[name] ?? FALLBACK_FLAG,
+      flag: getCountryFlag(name),
       ventures: count.ventures,
       builders: count.builders,
       total: count.ventures + count.builders,
     }))
-    .sort(
-      (a, b) => b.total - a.total || a.name.localeCompare(b.name)
-    );
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
 }

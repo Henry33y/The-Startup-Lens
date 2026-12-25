@@ -3,17 +3,40 @@ import { isUniqueViolation } from "../../../../db/errors/isUniqueViolation.js";
 import { AppError } from "../../../../http/errors/AppError.js";
 import type { UserRole } from "../../../users/model/User.js";
 import { findStartupById } from "../../repo/read/findStartupById.js";
-import { updateStartup as updateStartupRepo, type UpdateStartupRowInput } from "../../repo/write/updateStartup.js";
-import type { Startup } from "../../model/Startup.js";
+import { updateStartup as updateStartupRepo } from "../../repo/write/updateStartup.js";
+import type { Startup, StartupStatus } from "../../model/Startup.js";
+import type { StartupMetrics } from "../../model/StartupMetrics.js";
+import type { Category } from "../../../shared/model/Category.js";
+import type { Stage } from "../../../shared/model/Stage.js";
 
-export type UpdateStartupInput = Omit<UpdateStartupRowInput, "id">;
+// Nullable optional fields use null as an explicit clear signal so undefined
+// can keep meaning "omitted, keep the stored value" during partial updates.
+export type UpdateStartupServiceInput = {
+  name?: string;
+  slug?: string;
+  tagline?: string;
+  description?: string;
+  problem?: string;
+  solution?: string;
+  category?: Category;
+  stage?: Stage;
+  country?: string;
+  city?: string | null;
+  logoUrl?: string | null;
+  coverImageUrl?: string | null;
+  metrics?: StartupMetrics | null;
+  needsRightNow?: string[];
+  spotifyEpisodeUrl?: string | null;
+  audioUrl?: string | null;
+  status?: StartupStatus;
+};
 
 export const updateStartup = async (
   pool: pg.Pool,
   id: string,
   userId: string,
   actorRole: UserRole,
-  input: UpdateStartupInput,
+  input: UpdateStartupServiceInput,
 ): Promise<Startup> => {
   const existing = await findStartupById(pool, id);
   if (!existing) {
@@ -32,7 +55,7 @@ export const updateStartup = async (
     });
   }
 
-  if (input.status && actorRole !== "admin") {
+  if (input.status !== undefined && actorRole !== "admin") {
     throw new AppError({
       statusCode: 403,
       code: "FORBIDDEN",
@@ -42,9 +65,33 @@ export const updateStartup = async (
 
   let updated: Startup | null;
   try {
-    updated = await updateStartupRepo(pool, { ...input, id });
+    updated = await updateStartupRepo(pool, {
+      id,
+      name: input.name ?? existing.name,
+      slug: input.slug ?? existing.slug,
+      tagline: input.tagline ?? existing.tagline,
+      description: input.description ?? existing.description,
+      problem: input.problem ?? existing.problem,
+      solution: input.solution ?? existing.solution,
+      category: input.category ?? existing.category,
+      stage: input.stage ?? existing.stage,
+      country: input.country ?? existing.country,
+      city: input.city === null ? undefined : input.city ?? existing.city,
+      logoUrl: input.logoUrl === null ? undefined : input.logoUrl ?? existing.logoUrl,
+      coverImageUrl:
+        input.coverImageUrl === null ? undefined : input.coverImageUrl ?? existing.coverImageUrl,
+      metrics: input.metrics === null ? undefined : input.metrics ?? existing.metrics,
+      needsRightNow: input.needsRightNow ?? existing.needsRightNow ?? [],
+      spotifyEpisodeUrl:
+        input.spotifyEpisodeUrl === null
+          ? undefined
+          : input.spotifyEpisodeUrl ?? existing.spotifyEpisodeUrl,
+      audioUrl: input.audioUrl === null ? undefined : input.audioUrl ?? existing.audioUrl,
+      status: input.status,
+    });
   } catch (error) {
-    // PUT includes the slug, so a rename can hit another startup's unique index.
+    // PUT includes the slug when a rename happens, so it can collide with
+    // another startup's unique index. Translate the DB guard to a 409.
     if (isUniqueViolation(error)) {
       throw new AppError({
         statusCode: 409,

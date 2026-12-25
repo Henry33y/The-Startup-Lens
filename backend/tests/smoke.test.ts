@@ -6,6 +6,7 @@ import { createApp } from "../src/app/createApp.js";
 import type { AuthConfig } from "../src/config/auth/loadAuthConfig.js";
 import { AppError } from "../src/http/errors/AppError.js";
 import { readUuid } from "../src/http/validation/uuid/readUuid.js";
+import { signAccessToken } from "../src/modules/auth/token/signAccessToken.js";
 
 const env = {
   port: 0,
@@ -22,10 +23,73 @@ const auth: AuthConfig = {
   cookieSameSite: "lax",
 };
 
-// Route wiring can be verified without Postgres by returning empty result sets.
-// Database-backed behavior still needs a migration-backed integration run.
+const founderDropRow = {
+  id: "11111111-1111-4111-8111-111111111111",
+  title: "The Six-Month Pivot",
+  slug: "the-six-month-pivot",
+  quote: "We had to choose between shipping and surviving.",
+  founder_name: "Kwame Mensah",
+  founder_role: "Founder & CTO",
+  startup_name: "KudoPOS",
+  avatar_url: "https://example.com/avatar.jpg",
+  video_thumbnail_url: "https://example.com/thumb.jpg",
+  video_url: null,
+  duration: "02:14",
+  created_at: new Date("2026-01-01T00:00:00.000Z"),
+  total_count: "1",
+};
+
+const builderRow = {
+  id: "22222222-2222-4222-8222-222222222222",
+  user_id: "33333333-3333-4333-8333-333333333333",
+  username: "test-builder",
+  display_name: "Test Builder",
+  role: "Founder",
+  bio: "Builder bio",
+  country: "Ghana",
+  city: "Accra",
+  avatar_url: "https://example.com/avatar.jpg",
+  skills: ["Product"],
+  looking_for: ["Feedback"],
+  startup_name: "Test Startup",
+  startup_ids: [],
+  stage: "Idea",
+  featured: false,
+  badges: [],
+  created_at: new Date("2026-01-01T00:00:00.000Z"),
+  updated_at: new Date("2026-01-01T00:00:00.000Z"),
+};
+
+const journeyRow = {
+  id: "44444444-4444-4444-8444-444444444444",
+  builder_id: builderRow.id,
+  startup_id: null,
+  title: "Test build log",
+  description: "Test description",
+  type: "update",
+  date: "2026-01-02",
+  media_url: null,
+  created_at: new Date("2026-01-02T00:00:00.000Z"),
+};
+
+// Route wiring can be verified without Postgres by returning fixed rows for the
+// endpoint under test. Database-backed behavior still needs an integration run.
 const pool = {
-  query: async () => ({ rows: [] }),
+  query: async (text: string) => {
+    if (text.includes("FROM founder_drops")) {
+      return { rows: [founderDropRow] };
+    }
+
+    if (text.includes("FROM builders")) {
+      return { rows: [builderRow] };
+    }
+
+    if (text.includes("INSERT INTO journey_entries")) {
+      return { rows: [journeyRow] };
+    }
+
+    return { rows: [] };
+  },
 } as unknown as pg.Pool;
 
 const server = createApp({ env, auth, pool }).listen(0);
@@ -93,4 +157,49 @@ test("uuid boundary rejects malformed identifiers", () => {
     () => readUuid("not-a-uuid", "id"),
     (error: unknown) => error instanceof AppError && error.code === "VALIDATION_ERROR",
   );
+});
+
+test("journey creation accepts omitted optional UUID fields", async () => {
+  // The frontend omits builderId and startupId on standalone build logs. Passing
+  // the whole body into UUID validation would incorrectly reject that payload.
+  const token = signAccessToken({ sub: builderRow.user_id, role: "builder" }, auth);
+  const response = await fetch(`${baseUrl}/api/journeys`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: `${auth.jwtCookieName}=${token}`,
+    },
+    body: JSON.stringify({
+      title: "Test build log",
+      description: "Test description",
+      type: "update",
+      date: "2026-01-02",
+    }),
+  });
+  const body = (await response.json()) as {
+    data?: { journey?: { id: string } };
+  };
+
+  assert.equal(response.status, 201);
+  assert.equal(body.data?.journey?.id, journeyRow.id);
+});
+
+test("founder drops return the documented response keys", async () => {
+  const listResponse = await fetch(`${baseUrl}/api/founder-drops`);
+  const listBody = (await listResponse.json()) as {
+    data?: { drops?: Array<{ slug: string }> };
+  };
+
+  assert.equal(listResponse.status, 200);
+  assert.equal(listBody.data?.drops?.[0]?.slug, "the-six-month-pivot");
+
+  const detailResponse = await fetch(
+    `${baseUrl}/api/founder-drops/the-six-month-pivot`,
+  );
+  const detailBody = (await detailResponse.json()) as {
+    data?: { drop?: { slug: string } };
+  };
+
+  assert.equal(detailResponse.status, 200);
+  assert.equal(detailBody.data?.drop?.slug, "the-six-month-pivot");
 });

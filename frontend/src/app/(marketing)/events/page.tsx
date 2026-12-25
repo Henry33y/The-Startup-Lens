@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { fetchPublicEvents } from "@/lib/api/public";
-import EventsDirectory, { type EventItem } from "@/components/events/EventsDirectory";
+import EventsDirectory from "@/components/events/EventsDirectory";
 
 export const metadata: Metadata = {
   title: "Events & Hubs | The Startup Lens",
@@ -33,108 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
-const EVENTS: EventItem[] = [
-  {
-    id: "e1",
-    title: "Lagos Early Builders Pitch & Product Jam",
-    date: "OCT 24, 2026",
-    time: "17:00 WAT",
-    location: "Victoria Island, Lagos",
-    country: "Nigeria",
-    type: "In-Person",
-    category: "Demo Day",
-    description:
-      "10 early-stage builders demoing live software and hardware MVPs before peer engineers and angel syndicates.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://lu.ma",
-    registrationPlatform: "Luma",
-    featured: true,
-  },
-  {
-    id: "e2",
-    title: "Accra Hardware & CleanTech Roundtable",
-    date: "NOV 05, 2026",
-    time: "15:00 GMT",
-    location: "Impact Hub, Accra",
-    country: "Ghana",
-    type: "In-Person",
-    category: "Workshop",
-    description:
-      "Deep-dive session on supply chains, solar distribution, and offline-first hardware engineering in West Africa.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://www.eventbrite.com",
-    registrationPlatform: "Eventbrite",
-  },
-  {
-    id: "e3",
-    title: "Build in Public: Pan-African Virtual Showcase",
-    date: "NOV 14, 2026",
-    time: "18:00 CAT",
-    location: "Online / Live Stream",
-    country: "Pan-African",
-    type: "Virtual",
-    category: "Live Showcase",
-    description:
-      "Founders across Nairobi, Kigali, and Dakar share live metrics, pivots, and raw product demos.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://lu.ma",
-    registrationPlatform: "Luma",
-  },
-  {
-    id: "e4",
-    title: "Nairobi HealthTech & AI Diagnostics Forum",
-    date: "DEC 02, 2026",
-    time: "14:00 EAT",
-    location: "Kilimani, Nairobi",
-    country: "Kenya",
-    type: "In-Person",
-    category: "Summit",
-    description:
-      "Connecting clinical AI researchers with rural healthcare distribution partners and seed investors.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://www.eventbrite.com",
-    registrationPlatform: "Eventbrite",
-  },
-  {
-    id: "e5",
-    title: "Ghana AI & Offline-First Build Weekend",
-    date: "DEC 12, 2026",
-    time: "09:00 GMT",
-    location: "East Legon, Accra",
-    country: "Ghana",
-    type: "In-Person",
-    category: "Hackathon",
-    description:
-      "48-hour builder sprint focused on local-language AI tools, USSD commerce, and offline-first mobile apps.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://devpost.com",
-    registrationPlatform: "Devpost",
-  },
-  {
-    id: "e6",
-    title: "Kigali Founders & Operators Coffee Meetup",
-    date: "DEC 19, 2026",
-    time: "10:00 CAT",
-    location: "Norrsken House, Kigali",
-    country: "Rwanda",
-    type: "In-Person",
-    category: "Meetup",
-    description:
-      "Casual Saturday morning meetup for early-stage builders, designers, and engineers to swap notes and find collaborators.",
-    flyerUrl:
-      "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=1200",
-    registrationUrl: "https://www.meetup.com",
-    registrationPlatform: "Meetup",
-  },
-];
-
 export default async function EventsPage() {
-  const events = await fetchPublicEvents(EVENTS);
+  const events = await fetchPublicEvents();
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock, Share2 } from "lucide-react";
-import { DEMO_STORIES } from "@/data/demo/stories";
 import { fetchPublicStoryBySlug } from "@/lib/api/public";
 import Reveal from "@/components/shared/motion/Reveal";
 import ReadingProgress from "@/components/stories/detail/progress/ReadingProgress";
@@ -15,10 +15,14 @@ export async function generateMetadata({
   params,
 }: StoryDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const story =
-    (await fetchPublicStoryBySlug(slug)) ||
-    DEMO_STORIES.find((item) => item.slug === slug) ||
-    DEMO_STORIES[0];
+  const story = await fetchPublicStoryBySlug(slug);
+
+  if (!story) {
+    return {
+      title: "Story Not Found | The Startup Lens",
+    };
+  }
+
   const title = `${story.title} | The Startup Lens`;
 
   return {
@@ -51,14 +55,18 @@ const DATE_FORMAT: Intl.DateTimeFormatOptions = {
 
 export default async function StoryDetailPage({ params }: StoryDetailPageProps) {
   const { slug } = await params;
-  const story =
-    (await fetchPublicStoryBySlug(slug)) ||
-    DEMO_STORIES.find((item) => item.slug === slug) ||
-    DEMO_STORIES[0];
+  const story = await fetchPublicStoryBySlug(slug);
+
+  if (!story) notFound();
+
   const publishedDate = new Date(story.createdAt).toLocaleDateString(
     "en-US",
     DATE_FORMAT
   );
+  const paragraphs = story.content
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -241,33 +249,24 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
 
             <Reveal className="lg:col-span-9" delay={0.08}>
               <div className="max-w-3xl space-y-7 font-inter text-lg leading-relaxed text-tsl-white-soft">
-                <p className="text-xl font-medium text-tsl-white sm:text-2xl">
-                  Across Africa&apos;s leading technology capitals&mdash;Lagos,
-                  Nairobi, Accra, and Cape Town&mdash;a fundamental
-                  transformation is taking place. Founders are shifting away
-                  from chasing vanity benchmarks and focusing heavily on product
-                  validation.
-                </p>
-
-                <p>
-                  When building for fragmented markets with variable connectivity
-                  and low consumer disposable income, traditional Silicon Valley
-                  playbook assumptions frequently fail. High customer acquisition
-                  costs paired with weak unit economics can drain seed rounds
-                  before product-market fit is achieved.
-                </p>
-
-                <blockquote className="my-10 border-l-4 border-tsl-blue pl-6 font-display text-2xl leading-snug tracking-[-0.01em] text-tsl-white sm:text-3xl">
-                  &ldquo;Building in public is not about vanity metrics; it is
-                  about building trust with your users and partners before you
-                  ever ask for capital.&rdquo;
-                </blockquote>
-
-                <p>
-                  As ecosystems mature, the signal-to-noise ratio matters more
-                  than ever. The Startup Lens continues to document these
-                  journeys in real-time.
-                </p>
+                {paragraphs.length > 0 ? (
+                  paragraphs.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className={
+                        index === 0
+                          ? "text-xl font-medium text-tsl-white sm:text-2xl"
+                          : undefined
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  ))
+                ) : (
+                  <p className="text-tsl-grey">
+                    This story does not have body content yet.
+                  </p>
+                )}
 
                 <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
                   <Link

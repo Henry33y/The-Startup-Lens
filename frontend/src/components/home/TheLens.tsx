@@ -4,12 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Play, Volume2 } from "lucide-react";
-import { DEMO_STORIES } from "@/data/demo/stories";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { FounderDrop, Story } from "@/types";
 
-export default function TheLens() {
-  const story = DEMO_STORIES[0];
-  const drop = DEMO_FOUNDER_DROPS[0];
+interface TheLensProps {
+  story: Story;
+  drop: FounderDrop;
+  totalStories: number;
+}
+
+export default function TheLens({ story, drop, totalStories }: TheLensProps) {
 
   return (
     <section className="pt-16 sm:pt-20 lg:pt-24 pb-28 sm:pb-36 lg:pb-44 bg-tsl-black relative overflow-hidden">
@@ -29,7 +32,7 @@ export default function TheLens() {
             href="/stories"
             className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-tsl-grey hover:text-tsl-blue transition-colors group"
           >
-            <span>EXPLORE ALL EDITORIAL ({DEMO_STORIES.length})</span>
+            <span>EXPLORE ALL EDITORIAL ({totalStories})</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </div>
@@ -45,7 +48,7 @@ export default function TheLens() {
           >
 
             <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
-              <Image
+              <Image unoptimized
                 src={story.coverImageUrl}
                 alt={story.title}
                 fill
@@ -66,7 +69,7 @@ export default function TheLens() {
                   <Clock className="w-3.5 h-3.5 text-tsl-blue" />
                   <span>{story.readingTime} MIN READ</span>
                 </span>
-                <span className="uppercase text-tsl-grey">ACCRA • NAIROBI • LAGOS</span>
+                <span className="uppercase text-tsl-grey">{story.category}</span>
               </div>
             </div>
 
@@ -82,7 +85,7 @@ export default function TheLens() {
               <div className="pt-4 border-t border-tsl-dark-grey/60 flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="relative w-9 h-9 rounded-full overflow-hidden border border-tsl-dark-grey">
-                    <Image
+                    <Image unoptimized
                       src={story.author.avatarUrl}
                       alt={story.author.name}
                       fill
@@ -134,7 +137,7 @@ export default function TheLens() {
             <div className="pt-4 border-t border-tsl-dark-grey/60 flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden border border-tsl-dark-grey">
-                  <Image
+                  <Image unoptimized
                     src={drop.avatarUrl}
                     alt={drop.founderName}
                     fill

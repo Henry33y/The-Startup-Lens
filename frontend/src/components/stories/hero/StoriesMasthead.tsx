@@ -31,7 +31,6 @@ export default function StoriesMasthead() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="lens-chip">Vol. 01</span>
             <span className="lens-chip">{new Date().getFullYear()}</span>
-            <span className="lens-chip">12 hubs</span>
           </div>
         </div>
 

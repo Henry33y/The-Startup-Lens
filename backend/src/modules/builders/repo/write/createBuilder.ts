@@ -30,7 +30,7 @@ export const createBuilder = async (
         skills, looking_for, startup_name, stage, badges)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
      RETURNING id, user_id, username, display_name, role, bio, country, city,
-               avatar_url, skills, looking_for, startup_name, startup_ids,
+               avatar_url, skills, looking_for::text[] AS looking_for, startup_name, startup_ids,
                stage, featured, badges, created_at, updated_at`,
     [
       input.userId,

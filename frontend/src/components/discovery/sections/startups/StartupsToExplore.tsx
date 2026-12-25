@@ -1,12 +1,12 @@
 import DiscoveryCard from "@/components/discovery/cards/components/DiscoveryCard";
 import { toStartupEntry } from "@/components/discovery/cards/model/discoveryEntries";
 import SectionHeading from "@/components/shared/section-heading/SectionHeading";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 const VISIBLE_STARTUPS = 3;
 
 interface StartupsToExploreProps {
-  startups: StoryStartup[];
+  startups: PublicStartup[];
 }
 
 export default function StartupsToExplore({

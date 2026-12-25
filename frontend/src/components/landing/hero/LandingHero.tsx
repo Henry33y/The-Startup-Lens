@@ -8,6 +8,8 @@ import {
   Rocket,
   Users,
 } from "lucide-react";
+import type { Builder, FounderDrop, Story } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 
 const EXPLORE_LINKS = [
   { label: "Stories", href: "/stories", icon: BookOpen },
@@ -23,7 +25,22 @@ const PHOTO_TILE_CLASS =
 const PHOTO_LABEL_CLASS =
   "absolute bottom-3 left-3 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-[#12202F] shadow-sm backdrop-blur";
 
-export default function LandingHero() {
+interface LandingHeroProps {
+  builders: Builder[];
+  startups: PublicStartup[];
+  stories: Story[];
+  drops: FounderDrop[];
+}
+
+// The homepage passes the full live collections; the approved hero only
+// surfaces builders (avatar proof below) and links out to the rest, so the
+// other collections are accepted here but intentionally not rendered.
+export default function LandingHero({ builders }: LandingHeroProps) {
+  const heroAvatars = builders.slice(0, 4);
+  const builderLabel = `${builders.length} ${
+    builders.length === 1 ? "builder" : "builders"
+  }`;
+
   return (
     <section className="relative overflow-hidden bg-[#0A0F18] px-3 pb-4 pt-[92px] text-[#12202F] sm:px-5 sm:pb-5 sm:pt-[104px]">
       <div className="lens-hero-panel relative mx-auto flex min-h-[calc(100svh-112px)] w-full max-w-[1400px] flex-col overflow-hidden rounded-[2rem] px-5 pb-6 pt-10 shadow-[0_32px_80px_-40px_rgba(0,0,0,0.75)] sm:rounded-[2.75rem] sm:px-10 sm:pb-8 lg:min-h-[calc(100svh-128px)] lg:px-16 lg:pb-10 lg:pt-14">
@@ -147,12 +164,45 @@ export default function LandingHero() {
             </Link>
           </div>
 
+          {/* Live proof from the API only: real builder avatars and count,
+              hidden entirely when no builders are published yet. */}
+          {builders.length > 0 && (
+            <div
+              className="lens-rise mt-7 flex items-center justify-center gap-3 text-xs text-[#3D5064] sm:text-[13px]"
+              style={{ animationDelay: "320ms" }}
+            >
+              <div className="flex -space-x-2">
+                {heroAvatars.map((builder) => (
+                  <div
+                    key={builder.id}
+                    className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm"
+                  >
+                    <Image
+                      unoptimized
+                      src={builder.avatarUrl}
+                      alt={builder.displayName}
+                      fill
+                      sizes="28px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+              <span>
+                <span className="font-semibold text-[#12202F]">
+                  {builderLabel}
+                </span>{" "}
+                documenting in public
+              </span>
+            </div>
+          )}
+
           {/* Mobile/tablet collage: staggered, in-flow and label-led so it
               never overlaps the headline or clips at the panel edge. */}
           <div
             aria-hidden="true"
             className="lens-rise mt-9 grid w-full max-w-xl grid-cols-3 items-start gap-2.5 sm:gap-4 xl:hidden"
-            style={{ animationDelay: "320ms" }}
+            style={{ animationDelay: "360ms" }}
           >
             <figure
               className={`${PHOTO_TILE_CLASS} aspect-[3/4] -rotate-2 border-[3px]`}

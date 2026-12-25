@@ -1,5 +1,5 @@
 import type { Builder, Story } from "@/types";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 export const DISCOVERY_FOCUSES = [
   "all",
@@ -17,13 +17,13 @@ export interface DiscoveryState {
 
 export interface DiscoveryIndex {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   stories: Story[];
 }
 
 export interface DiscoveryResults {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   stories: Story[];
   total: number;
 }
@@ -62,28 +62,23 @@ function matchesBuilder(builder: Builder, query: string): boolean {
   );
 }
 
-function matchesStartup(startup: StoryStartup, query: string): boolean {
-  const categoryMatches =
-    startup.category.toLowerCase().includes(query) ||
-    (startup.additionalCategories ?? []).some((category) =>
-      category.toLowerCase().includes(query)
-    );
-
+function matchesStartup(startup: PublicStartup, query: string): boolean {
   return (
     startup.name.toLowerCase().includes(query) ||
-    startup.oneLiner.toLowerCase().includes(query) ||
-    startup.everydayReality.toLowerCase().includes(query) ||
-    startup.city.toLowerCase().includes(query) ||
+    startup.tagline.toLowerCase().includes(query) ||
+    startup.description.toLowerCase().includes(query) ||
+    startup.problem.toLowerCase().includes(query) ||
+    startup.solution.toLowerCase().includes(query) ||
+    startup.category.toLowerCase().includes(query) ||
+    (startup.city ?? "").toLowerCase().includes(query) ||
     startup.country.toLowerCase().includes(query) ||
     startup.stage.toLowerCase().includes(query) ||
-    categoryMatches ||
     startup.founders.some(
       (founder) =>
         founder.name.toLowerCase().includes(query) ||
-        founder.role.toLowerCase().includes(query) ||
-        founder.context.toLowerCase().includes(query)
+        founder.role.toLowerCase().includes(query)
     ) ||
-    startup.needsRightNow.some((need) =>
+    (startup.needsRightNow ?? []).some((need) =>
       need.toLowerCase().includes(query)
     )
   );

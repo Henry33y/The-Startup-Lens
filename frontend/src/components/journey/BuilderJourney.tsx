@@ -3,9 +3,17 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { DEMO_JOURNEYS } from "@/data/demo/journeys";
+import type { Builder, JourneyEntry } from "@/types";
 
-export default function BuilderJourney() {
+interface BuilderJourneyProps {
+  journeys?: JourneyEntry[];
+  builder?: Builder;
+}
+
+export default function BuilderJourney({
+  journeys = [],
+  builder,
+}: BuilderJourneyProps) {
   return (
     <section className="pt-36 sm:pt-48 lg:pt-56 pb-24 sm:pb-32 bg-tsl-black border-y border-tsl-dark-grey/40 relative overflow-hidden">
       <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -21,7 +29,10 @@ export default function BuilderJourney() {
             SUCCESS ISN&apos;T THE STARTING POINT.
           </h2>
           <p className="text-tsl-grey text-base sm:text-lg font-sans">
-            Every breakthrough is preceded by months of quiet execution. Follow the living timeline of Kwame Mensah building KubeSolar.
+            Every breakthrough is preceded by months of quiet execution.{" "}
+            {builder
+              ? `Follow the living timeline of ${builder.displayName} building ${builder.startupName}.`
+              : "Follow the living timeline of builders turning ideas into products."}
           </p>
         </div>
 
@@ -29,7 +40,7 @@ export default function BuilderJourney() {
 
           <div className="absolute top-0 bottom-0 left-[-2px] w-[2px] bg-gradient-to-b from-tsl-blue via-tsl-blue/50 to-transparent pointer-events-none" />
 
-          {DEMO_JOURNEYS.map((entry, idx) => (
+          {journeys.map((entry, idx) => (
             <motion.div
               key={entry.id}
               initial={{ opacity: 0, x: -30 }}
@@ -63,6 +74,11 @@ export default function BuilderJourney() {
               </div>
             </motion.div>
           ))}
+          {journeys.length === 0 && (
+            <p className="text-sm font-sans text-tsl-grey">
+              No build log entries published yet.
+            </p>
+          )}
         </div>
 
         <div className="pt-12 text-center flex flex-col items-center">

@@ -3,8 +3,10 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown, LayoutDashboard } from "lucide-react";
 import Logo from "@/components/shared/Logo";
+import { AUTH_STATE_CHANGED_EVENT, getCurrentUserApi } from "@/lib/api/auth";
+import { getMyBuilderApi } from "@/lib/api/builders";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -42,6 +44,8 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
+  const [viewer, setViewer] = useState<{ username: string | null } | null>(null);
+  const [viewerLoaded, setViewerLoaded] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
@@ -50,6 +54,38 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const syncViewer = async () => {
+      const user = await getCurrentUserApi();
+      if (!active) return;
+
+      if (!user) {
+        setViewer(null);
+        setViewerLoaded(true);
+        return;
+      }
+
+      const builder = await getMyBuilderApi().catch(() => null);
+      if (!active) return;
+
+      setViewer({ username: builder?.username ?? null });
+      setViewerLoaded(true);
+    };
+
+    void syncViewer();
+    const handleAuthChange = () => {
+      void syncViewer();
+    };
+    window.addEventListener(AUTH_STATE_CHANGED_EVENT, handleAuthChange);
+
+    return () => {
+      active = false;
+      window.removeEventListener(AUTH_STATE_CHANGED_EVENT, handleAuthChange);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setCommunityOpen(false);
@@ -86,6 +122,9 @@ export default function Navbar() {
   const isCommunityActive = COMMUNITY_ROUTES.some((route) =>
     isRouteActive(pathname, route)
   );
+  const profileHref = viewer?.username
+    ? `/builders/${viewer.username}`
+    : "/onboarding";
 
   return (
     <header
@@ -211,27 +250,56 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div
-          className="hidden items-center gap-2 lg:flex xl:gap-3"
-        >
-          <Link
-            href="/login"
-            className={cn(
-              "group relative inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-sans text-sm font-medium tracking-[-0.01em] text-white/70 transition-colors duration-300 hover:text-white"
-            )}
-          >
-            <span>Sign In</span>
-            <span className="absolute bottom-0 left-0 w-full h-[2px] bg-tsl-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
-          </Link>
-          <Link
-            href="/signup"
-            className="group relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
-          >
-            <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-tsl-black pointer-events-none">
-              <span>Join the Lens</span>
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </Link>
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
+          {!viewerLoaded ? (
+            <div
+              aria-hidden="true"
+              className="h-11 w-48 animate-pulse rounded-full bg-white/[0.08]"
+            />
+          ) : viewer ? (
+            <>
+              <Link
+                href={profileHref}
+                aria-current={
+                  isRouteActive(pathname, profileHref) ? "page" : undefined
+                }
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-sans text-sm font-medium tracking-[-0.01em] transition-colors duration-300 xl:px-3",
+                  isRouteActive(pathname, profileHref)
+                    ? "border border-sky-300/30 bg-sky-300/15 font-semibold text-sky-200"
+                    : "text-white/70 hover:bg-white/[0.06] hover:text-white"
+                )}
+              >
+                My Profile
+              </Link>
+              <Link
+                href="/dashboard"
+                aria-current={
+                  isRouteActive(pathname, "/dashboard") ? "page" : undefined
+                }
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
+              >
+                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                Dashboard
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-sans text-sm font-medium tracking-[-0.01em] text-white/70 transition-colors duration-300 hover:bg-white/[0.06] hover:text-white"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/signup"
+                className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
+              >
+                Join the Lens
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -303,20 +371,47 @@ export default function Navbar() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-6">
-            <Link
-              href="/signup"
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
-            >
-              <span>Join the Lens</span>
-            </Link>
-            <Link
-              href="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-sans text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
-            >
-              <span>Already building? Sign in</span>
-            </Link>
+            {!viewerLoaded ? (
+              <div
+                aria-hidden="true"
+                className="h-12 w-full animate-pulse rounded-full bg-white/[0.08]"
+              />
+            ) : viewer ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
+                >
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  Dashboard
+                </Link>
+                <Link
+                  href={profileHref}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-sans text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
+                >
+                  My Profile
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/signup"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
+                >
+                  Join the Lens
+                </Link>
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-sans text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
+                >
+                  Already building? Sign in
+                </Link>
+              </>
+            )}
           </div>
         </div>
       )}

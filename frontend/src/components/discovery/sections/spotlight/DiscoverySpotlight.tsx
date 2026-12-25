@@ -7,11 +7,11 @@ import {
 } from "@/components/discovery/cards/model/discoveryEntries";
 import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import type { Builder, Story } from "@/types";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 
 interface DiscoverySpotlightProps {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   stories: Story[];
 }
 
@@ -21,7 +21,7 @@ export default function DiscoverySpotlight({
   stories,
 }: DiscoverySpotlightProps) {
   const builder = builders.find((item) => item.featured) ?? builders[0];
-  const startup = startups[0];
+  const startup = startups.find((item) => item.featured) ?? startups[0];
   const story = stories.find((item) => item.featured) ?? stories[0];
 
   const entries: DiscoveryEntry[] = [];

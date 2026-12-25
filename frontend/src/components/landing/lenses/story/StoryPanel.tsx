@@ -1,21 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { DEMO_STORIES } from "@/data/demo/stories";
+import type { Story } from "@/types";
 
-export default function StoryPanel() {
-  const story = DEMO_STORIES[0];
+interface StoryPanelProps {
+  story?: Story;
+}
+
+export default function StoryPanel({ story }: StoryPanelProps) {
+  if (!story) {
+    return (
+      <div className="flex min-h-[420px] items-center justify-center rounded-3xl border border-white/10 bg-white/[0.02] p-8 text-center">
+        <p className="font-inter text-sm text-tsl-grey">
+          No stories published yet.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
-      <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
-        <Image
-          src={story.coverImageUrl}
-          alt={story.title}
-          fill
-          sizes="(max-width: 1024px) 100vw, 720px"
-          className="object-cover"
-        />
+      <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-tsl-surface">
+        {story.coverImageUrl ? (
+          <Image unoptimized
+            src={story.coverImageUrl}
+            alt={story.title}
+            fill
+            sizes="(max-width: 1024px) 100vw, 720px"
+            className="object-cover"
+          />
+        ) : null}
         <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
           <span className="rounded-full bg-[#090909] px-2.5 py-1 text-[9px] tracking-[0.01em] text-tsl-blue">
             Featured story
@@ -41,8 +55,8 @@ export default function StoryPanel() {
 
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <div className="relative h-10 w-10 overflow-hidden rounded-full">
-            <Image
+          <div className="relative h-10 w-10 overflow-hidden rounded-full bg-tsl-surface">
+            <Image unoptimized
               src={story.author.avatarUrl}
               alt={story.author.name}
               fill

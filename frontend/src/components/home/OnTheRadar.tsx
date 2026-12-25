@@ -5,14 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ArrowUpRight, TrendingUp } from "lucide-react";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
+import type { Builder } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
 
-export default function OnTheRadar() {
+interface OnTheRadarProps {
+  builders: Builder[];
+  startups: PublicStartup[];
+}
+
+export default function OnTheRadar({ builders, startups }: OnTheRadarProps) {
   const [activeTab, setActiveTab] = useState<"builders" | "startups">("builders");
 
-  const previewBuilders = DEMO_BUILDERS.slice(0, 3);
-  const previewStartups = DEMO_STARTUPS.slice(0, 3);
+  const previewBuilders = builders.slice(0, 3);
+  const previewStartups = startups.slice(0, 3);
 
   return (
     <section className="pt-16 sm:pt-20 lg:pt-24 pb-24 sm:pb-32 bg-tsl-black-soft border-y border-tsl-dark-grey/40 relative">
@@ -41,7 +46,7 @@ export default function OnTheRadar() {
                   : "text-tsl-grey hover:text-tsl-white"
               }`}
             >
-              BUILDERS ({DEMO_BUILDERS.length})
+              BUILDERS ({builders.length})
             </button>
             <button
               type="button"
@@ -52,7 +57,7 @@ export default function OnTheRadar() {
                   : "text-tsl-grey hover:text-tsl-white"
               }`}
             >
-              STARTUPS ({DEMO_STARTUPS.length})
+              STARTUPS ({startups.length})
             </button>
           </div>
         </div>
@@ -77,7 +82,7 @@ export default function OnTheRadar() {
 
                     <div className="flex items-start justify-between mb-5">
                       <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors">
-                        <Image
+                        <Image unoptimized
                           src={builder.avatarUrl}
                           alt={builder.displayName}
                           fill
@@ -93,7 +98,7 @@ export default function OnTheRadar() {
                           </span>
                           <span className="flex items-center space-x-1 text-[11px] text-tsl-grey font-mono">
                             <MapPin className="w-3 h-3 text-tsl-blue" />
-                            <span>{builder.city}, {builder.country}</span>
+                            <span>{builder.city ? `${builder.city}, ` : ""}{builder.country}</span>
                           </span>
                         </div>
                         <ArrowUpRight className="w-4 h-4 text-tsl-grey group-hover:text-tsl-blue transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -139,14 +144,16 @@ export default function OnTheRadar() {
                   <div>
 
                     <div className="flex items-start justify-between mb-5">
-                      <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors">
-                        <Image
-                          src={startup.logoUrl || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=200"}
-                          alt={startup.name}
-                          fill
-                          className="object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-transform duration-500 group-hover:scale-105"
-                          sizes="56px"
-                        />
+                      <div className="relative w-14 h-14 overflow-hidden border border-tsl-dark-grey group-hover:border-tsl-blue transition-colors bg-tsl-surface">
+                        {(startup.logoUrl || startup.coverImageUrl) && (
+                          <Image unoptimized
+                            src={startup.logoUrl || startup.coverImageUrl || ""}
+                            alt={startup.name}
+                            fill
+                            className="object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-transform duration-500 group-hover:scale-105"
+                            sizes="56px"
+                          />
+                        )}
                       </div>
 
                       <div className="flex items-center space-x-3">
@@ -156,7 +163,7 @@ export default function OnTheRadar() {
                           </span>
                           <span className="flex items-center space-x-1 text-[11px] text-tsl-grey font-mono">
                             <MapPin className="w-3 h-3 text-tsl-blue" />
-                            <span>{startup.city || "Lagos"}, {startup.country || "Nigeria"}</span>
+                            <span>{startup.city ? `${startup.city}, ` : ""}{startup.country}</span>
                           </span>
                         </div>
                         <ArrowUpRight className="w-4 h-4 text-tsl-grey group-hover:text-tsl-blue transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -181,7 +188,7 @@ export default function OnTheRadar() {
                     {startup.metrics ? (
                       <span className="flex items-center space-x-1.5 text-tsl-blue">
                         <TrendingUp className="w-3 h-3" />
-                        <span className="truncate">{startup.metrics.mrr || startup.metrics.users || "Active Pre-Seed"}</span>
+                        <span className="truncate">{startup.metrics.mrr || startup.metrics.users || startup.stage}</span>
                       </span>
                     ) : (
                       <span>EXPLORE VENTURE</span>

@@ -4,37 +4,35 @@ import { motion } from "framer-motion";
 import { Layers, MapPin, Search, X } from "lucide-react";
 import Select from "@/components/shared/select/Select";
 import {
-  COUNTRIES,
+  ALL_COUNTRIES,
+  ALL_STAGES,
   JOURNEY_STAGES,
   SECTOR_CATEGORIES,
-  type SectorCategory,
-} from "@/data/startupsStoryData";
-import {
-  ALL_STAGES,
-  type StageFilter,
+  getCountryFlag,
+} from "@/data/startupTaxonomy";
+import type {
+  CategoryFilter,
+  StageFilter,
 } from "@/components/startups/directory/model/filterStartups";
 
 const ACTIVE_PILL_ID = "startups-active-category";
 const PILL_SPRING = { type: "spring", stiffness: 420, damping: 38 } as const;
-const COUNTRY_OPTIONS = COUNTRIES.map((country) => ({
-  value: country.name,
-  label: `${country.flag} ${country.name}`,
-}));
 const STAGE_OPTIONS = [
   { value: ALL_STAGES, label: ALL_STAGES },
   ...JOURNEY_STAGES.map((stage) => ({
     value: stage.stage,
-    label: stage.stage,
+    label: stage.label,
   })),
 ];
 
 interface StartupFilterBarProps {
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  category: SectorCategory;
-  onCategoryChange: (value: SectorCategory) => void;
+  category: CategoryFilter;
+  onCategoryChange: (value: CategoryFilter) => void;
   country: string;
   onCountryChange: (value: string) => void;
+  countries: string[];
   stage: StageFilter;
   onStageChange: (value: StageFilter) => void;
   resultCount: number;
@@ -50,6 +48,7 @@ export default function StartupFilterBar({
   onCategoryChange,
   country,
   onCountryChange,
+  countries,
   stage,
   onStageChange,
   resultCount,
@@ -57,6 +56,14 @@ export default function StartupFilterBar({
   hasFilters,
   onReset,
 }: StartupFilterBarProps) {
+  const countryOptions = [
+    { value: ALL_COUNTRIES, label: `🌍 ${ALL_COUNTRIES}` },
+    ...countries.map((name) => ({
+      value: name,
+      label: `${getCountryFlag(name)} ${name}`,
+    })),
+  ];
+
   return (
     <div className="space-y-4">
       <div className="grid gap-3 lg:grid-cols-12">
@@ -88,7 +95,7 @@ export default function StartupFilterBar({
           <Select
             value={country}
             onChange={onCountryChange}
-            options={COUNTRY_OPTIONS}
+            options={countryOptions}
             ariaLabel="Filter startups by country"
             icon={<MapPin className="h-3.5 w-3.5" />}
             buttonClassName="h-14 rounded-2xl"

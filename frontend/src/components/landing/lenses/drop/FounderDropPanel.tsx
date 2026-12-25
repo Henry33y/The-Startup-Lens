@@ -8,16 +8,28 @@ import {
   WAVEFORM_HEIGHTS,
   WAVEFORM_PLAYED_BARS,
 } from "@/components/landing/lenses/data/waveform-heights";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
+import type { FounderDrop } from "@/types";
 
-export default function FounderDropPanel() {
-  const drop = DEMO_FOUNDER_DROPS[0];
+interface FounderDropPanelProps {
+  drop?: FounderDrop;
+}
+
+export default function FounderDropPanel({ drop }: FounderDropPanelProps) {
+  if (!drop) {
+    return (
+      <div className="flex min-h-[420px] items-center justify-center rounded-3xl border border-white/10 bg-white/[0.02] p-8 text-center">
+        <p className="font-inter text-sm text-tsl-grey">
+          No founder drops published yet.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="relative h-11 w-11 overflow-hidden rounded-full">
-          <Image
+        <div className="relative h-11 w-11 overflow-hidden rounded-full bg-tsl-surface">
+          <Image unoptimized
             src={drop.avatarUrl}
             alt={drop.founderName}
             fill

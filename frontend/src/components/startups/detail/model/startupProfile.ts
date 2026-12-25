@@ -1,20 +1,17 @@
-import { DEMO_BUILDERS } from "@/data/demo/builders";
-import { DEMO_STARTUPS } from "@/data/demo/startups";
-import {
-  COUNTRIES,
-  STORY_STARTUPS,
-  type StoryStartup,
-} from "@/data/startupsStoryData";
-import type { Builder, Startup } from "@/types";
+import type { Builder } from "@/types";
+import type { PublicStartup } from "@/lib/api/public";
+import { getCountryFlag } from "@/data/startupTaxonomy";
 
 export interface StartupFounder {
   name: string;
   role: string;
   avatarUrl: string;
   context?: string;
+  builderUsername?: string;
 }
 
 export interface StartupProfile {
+  id: string;
   slug: string;
   name: string;
   category: string;
@@ -29,97 +26,92 @@ export interface StartupProfile {
   coverImageUrl: string;
   createdAt: string;
   founders: StartupFounder[];
-  story?: StoryStartup;
+  metrics?: Record<string, string | undefined>;
+  cheersCount: number;
+  needsRightNow: string[];
+  audioUrl?: string;
+  spotifyEpisodeUrl?: string;
 }
 
-function findStory(slug: string): StoryStartup | undefined {
-  return STORY_STARTUPS.find(
-    (startup) => startup.slug.toLowerCase() === slug.toLowerCase()
+function findFounderBuilder(
+  startup: PublicStartup,
+  founder: PublicStartup["founders"][number],
+  index: number,
+  builders: Builder[]
+): Builder | undefined {
+  const founderId = startup.founderIds?.[index];
+  if (founderId) {
+    const byId = builders.find((builder) => builder.id === founderId);
+    if (byId) return byId;
+  }
+
+  return builders.find(
+    (builder) =>
+      builder.displayName.toLowerCase() === founder.name.toLowerCase()
   );
 }
 
-function findDemo(slug: string): Startup | undefined {
-  return DEMO_STARTUPS.find(
-    (startup) => startup.slug.toLowerCase() === slug.toLowerCase()
-  );
-}
-
-function flagForCountry(country: string): string {
-  return (
-    COUNTRIES.find(
-      (entry) => entry.name.toLowerCase() === country.toLowerCase()
-    )?.flag ?? "🌍"
-  );
-}
-
-function toFounder(founder: Startup["founders"][number]): StartupFounder {
+export function toStartupProfile(
+  startup: PublicStartup,
+  builders: Builder[] = []
+): StartupProfile {
   return {
-    name: founder.name,
-    role: founder.role,
-    avatarUrl: founder.avatarUrl,
-  };
-}
-
-// The directory uses the rich editorial records while the detail route was
-// originally wired to the shorter demo records. Merging them here means an
-// overlapping slug renders the full story, and demo-only slugs still resolve
-// instead of falling back to the wrong startup.
-export function getStartupProfile(slug: string): StartupProfile | null {
-  const story = findStory(slug);
-  const demo = findDemo(slug);
-
-  if (!story && !demo) return null;
-
-  const country = story?.country ?? demo?.country ?? "";
-
-  return {
-    slug: story?.slug ?? demo?.slug ?? slug,
-    name: story?.name ?? demo?.name ?? "",
-    category: story?.category ?? demo?.category ?? "",
-    stage: story?.stage ?? demo?.stage ?? "",
-    city: story?.city ?? demo?.city ?? "",
-    country,
-    countryFlag: story?.countryFlag ?? flagForCountry(country),
-    tagline: story?.oneLiner ?? demo?.tagline ?? "",
-    description: demo?.description ?? story?.everydayReality ?? "",
-    problem: demo?.problem ?? "",
-    solution: demo?.solution ?? "",
-    coverImageUrl: story?.coverImageUrl ?? demo?.coverImageUrl ?? "",
-    createdAt: demo?.createdAt ?? "",
-    founders: story ? story.founders : (demo?.founders ?? []).map(toFounder),
-    story,
+    id: startup.id,
+    slug: startup.slug,
+    name: startup.name,
+    category: startup.category,
+    stage: startup.stage,
+    city: startup.city ?? "",
+    country: startup.country,
+    countryFlag: getCountryFlag(startup.country),
+    tagline: startup.tagline,
+    description: startup.description,
+    problem: startup.problem,
+    solution: startup.solution,
+    coverImageUrl: startup.coverImageUrl ?? "",
+    createdAt: startup.createdAt,
+    founders: startup.founders.map((founder, index) => ({
+      name: founder.name,
+      role: founder.role,
+      avatarUrl: founder.avatarUrl,
+      builderUsername: findFounderBuilder(startup, founder, index, builders)
+        ?.username,
+    })),
+    metrics: startup.metrics,
+    cheersCount: startup.cheersCount ?? 0,
+    needsRightNow: startup.needsRightNow ?? [],
+    audioUrl: startup.audioUrl,
+    spotifyEpisodeUrl: startup.spotifyEpisodeUrl,
   };
 }
 
 export function getRelatedStartups(
-  slug: string,
+  current: PublicStartup,
+  startups: PublicStartup[],
+  builders: Builder[] = [],
   limit = 3
 ): StartupProfile[] {
-  const seen = new Set<string>();
-  const profiles: StartupProfile[] = [];
-
-  for (const candidate of [...STORY_STARTUPS, ...DEMO_STARTUPS]) {
-    const candidateSlug = candidate.slug.toLowerCase();
-
-    if (candidateSlug === slug.toLowerCase()) continue;
-    if (seen.has(candidateSlug)) continue;
-
-    seen.add(candidateSlug);
-
-    const profile = getStartupProfile(candidate.slug);
-    if (!profile) continue;
-
-    profiles.push(profile);
-    if (profiles.length === limit) break;
-  }
-
-  return profiles;
+  return startups
+    .filter((startup) => startup.slug.toLowerCase() !== current.slug.toLowerCase())
+    .sort((a, b) => {
+      const aMatch = a.category === current.category ? 1 : 0;
+      const bMatch = b.category === current.category ? 1 : 0;
+      return bMatch - aMatch || a.name.localeCompare(b.name);
+    })
+    .slice(0, limit)
+    .map((startup) => toStartupProfile(startup, builders));
 }
 
-export function getFounderBuilder(name: string): Builder | null {
-  return (
-    DEMO_BUILDERS.find(
-      (builder) => builder.displayName.toLowerCase() === name.toLowerCase()
-    ) ?? null
-  );
+export function startupStats(startup: PublicStartup): {
+  label: string;
+  value: string;
+}[] {
+  return Object.entries(startup.metrics ?? {})
+    .filter(([, value]) => Boolean(value))
+    .map(([label, value]) => ({
+      label: label
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replace(/^./, (char) => char.toUpperCase()),
+      value: String(value),
+    }));
 }

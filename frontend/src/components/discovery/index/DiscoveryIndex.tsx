@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import type { Builder, FounderDrop, Story } from "@/types";
-import type { StoryStartup } from "@/data/startupsStoryData";
+import type { PublicStartup } from "@/lib/api/public";
 import {
   searchDiscovery,
   type DiscoveryState,
@@ -19,7 +19,7 @@ import FromTheLens from "@/components/discovery/sections/stories/FromTheLens";
 
 interface DiscoveryIndexProps {
   builders: Builder[];
-  startups: StoryStartup[];
+  startups: PublicStartup[];
   stories: Story[];
   drops: FounderDrop[];
   initialState: DiscoveryState;

@@ -36,15 +36,17 @@ export default function StartupHero({ profile }: StartupHeroProps) {
       <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-6">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(0,0,0,0.65)]">
-            <Image
-              src={profile.coverImageUrl}
-              alt=""
-              fill
-              priority
-              unoptimized
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+            {profile.coverImageUrl ? (
+              <Image
+                src={profile.coverImageUrl}
+                alt={profile.name}
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            ) : null}
 
             <span className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
               <span className="min-w-0 truncate rounded-full bg-[#BFE6FA] px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#12202F]">

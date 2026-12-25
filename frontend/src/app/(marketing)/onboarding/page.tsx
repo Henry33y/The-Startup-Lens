@@ -189,7 +189,7 @@ export default function OnboardingPage() {
                     required
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="e.g. Kwame Mensah"
+                    placeholder="Your full name"
                     className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
@@ -206,7 +206,7 @@ export default function OnboardingPage() {
                     required
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="kwame-mensah"
+                    placeholder="your-username"
                     className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
@@ -332,7 +332,7 @@ export default function OnboardingPage() {
                   type="text"
                   value={startupName}
                   onChange={(e) => setStartupName(e.target.value)}
-                  placeholder="e.g. KudoPOS (or leave blank if exploring)"
+                  placeholder="e.g. Your startup name (or leave blank if exploring)"
                   className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>

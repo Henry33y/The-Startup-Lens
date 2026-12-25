@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Play, Clock, ArrowUpRight, Sparkles } from "lucide-react";
-import { DEMO_FOUNDER_DROPS } from "@/data/demo/founder-drops";
-import { DEMO_BUILDERS } from "@/data/demo/builders";
 import {
+  fetchPublicBuilders,
   fetchPublicFounderDropBySlug,
   fetchPublicFounderDrops,
 } from "@/lib/api/public";
@@ -18,10 +17,7 @@ export async function generateMetadata({
   params,
 }: FounderDropPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const drop =
-    (await fetchPublicFounderDropBySlug(slug)) ||
-    DEMO_FOUNDER_DROPS.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
-    DEMO_FOUNDER_DROPS[0];
+  const drop = await fetchPublicFounderDropBySlug(slug);
 
   if (!drop) {
     return {
@@ -56,21 +52,16 @@ export async function generateMetadata({
 export default async function FounderDropDetailPage({ params }: FounderDropPageProps) {
   const { slug } = await params;
 
-  const [liveDrop, allDrops] = await Promise.all([
+  const [liveDrop, allDrops, builders] = await Promise.all([
     fetchPublicFounderDropBySlug(slug),
-    fetchPublicFounderDrops(DEMO_FOUNDER_DROPS),
+    fetchPublicFounderDrops(),
+    fetchPublicBuilders(),
   ]);
 
-  const drop =
-    liveDrop ||
-    allDrops.find((d) => d.slug.toLowerCase() === slug.toLowerCase()) ||
-    allDrops[0];
+  if (!liveDrop) notFound();
 
-  if (!drop) {
-    notFound();
-  }
-
-  const matchedBuilder = DEMO_BUILDERS.find(
+  const drop = liveDrop;
+  const matchedBuilder = builders.find(
     (b) => b.displayName.toLowerCase() === drop.founderName.toLowerCase()
   );
 
@@ -126,7 +117,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           <div className="flex items-center justify-between pt-6 border-t border-tsl-dark-grey">
             <div className="flex items-center space-x-4">
               <div className="relative h-12 w-12 overflow-hidden rounded-full border border-tsl-dark-grey">
-                <Image src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
+                <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
               </div>
               <div>
                 <div className="lens-serif text-xl text-tsl-white">{drop.founderName}</div>
@@ -149,7 +140,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
         </div>
 
         <div className="group relative h-96 w-full overflow-hidden rounded-[2rem] border border-white/10 bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(0,0,0,0.7)] sm:h-[480px]">
-          <Image
+          <Image unoptimized
             src={drop.videoThumbnailUrl}
             alt={drop.title}
             fill

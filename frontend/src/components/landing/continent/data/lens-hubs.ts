@@ -5,15 +5,6 @@ export interface LensHub {
   slug: string;
 }
 
-export const LENS_HUBS: LensHub[] = [
-  { city: "Lagos", country: "NG", builders: 318, slug: "lagos" },
-  { city: "Nairobi", country: "KE", builders: 187, slug: "nairobi" },
-  { city: "Cape Town", country: "ZA", builders: 231, slug: "cape-town" },
-  { city: "Accra", country: "GH", builders: 124, slug: "accra" },
-  { city: "Kigali", country: "RW", builders: 96, slug: "kigali" },
-  { city: "Dakar", country: "SN", builders: 74, slug: "dakar" },
-  { city: "Cairo", country: "EG", builders: 143, slug: "cairo" },
-  { city: "Kampala", country: "UG", builders: 68, slug: "kampala" },
-];
-
-export const LENS_HUB_STEP_DEGREES = 360 / LENS_HUBS.length;
+export function getHubStepDegrees(hubCount: number): number {
+  return hubCount > 0 ? 360 / hubCount : 0;
+}
