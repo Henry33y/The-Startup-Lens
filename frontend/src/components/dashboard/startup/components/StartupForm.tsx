@@ -61,7 +61,7 @@ const StartupForm = ({
       className="max-w-4xl space-y-6 rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-6 sm:p-8 lg:p-10"
     >
       <div className="border-b border-tsl-surface-border pb-5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+        <p className="text-xs font-semibold tracking-[-0.01em] text-tsl-blue">
           Venture intake
         </p>
         <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">

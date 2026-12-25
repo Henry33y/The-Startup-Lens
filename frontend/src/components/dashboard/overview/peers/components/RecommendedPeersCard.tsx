@@ -29,7 +29,7 @@ const RecommendedPeersCard = ({
     <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
       <div className="flex flex-col gap-3 border-b border-tsl-surface-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[-0.01em] text-tsl-blue">
             <Users className="h-3.5 w-3.5" />
             Recommended peers
           </p>
@@ -37,7 +37,7 @@ const RecommendedPeersCard = ({
             Builders matching your looking-for tags
           </h2>
         </div>
-        <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+        <p className="text-xs tracking-[-0.01em] text-tsl-grey">
           {matches.length} {matches.length === 1 ? "match" : "matches"}
         </p>
       </div>
@@ -78,11 +78,11 @@ const RecommendedPeersCard = ({
                     <div className="min-w-0">
                       <Link
                         href={`/builders/${builder.username}`}
-                        className="block truncate font-display text-sm font-bold uppercase tracking-tight text-tsl-white transition-colors hover:text-tsl-blue"
+                        className="block truncate font-display text-sm font-bold tracking-tight text-tsl-white transition-colors hover:text-tsl-blue"
                       >
                         {builder.displayName}
                       </Link>
-                      <p className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-tsl-grey">
+                      <p className="truncate font-sans text-xs tracking-[-0.01em] text-tsl-grey">
                         {builder.startupName} &middot;{" "}
                         {builder.city || builder.country}
                       </p>
@@ -95,7 +95,7 @@ const RecommendedPeersCard = ({
                       .map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-tsl-surface-border bg-tsl-surface-elevated px-2.5 py-1 text-[9px] uppercase tracking-[0.12em] text-tsl-blue"
+                          className="rounded-full border border-tsl-surface-border bg-tsl-surface-elevated px-2.5 py-1 text-xs tracking-[-0.01em] text-tsl-blue"
                         >
                           {tag}
                         </span>
@@ -106,7 +106,7 @@ const RecommendedPeersCard = ({
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-tsl-surface-border pt-3">
                   <Link
                     href={`/builders/${builder.username}`}
-                    className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.16em] text-tsl-grey transition-colors hover:text-tsl-blue"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-xs font-medium tracking-[-0.01em] text-tsl-grey transition-colors hover:text-tsl-blue"
                   >
                     <span>View</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -117,7 +117,7 @@ const RecommendedPeersCard = ({
                     disabled={requested}
                     onClick={() => onConnect(builder.username, builder.displayName)}
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] transition-colors",
+                      "inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 py-2 text-xs font-bold tracking-[-0.01em] transition-colors",
                       requested
                         ? "bg-tsl-surface-elevated text-tsl-grey"
                         : "bg-tsl-blue text-white hover:opacity-90"

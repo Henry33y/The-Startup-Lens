@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const REVEAL_DISTANCE = 28;
 const REVEAL_DURATION_SECONDS = 0.75;
@@ -13,10 +13,11 @@ interface RevealProps {
 }
 
 export default function Reveal({ children, delay = 0, className }: RevealProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: REVEAL_DISTANCE }}
+      initial={reduceMotion ? false : { opacity: 0, y: REVEAL_DISTANCE }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: VIEWPORT_MARGIN }}
       transition={{

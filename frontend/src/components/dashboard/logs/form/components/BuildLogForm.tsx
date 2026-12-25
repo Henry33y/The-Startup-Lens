@@ -42,7 +42,7 @@ const BuildLogForm = ({
       className="space-y-5 rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-6 sm:p-8 lg:col-span-5"
     >
       <div className="border-b border-tsl-surface-border pb-5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+        <p className="text-xs font-semibold tracking-[-0.01em] text-tsl-blue">
           Build timeline
         </p>
         <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white">
@@ -59,7 +59,7 @@ const BuildLogForm = ({
               type="button"
               onClick={() => onTypeChange(item)}
               className={cn(
-                "rounded-full border py-2 text-[10px] uppercase tracking-[0.14em] transition-colors",
+                "min-h-11 rounded-full border px-3 py-2 text-xs font-medium tracking-[-0.01em] transition-colors",
                 type === item
                   ? "border-tsl-blue bg-tsl-blue font-bold text-white"
                   : "border-tsl-surface-border bg-tsl-surface-elevated text-tsl-grey hover:border-tsl-blue"

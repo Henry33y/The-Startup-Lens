@@ -20,7 +20,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
       <Reveal>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+            <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Keep reading
             </p>
@@ -31,7 +31,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
 
           <Link
             href="/startups"
-            className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-tsl-blue transition-colors hover:text-tsl-white"
+            className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.01em] text-tsl-blue transition-colors hover:text-tsl-white"
           >
             Explore all startups
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -54,7 +54,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
             >
               <Link
                 href={`/startups/${startup.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:bg-tsl-surface hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-tsl-surface-elevated transition-colors duration-300 border border-tsl-surface-border/80 hover:border-tsl-blue/60 hover:shadow-[0_16px_40px_-18px_rgba(56,189,248,0.3)]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-tsl-surface">
                   {startup.coverImageUrl ? (
@@ -67,11 +67,11 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
                       className="object-cover"
                     />
                   ) : null}
-                  <span className="absolute left-4 top-4 bg-tsl-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.18em] text-tsl-black">
+                  <span className="absolute left-4 top-4 rounded-full bg-[#BFE6FA] px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-[#12202F]">
                     {startup.category}
                   </span>
                   <span
-                    className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.16em] ${tone.chip}`}
+                    className={`absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium tracking-[0.01em] ${tone.chip}`}
                   >
                     <span className={`h-1 w-1 rounded-full ${tone.dot}`} />
                     {startup.stage}
@@ -80,7 +80,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
+                    <h3 className="font-display text-xl font-bold leading-[1.05] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
                       {startup.name}
                     </h3>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-tsl-white transition-colors duration-300 group-hover:bg-tsl-blue group-hover:text-tsl-black">
@@ -92,7 +92,7 @@ export default function RelatedStartups({ startups }: RelatedStartupsProps) {
                     {startup.tagline}
                   </p>
 
-                  <p className="mt-auto pt-4 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+                  <p className="mt-auto pt-4 text-[10px] tracking-[0.01em] text-tsl-grey">
                     {startup.city ? `${startup.city}, ` : ""}
                     {startup.country}
                   </p>

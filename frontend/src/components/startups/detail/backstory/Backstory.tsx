@@ -9,7 +9,7 @@ export default function Backstory({ title, paragraphs }: BackstoryProps) {
   return (
     <Reveal>
       <section className="border-t border-tsl-dark-grey/60 pt-12">
-        <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+        <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
           <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           Why they started
         </p>

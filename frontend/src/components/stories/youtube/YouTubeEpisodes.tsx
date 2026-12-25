@@ -60,7 +60,7 @@ export default function YouTubeEpisodes({ episodes }: YouTubeEpisodesProps) {
               href={YOUTUBE_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-tsl-black transition-opacity hover:opacity-90"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
               <span>Watch Channel</span>
@@ -71,7 +71,7 @@ export default function YouTubeEpisodes({ episodes }: YouTubeEpisodesProps) {
             {episodes.map((ep) => (
               <div
                 key={ep.id}
-                className="group flex flex-col overflow-hidden rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg"
+                className="group flex flex-col overflow-hidden rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(0,212,255,0.35)]"
               >
                 <button
                   type="button"
@@ -81,14 +81,14 @@ export default function YouTubeEpisodes({ episodes }: YouTubeEpisodesProps) {
                 >
                   <Image
                     src={ep.thumbnailUrl}
-                    alt={ep.title}
+                    alt=""
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors group-hover:bg-black/40">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-tsl-blue text-white shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-tsl-blue text-tsl-black shadow-lg transition-transform duration-300 group-hover:scale-110">
                       <Play className="h-5 w-5 fill-current pl-0.5" />
                     </span>
                   </span>

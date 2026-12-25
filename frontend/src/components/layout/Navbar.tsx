@@ -93,6 +93,17 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setCommunityOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         dropdownRef.current &&
@@ -117,17 +128,21 @@ export default function Navbar() {
 
   return (
     <header
-      className={cn(
-        "lens-chrome-dark fixed top-0 left-0 right-0 z-50 flex items-center transition-all duration-300",
-        isScrolled
-          ? "h-[68px] border-b border-tsl-dark-grey/70 bg-tsl-black/95 backdrop-blur-md sm:h-[72px]"
-          : "h-[80px] bg-tsl-black/75 backdrop-blur-md sm:h-[88px]"
-      )}
+      className="lens-chrome-dark fixed left-0 right-0 top-3 z-50 flex h-[68px] items-center px-3 transition-all duration-300 sm:top-4 sm:h-[72px] sm:px-5"
     >
-      <nav className="w-full max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 flex items-center justify-between">
+      <nav
+        className={cn(
+          "mx-auto flex h-full w-full max-w-[1240px] items-center justify-between rounded-full border border-white/10 bg-[#0A0F18]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-7 xl:px-8",
+          isScrolled
+            ? "shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)]"
+            : "shadow-[0_20px_45px_-24px_rgba(0,0,0,0.75)]"
+        )}
+      >
         <Logo variant="light" size="header" />
 
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
+        <div
+          className="hidden items-center gap-1 lg:flex xl:gap-2"
+        >
           {NAV_LINKS.map((link) => {
             const isActive = isRouteActive(pathname, link.href);
             return (
@@ -136,10 +151,10 @@ export default function Navbar() {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "text-xs lg:text-sm font-sans tracking-wider uppercase transition-all duration-200 relative py-1.5 px-2.5 rounded-full",
+                  "relative inline-flex min-h-11 items-center rounded-full px-2.5 py-1.5 font-sans text-sm font-medium tracking-[-0.01em] transition-all duration-200 xl:px-3",
                   isActive
-                    ? "bg-tsl-blue/15 text-tsl-blue font-bold border border-tsl-blue/40"
-                    : "text-tsl-white-soft/80 font-medium hover:text-tsl-white"
+                    ? "border border-sky-300/30 bg-sky-300/15 font-semibold text-sky-200"
+                    : "text-white/75 hover:bg-white/[0.06] hover:text-white"
                 )}
               >
                 {link.name}
@@ -157,11 +172,12 @@ export default function Navbar() {
               type="button"
               onClick={() => setCommunityOpen((prev) => !prev)}
               aria-expanded={communityOpen}
+              aria-haspopup="true"
               className={cn(
-                "inline-flex items-center gap-1 text-xs lg:text-sm font-sans tracking-wider uppercase transition-all duration-200 py-1.5 px-2.5 rounded-full",
+                "inline-flex min-h-11 items-center gap-1 rounded-full px-2.5 py-1.5 font-sans text-sm font-medium tracking-[-0.01em] transition-all duration-200 xl:px-3",
                 isCommunityActive
-                  ? "bg-tsl-blue/15 text-tsl-blue font-bold border border-tsl-blue/40"
-                  : "text-tsl-white-soft/80 font-medium hover:text-tsl-white"
+                  ? "border border-sky-300/30 bg-sky-300/15 font-semibold text-sky-200"
+                  : "text-white/75 hover:bg-white/[0.06] hover:text-white"
               )}
             >
               <span>Community</span>
@@ -175,13 +191,15 @@ export default function Navbar() {
 
             {communityOpen && (
               <div className="absolute left-0 top-full pt-2 w-64">
-                <div className="rounded-2xl border border-tsl-dark-grey bg-tsl-surface p-2 shadow-2xl">
+                <div
+                  className="rounded-3xl border border-white/10 bg-[#101D2E]/98 p-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+                >
                   {COMMUNITY_LINKS.map((item) => {
                     const active =
                       !item.external &&
                       isRouteActive(pathname, item.href.split("#")[0]);
                     const itemClass = cn(
-                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors",
+                      "flex min-h-11 items-center justify-between rounded-2xl px-3.5 py-2.5 transition-colors",
                       active
                         ? "bg-tsl-blue/15 text-tsl-blue"
                         : "text-tsl-white hover:bg-tsl-surface-elevated"
@@ -189,7 +207,7 @@ export default function Navbar() {
                     const content = (
                       <>
                         <div>
-                          <div className="text-xs font-display font-bold uppercase tracking-wider">
+                          <div className="font-sans text-sm font-semibold tracking-[-0.01em]">
                             {item.name}
                           </div>
                           <div className="text-[11px] text-tsl-grey font-sans">
@@ -232,50 +250,53 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden items-center gap-2 lg:flex xl:gap-3">
           {!viewerLoaded ? (
             <div
               aria-hidden="true"
-              className="h-9 w-48 animate-pulse rounded-full bg-tsl-surface-elevated"
+              className="h-11 w-48 animate-pulse rounded-full bg-white/[0.08]"
             />
           ) : viewer ? (
             <>
               <Link
                 href={profileHref}
-                className="group relative px-2.5 py-1 text-xs font-sans font-medium uppercase tracking-wider text-tsl-grey hover:text-tsl-white transition-colors duration-300 inline-flex items-center"
+                aria-current={
+                  isRouteActive(pathname, profileHref) ? "page" : undefined
+                }
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-sans text-sm font-medium tracking-[-0.01em] transition-colors duration-300 xl:px-3",
+                  isRouteActive(pathname, profileHref)
+                    ? "border border-sky-300/30 bg-sky-300/15 font-semibold text-sky-200"
+                    : "text-white/70 hover:bg-white/[0.06] hover:text-white"
+                )}
               >
-                <span>My Profile</span>
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-tsl-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+                My Profile
               </Link>
               <Link
                 href="/dashboard"
-                className="group relative inline-flex items-center justify-center btn-nav text-xs font-display font-bold uppercase tracking-widest text-tsl-black bg-tsl-white rounded-none overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.45)]"
+                aria-current={
+                  isRouteActive(pathname, "/dashboard") ? "page" : undefined
+                }
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
               >
-                <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
-                <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-tsl-black pointer-events-none">
-                  <LayoutDashboard className="w-3.5 h-3.5" />
-                  <span>DASHBOARD</span>
-                </span>
+                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                Dashboard
               </Link>
             </>
           ) : (
             <>
               <Link
                 href="/login"
-                className="group relative px-2.5 py-1 text-xs font-sans font-medium uppercase tracking-wider text-tsl-grey hover:text-tsl-white transition-colors duration-300 inline-flex items-center"
+                className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-sans text-sm font-medium tracking-[-0.01em] text-white/70 transition-colors duration-300 hover:bg-white/[0.06] hover:text-white"
               >
-                <span>Sign In</span>
-                <span className="absolute bottom-0 left-0 w-full h-[2px] bg-tsl-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+                Sign In
               </Link>
               <Link
                 href="/signup"
-                className="group relative inline-flex items-center justify-center btn-nav text-xs font-display font-bold uppercase tracking-widest text-tsl-black bg-tsl-white rounded-none overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,212,255,0.45)]"
+                className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
               >
-                <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
-                <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-tsl-black pointer-events-none">
-                  <span>JOIN THE LENS</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                Join the Lens
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
             </>
           )}
@@ -284,8 +305,10 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-tsl-white hover:text-tsl-blue focus:outline-none rounded-none"
-          aria-label="Toggle menu"
+          className={cn(
+            "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white hover:border-sky-300/40 hover:text-sky-200 lg:hidden"
+          )}
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
@@ -293,7 +316,9 @@ export default function Navbar() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[68px] bg-tsl-black/98 backdrop-blur-xl z-40 flex flex-col justify-between overflow-y-auto px-6 py-8 border-t border-tsl-dark-grey transition-all duration-300">
+        <div
+          className="fixed inset-x-3 bottom-3 top-[92px] z-40 flex flex-col justify-between overflow-y-auto rounded-[2rem] border border-white/10 bg-[#0A0F18]/[0.98] px-6 py-8 shadow-[0_28px_60px_-28px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-300 sm:inset-x-5 sm:top-[96px] lg:hidden"
+        >
           <div className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => {
               const isActive = isRouteActive(pathname, link.href);
@@ -303,8 +328,8 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "font-display text-2xl font-bold uppercase tracking-tight transition-colors py-2 border-b border-tsl-dark-grey/30 flex items-center justify-between",
-                    isActive ? "text-tsl-blue" : "text-tsl-white hover:text-tsl-blue"
+                    "flex min-h-11 items-center justify-between border-b border-white/[0.08] py-2 font-sans text-2xl font-semibold tracking-[-0.03em] transition-colors",
+                    isActive ? "text-sky-200" : "text-white hover:text-sky-200"
                   )}
                 >
                   <span>{link.name}</span>
@@ -314,7 +339,7 @@ export default function Navbar() {
             })}
 
             <div className="pt-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tsl-grey mb-3">
+              <p className="mb-3 font-sans text-sm font-semibold text-white/60">
                 Community &amp; Team
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -326,7 +351,7 @@ export default function Navbar() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                      className="flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.06] px-4 py-2.5 font-sans text-sm font-semibold text-white hover:border-sky-300/40 hover:text-sky-200"
                     >
                       {item.name}
                     </a>
@@ -335,7 +360,7 @@ export default function Navbar() {
                       key={item.name}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="rounded-xl border border-tsl-dark-grey/60 bg-tsl-surface px-3.5 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-tsl-white hover:border-tsl-blue hover:text-tsl-blue"
+                      className="flex min-h-11 items-center rounded-full border border-white/10 bg-white/[0.06] px-4 py-2.5 font-sans text-sm font-semibold text-white hover:border-sky-300/40 hover:text-sky-200"
                     >
                       {item.name}
                     </Link>
@@ -345,31 +370,28 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 pt-6 border-t border-tsl-dark-grey/60">
+          <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-6">
             {!viewerLoaded ? (
               <div
                 aria-hidden="true"
-                className="h-12 w-full animate-pulse rounded-full bg-tsl-surface-elevated"
+                className="h-12 w-full animate-pulse rounded-full bg-white/[0.08]"
               />
             ) : viewer ? (
               <>
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group relative w-full inline-flex items-center justify-center gap-2 py-4 text-center text-xs font-display font-bold uppercase tracking-widest text-tsl-black bg-tsl-white overflow-hidden transition-all duration-300"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
                 >
-                  <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
-                  <span className="relative z-10 flex items-center gap-2 group-hover:text-tsl-black">
-                    <LayoutDashboard className="h-3.5 w-3.5" />
-                    Dashboard
-                  </span>
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  Dashboard
                 </Link>
                 <Link
                   href={profileHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group relative w-full inline-flex items-center justify-center py-3.5 text-center text-xs font-sans font-medium uppercase tracking-wider text-tsl-white-soft/80 bg-tsl-surface/80 border border-tsl-dark-grey hover:border-tsl-white overflow-hidden transition-all duration-300"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-sans text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
                 >
-                  <span className="relative z-10">My Profile</span>
+                  My Profile
                 </Link>
               </>
             ) : (
@@ -377,17 +399,16 @@ export default function Navbar() {
                 <Link
                   href="/signup"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group relative w-full inline-flex items-center justify-center py-4 text-center text-xs font-display font-bold uppercase tracking-widest text-tsl-black bg-tsl-white overflow-hidden transition-all duration-300"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
                 >
-                  <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
-                  <span className="relative z-10 group-hover:text-tsl-black">JOIN THE LENS</span>
+                  Join the Lens
                 </Link>
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group relative w-full inline-flex items-center justify-center py-3.5 text-center text-xs font-sans font-medium uppercase tracking-wider text-tsl-white-soft/80 bg-tsl-surface/80 border border-tsl-dark-grey hover:border-tsl-white overflow-hidden transition-all duration-300"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-sans text-sm font-medium text-white/80 transition-colors duration-300 hover:border-white/40 hover:text-white"
                 >
-                  <span className="relative z-10">Already Building? Sign In</span>
+                  Already building? Sign in
                 </Link>
               </>
             )}

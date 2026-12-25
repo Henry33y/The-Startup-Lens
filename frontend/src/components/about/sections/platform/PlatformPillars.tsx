@@ -73,7 +73,7 @@ export default function PlatformPillars() {
                     <Icon className="h-4 w-4" />
                   </span>
 
-                  <h3 className="mt-6 font-display text-lg font-bold uppercase leading-[1.05] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
+                  <h3 className="mt-6 font-display text-lg font-bold leading-[1.05] tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
                     {pillar.name}
                   </h3>
 

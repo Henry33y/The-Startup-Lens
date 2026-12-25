@@ -58,7 +58,7 @@ const SignOutDialog = ({
           }}
         >
           <motion.div
-            className="w-full max-w-md rounded-[24px] border border-tsl-surface-border bg-tsl-surface p-6 shadow-2xl"
+            className="w-full max-w-md rounded-[2rem] border border-tsl-surface-border bg-tsl-surface p-6 shadow-2xl"
             initial={{ opacity: 0, y: PANEL_OFFSET_PX, scale: PANEL_START_SCALE }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: PANEL_OFFSET_PX, scale: PANEL_START_SCALE }}
@@ -73,7 +73,7 @@ const SignOutDialog = ({
             </div>
             <h2
               id="sign-out-dialog-title"
-              className="mt-4 font-display text-xl font-bold uppercase tracking-tight text-tsl-white"
+              className="mt-4 font-display text-xl font-bold tracking-tight text-tsl-white"
             >
               Sign out?
             </h2>
@@ -89,7 +89,7 @@ const SignOutDialog = ({
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="inline-flex items-center justify-center rounded-full border border-tsl-surface-border px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-tsl-surface-border px-5 py-2.5 font-sans text-sm font-medium tracking-[-0.01em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -97,7 +97,7 @@ const SignOutDialog = ({
                 type="button"
                 onClick={onConfirm}
                 disabled={busy}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-white transition-colors hover:bg-red-700 disabled:opacity-60"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-2.5 font-sans text-sm font-medium tracking-[-0.01em] text-white transition-colors hover:bg-red-700 disabled:opacity-60"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

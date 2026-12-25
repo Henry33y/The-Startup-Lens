@@ -18,7 +18,7 @@ const QUICK_ACTIONS = [
 const QuickActionsCard = ({ onSelectTab }: QuickActionsCardProps) => {
   return (
     <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
-      <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+      <p className="flex items-center gap-2 text-xs font-semibold tracking-[-0.01em] text-tsl-blue">
         <Rocket className="h-3.5 w-3.5" />
         Quick actions
       </p>
@@ -31,7 +31,7 @@ const QuickActionsCard = ({ onSelectTab }: QuickActionsCardProps) => {
               key={action.id}
               type="button"
               onClick={() => onSelectTab(action.id)}
-              className="flex w-full items-center justify-between gap-3 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
+              className="flex min-h-11 w-full items-center justify-between gap-3 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-3 text-left text-sm font-semibold tracking-[-0.01em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
             >
               <span className="flex items-center gap-2">
                 <ActionIcon className="h-3.5 w-3.5" />

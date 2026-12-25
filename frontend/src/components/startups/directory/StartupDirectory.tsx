@@ -78,7 +78,7 @@ export default function StartupDirectory({
         <div className="border-b border-tsl-dark-grey/60 pb-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+              <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
                 <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 Directory
               </p>
@@ -86,7 +86,7 @@ export default function StartupDirectory({
                 All startups &amp; stories
               </h2>
             </div>
-            <p className="rounded-full border border-tsl-surface-border bg-tsl-surface-elevated px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-blue">
+            <p className="rounded-full border border-tsl-surface-border bg-tsl-surface-elevated px-3.5 py-1.5 font-sans text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
               {filteredStartups.length}{" "}
               {filteredStartups.length === 1 ? "venture" : "ventures"}
             </p>
@@ -114,7 +114,7 @@ export default function StartupDirectory({
         {spotlight && (
           <Link
             href={`/startups/${spotlight.slug}`}
-            className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-xl lg:grid-cols-12"
+            className="group mt-10 grid overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_20px_50px_-20px_rgba(56,189,248,0.35)] lg:grid-cols-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-tsl-surface lg:col-span-5 lg:aspect-auto lg:min-h-[320px]">
               {spotlight.coverImageUrl ? (
@@ -128,17 +128,17 @@ export default function StartupDirectory({
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : null}
-              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+              <span className="absolute left-4 top-4 rounded-full bg-tsl-blue px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-black">
                 Spotlight &middot; {spotlight.category}
               </span>
             </div>
 
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7">
               <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
+                <span className="font-sans text-xs tracking-[0.01em] text-tsl-blue">
                   {spotlight.stage}
                 </span>
-                <h3 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-4xl">
+                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-tsl-white transition-colors group-hover:text-tsl-blue sm:text-4xl">
                   {spotlight.name}
                 </h3>
                 <p className="mt-3 font-inter text-base leading-relaxed text-tsl-white-soft">
@@ -150,7 +150,7 @@ export default function StartupDirectory({
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-tsl-grey">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-xs text-tsl-grey">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5 text-tsl-blue" />
                     {spotlight.city ? `${spotlight.city}, ` : ""}{spotlight.country}
@@ -161,7 +161,7 @@ export default function StartupDirectory({
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity group-hover:opacity-90">
+                <span className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity group-hover:opacity-90">
                   <span>Read the story</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -181,8 +181,8 @@ export default function StartupDirectory({
                 transition={{ duration: FILTER_TRANSITION_SECONDS, ease: EASE }}
                 className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
-                <p className="font-display text-xl font-bold uppercase text-tsl-white">
-                  No startups match those filters
+                <p className="font-display text-xl font-bold text-tsl-white">
+                  No startups match thoses
                 </p>
                 <p className="mt-2 font-inter text-sm text-tsl-grey">
                   Try another city, stage, or a broader search.
@@ -190,7 +190,7 @@ export default function StartupDirectory({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-6 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors hover:bg-tsl-white"
+                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-tsl-blue px-5 py-2.5 font-display text-[11px] font-bold tracking-[0.01em] text-tsl-black transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   Reset all filters
                 </button>

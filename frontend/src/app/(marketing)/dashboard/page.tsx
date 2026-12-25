@@ -272,18 +272,20 @@ const BuilderDashboardPage = () => {
   };
 
   return (
-    <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
-      <div className="mx-auto w-full max-w-container px-6 pb-10 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
-        <DashboardHeader profile={profile} onSignOutClick={handleSignOutClick} />
-        <DashboardStats
-          completionPct={completionPct}
-          logsCount={logs.length}
-          connectionsCount={connections.length}
-        />
+    <main className="lens-theme-dark min-h-screen pt-[92px] text-tsl-white sm:pt-[104px]">
+      <div className="px-3 sm:px-5">
+        <div className="lens-panel lens-panel-dark mx-auto w-full max-w-[1400px] px-6 pb-10 pt-10 sm:px-10 sm:pt-14 lg:px-16 xl:px-20">
+          <DashboardHeader profile={profile} onSignOutClick={handleSignOutClick} />
+          <DashboardStats
+            completionPct={completionPct}
+            logsCount={logs.length}
+            connectionsCount={connections.length}
+          />
+        </div>
       </div>
 
-      <section className="lens-section-light">
-        <div className="mx-auto w-full max-w-container px-6 pb-24 pt-12 sm:px-10 sm:pt-16 lg:px-16 xl:px-20">
+      <section className="lens-panel lens-panel-light">
+        <div className="mx-auto w-full max-w-[1400px] px-6 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-14 lg:px-16 xl:px-20">
           <DashboardTabs
             activeTab={activeTab}
             logCount={logs.length}
@@ -293,7 +295,7 @@ const BuilderDashboardPage = () => {
           {(statusNotice || errorNotice) && (
             <div className="mt-6 space-y-3">
               {statusNotice && (
-                <div className="flex items-center gap-2 rounded-2xl border border-tsl-blue/30 bg-tsl-blue/10 px-4 py-3 font-mono text-xs text-tsl-blue">
+                <div className="flex items-center gap-2 rounded-2xl border border-tsl-blue/30 bg-tsl-blue/10 px-4 py-3 font-sans text-sm font-medium text-tsl-blue">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>{statusNotice}</span>
                 </div>
@@ -302,7 +304,7 @@ const BuilderDashboardPage = () => {
               {errorNotice && (
                 <div
                   role="alert"
-                  className="rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-500"
+                  className="rounded-2xl border border-red-400/50 bg-red-500/10 px-4 py-3 font-sans text-sm font-medium text-red-700"
                 >
                   {errorNotice}
                 </div>

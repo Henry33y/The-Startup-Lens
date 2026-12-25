@@ -21,21 +21,21 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function StoriesMasthead() {
   return (
-    <section className="relative overflow-hidden border-b border-tsl-dark-grey/60 pb-16 pt-32 sm:pb-24 sm:pt-40">
+    <section className="lens-panel-light relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-tsl-grey">
+          <div className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The Journal
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-            <span>Vol. 01</span>
-            <span>{new Date().getFullYear()}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="lens-chip">Vol. 01</span>
+            <span className="lens-chip">{new Date().getFullYear()}</span>
           </div>
         </div>
 
         <motion.h1
-          className="mt-10 max-w-5xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.22] tracking-[-0.06em] text-tsl-white"
+          className="mt-10 max-w-5xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-tsl-white"
           initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
@@ -63,23 +63,20 @@ export default function StoriesMasthead() {
         </motion.p>
 
         <motion.div
-          className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey"
+          className="mt-10 flex flex-wrap items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, delay: DETAIL_DELAY_SECONDS }}
         >
-          {CATEGORY_WORDS.map((word, index) => (
-            <span key={word} className="flex items-center gap-3">
+          {CATEGORY_WORDS.map((word) => (
+            <span key={word} className="lens-chip">
               {word}
-              {index < CATEGORY_WORDS.length - 1 && (
-                <span className="text-tsl-grey/40">/</span>
-              )}
             </span>
           ))}
         </motion.div>
 
         <motion.div
-          className="relative mt-14 aspect-[16/9] overflow-hidden rounded-[28px] sm:aspect-[21/9]"
+          className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[2rem] shadow-[0_28px_60px_-30px_rgba(2,20,38,0.55)] sm:aspect-[21/9]"
           initial={{ opacity: 0, y: IMAGE_RISE_PX }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -95,9 +92,9 @@ export default function StoriesMasthead() {
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-center grayscale-[15%]"
+            className="object-cover object-center"
           />
-          <span className="absolute bottom-4 left-4 bg-tsl-black px-3 py-1.5 text-[9px] uppercase tracking-[0.18em] text-tsl-white-soft/70">
+          <span className="absolute bottom-4 left-4 inline-flex min-h-8 items-center rounded-full bg-[#0A0F18]/85 px-4 py-1.5 font-sans text-xs font-medium text-white backdrop-blur">
             Field notes from the continent
           </span>
         </motion.div>

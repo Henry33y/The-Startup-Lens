@@ -34,27 +34,27 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
   );
 
   return (
-    <section className="relative overflow-hidden border-b border-tsl-dark-grey/60 pb-16 pt-32 sm:pb-24 sm:pt-40">
+    <section className="lens-panel-light relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <motion.div
-              className="flex flex-wrap items-center justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.24em] text-tsl-grey"
+              className="flex flex-wrap items-center gap-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
             >
-              <span className="flex items-center gap-3">
+              <span className="lens-eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 On the radar
               </span>
-              <span>
-                {builders.length} profiles / updated continuously
+              <span className="lens-chip">
+                {builders.length} profiles · updated continuously
               </span>
             </motion.div>
 
             <motion.h1
-              className="mt-10 max-w-4xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.22] tracking-[-0.06em] text-tsl-white"
+              className="mt-10 max-w-4xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-tsl-white"
               initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
@@ -83,7 +83,7 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
             </motion.p>
 
             <motion.div
-              className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey"
+              className="mt-10 flex flex-wrap items-center gap-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{
@@ -91,12 +91,9 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
                 delay: DETAIL_DELAY_SECONDS,
               }}
             >
-              {hubs.map((hub, index) => (
-                <span key={hub} className="flex items-center gap-3">
+              {hubs.map((hub) => (
+                <span key={hub} className="lens-chip">
                   {hub}
-                  {index < hubs.length - 1 && (
-                    <span className="text-tsl-grey/40">/</span>
-                  )}
                 </span>
               ))}
             </motion.div>
@@ -112,7 +109,7 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
             >
               <Link
                 href="#directory"
-                className="group inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-tsl-blue transition-colors hover:text-tsl-white"
+                className="lens-btn lens-btn-primary group"
               >
                 Explore the directory
                 <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -121,7 +118,7 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
           </div>
 
           <motion.div
-            className="lg:col-span-5"
+            className="lens-chrome-dark rounded-[2rem] bg-[#0A0F18] p-5 shadow-[0_28px_60px_-30px_rgba(2,20,38,0.65)] sm:p-7 lg:col-span-5"
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{

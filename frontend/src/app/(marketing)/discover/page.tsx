@@ -68,17 +68,17 @@ export default function ServicesPage() {
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       {/* Dark Masthead */}
-      <section className="relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
+      <section className="lens-panel-light relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-tsl-blue">
+              <span className="lens-eyebrow">
                 <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 TSL Studio &amp; Services
-              </div>
+              </span>
               <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">
                 Stories that build{" "}
-                <span className="text-tsl-blue">visibility and trust.</span>
+                <span className="lens-serif lens-highlight">visibility and trust.</span>
               </h1>
               <p className="mt-6 max-w-2xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
                 The Startup Lens helps businesses, organisations, and innovators
@@ -88,14 +88,14 @@ export default function ServicesPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <span>Start a project</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/stories"
-                  className="inline-flex items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                 >
                   <span>See our editorial work</span>
                 </Link>
@@ -109,10 +109,10 @@ export default function ServicesPage() {
                 { label: "Boundary", value: "Editorial-safe" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-tsl-grey">
+                  <p className="font-sans text-[10px] tracking-[0.01em] text-tsl-grey">
                     {stat.label}
                   </p>
-                  <p className="mt-1 font-display text-lg font-bold uppercase text-tsl-white">
+                  <p className="mt-1 break-words font-display text-base font-bold leading-tight text-tsl-white sm:text-lg">
                     {stat.value}
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export default function ServicesPage() {
       <section className="border-t border-tsl-dark-grey/60 py-20 sm:py-24">
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-tsl-blue">
+            <p className="lens-eyebrow">
               How We Work
             </p>
             <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
@@ -145,10 +145,10 @@ export default function ServicesPage() {
                 key={item.step}
                 className="rounded-2xl border border-tsl-dark-grey bg-tsl-surface p-7"
               >
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-tsl-blue">
+                <span className="font-sans text-xs font-bold tracking-[0.01em] text-tsl-blue">
                   Step {item.step}
                 </span>
-                <h3 className="mt-3 font-display text-xl font-bold uppercase text-tsl-white">
+                <h3 className="mt-3 font-display text-xl font-bold text-tsl-white">
                   {item.title}
                 </h3>
                 <p className="mt-2 font-inter text-sm leading-relaxed text-tsl-white-soft/80">
@@ -164,7 +164,7 @@ export default function ServicesPage() {
       <section className="lens-section-blue py-20 sm:py-24">
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-tsl-grey">
+            <p className="lens-eyebrow">
               Editorial Integrity
             </p>
             <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
@@ -174,10 +174,10 @@ export default function ServicesPage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-widest text-tsl-grey">
-                01 // Editorial Platform
+              <p className="lens-eyebrow">
+                01 · Editorial platform
               </p>
-              <h3 className="mt-3 font-display text-xl font-bold uppercase text-tsl-white">
+              <h3 className="mt-3 font-display text-xl font-bold text-tsl-white">
                 The Startup Lens Media
               </h3>
               <p className="mt-3 font-inter text-sm leading-relaxed text-tsl-white-soft">
@@ -187,10 +187,10 @@ export default function ServicesPage() {
             </div>
 
             <div className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-widest text-tsl-grey">
-                02 // Commercial Studio
+              <p className="lens-eyebrow">
+                02 · Commercial studio
               </p>
-              <h3 className="mt-3 font-display text-xl font-bold uppercase text-tsl-white">
+              <h3 className="mt-3 font-display text-xl font-bold text-tsl-white">
                 Creative &amp; Media Partner
               </h3>
               <p className="mt-3 font-inter text-sm leading-relaxed text-tsl-white-soft">
@@ -208,7 +208,7 @@ export default function ServicesPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-tsl-blue">
+              <p className="lens-eyebrow">
                 Who we work with
               </p>
               <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
@@ -217,7 +217,7 @@ export default function ServicesPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               <span>Book a discovery call</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -228,9 +228,9 @@ export default function ServicesPage() {
             {CLIENT_TYPES.map((client) => (
               <div
                 key={client.who}
-                className="rounded-2xl border border-tsl-surface-border bg-tsl-surface-elevated p-5 transition-all hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-md"
+                className="rounded-2xl border border-tsl-surface-border bg-tsl-surface-elevated p-5 transition-all hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(56,189,248,0.3)]"
               >
-                <h3 className="font-display text-sm font-bold uppercase tracking-tight text-tsl-white">
+                <h3 className="font-display text-sm font-bold tracking-tight text-tsl-white">
                   {client.who}
                 </h3>
                 <p className="mt-2 font-inter text-xs leading-relaxed text-tsl-grey">

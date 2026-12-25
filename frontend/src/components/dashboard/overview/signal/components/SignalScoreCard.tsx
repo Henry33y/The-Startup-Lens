@@ -24,7 +24,7 @@ const SignalScoreCard = ({ completionPct, checks }: SignalScoreCardProps) => {
     <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-[-0.01em] text-tsl-blue">
             <Flame className="h-3.5 w-3.5" />
             Builder signal score
           </p>

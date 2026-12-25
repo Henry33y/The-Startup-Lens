@@ -50,11 +50,11 @@
   white-space: pre;
 }
 
-/* The lens headline matches HighlightText's rounded blue block, with a little
-   more padding so the sliding letters never touch the corners. */
+/* The lens headline matches the homepage hero: a soft blue highlighter
+   swatch behind Georgia italic, never a solid neon block. */
 .text-rotate-lens.text-rotate-highlight {
-  padding: 0.04em 0.16em 0.06em;
-  border-radius: 0.16em;
+  padding: 0.02em 0.14em 0.08em;
+  border-radius: 0.22em;
 }
 
 

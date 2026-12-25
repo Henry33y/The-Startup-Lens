@@ -47,7 +47,7 @@ export default function LensesSection({
                 <>
                   One builder.
                   <br />
-                  <span className="text-tsl-grey">Three ways to see them.</span>
+                  <span className="lens-serif lens-highlight text-sky-100">Three ways to see them.</span>
                 </>
               }
               description="Stories, build logs, and raw founder audio in one place."
@@ -68,7 +68,6 @@ export default function LensesSection({
                     duration: TAB_TRANSITION_SECONDS,
                     ease: "easeOut",
                   }}
-                  role="tabpanel"
                   aria-label={activeConfig.label}
                 >
                   {activeView === "story" && <StoryPanel story={story} />}

@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Start the backend API on `http://localhost:4000` for auth, dashboard, onboarding, startup actions, and intake forms. Public pages fall back to demo data when the API is unavailable.
+Open [http://localhost:3000](http://localhost:3000). Start the backend API on `http://localhost:4000` for auth, dashboard, onboarding, startup actions, and intake forms. Public pages render live API content only and show empty states when the API returns no records or is unavailable.
 
 ### Scripts
 

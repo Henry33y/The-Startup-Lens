@@ -13,7 +13,7 @@ const BuildLogList = ({ logs }: BuildLogListProps) => {
     <div className="space-y-4 lg:col-span-7">
       {logs.length === 0 && (
         <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-10 text-center">
-          <p className="font-display text-lg font-bold uppercase text-tsl-white">
+          <p className="font-display text-lg font-bold text-tsl-white">
             No build logs yet
           </p>
           <p className="mt-2 font-inter text-sm text-tsl-grey">
@@ -29,14 +29,14 @@ const BuildLogList = ({ logs }: BuildLogListProps) => {
           className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-6 sm:p-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-full border border-tsl-blue/30 bg-tsl-blue/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-tsl-blue">
+            <span className="rounded-full border border-tsl-blue/30 bg-tsl-blue/10 px-3 py-1 text-xs font-bold tracking-[-0.01em] text-tsl-blue">
               {entry.type}
             </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+            <span className="font-sans text-xs tracking-[-0.01em] text-tsl-grey">
               {entry.date}
             </span>
           </div>
-          <h3 className="mt-4 font-display text-lg font-bold uppercase leading-tight tracking-tight text-tsl-white">
+          <h3 className="mt-4 font-display text-lg font-bold leading-tight tracking-tight text-tsl-white">
             {entry.title}
           </h3>
           <p className="mt-2 font-inter text-sm leading-relaxed text-tsl-white-soft">
