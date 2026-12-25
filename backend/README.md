@@ -60,6 +60,17 @@ Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and c
 
 For a deployed frontend and API on different origins, set `CORS_ORIGIN` to the exact frontend origin, `COOKIE_SECURE=true`, and `COOKIE_SAMESITE=none` so the browser accepts the cross-site session cookie. Same-site deployments can keep `COOKIE_SAMESITE=lax`.
 
+## Deploying the backend
+
+The repository root contains a `render.yaml` Blueprint for the Express API. It creates a Render web service from `backend/`, runs the idempotent migrations before startup, and health-checks `/api/health`.
+
+Before deploying, create a production Postgres database (for example Neon, Supabase, or Render Postgres) and copy its connection string. In Render, create a Blueprint from this repository and provide:
+
+- `DATABASE_URL`: the production Postgres connection string
+- `GOOGLE_CLIENT_ID`: the same Google OAuth web client ID used by the frontend
+
+The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
+
 ## API
 
 All routes are mounted under `/api`. `GET /api/health` is public and returns `HEALTH_OK`.

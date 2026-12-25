@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: the-startup-lens-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://the-startup-lens.vercel.app
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: JWT_SECRET
+        generateValue: true
+      # Paste the production Postgres connection string in Render.
+      - key: DATABASE_URL
+        sync: false
+      # Paste the same Google OAuth web client ID used by the frontend.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
