@@ -9,7 +9,7 @@ import { CheckCircle2 } from "lucide-react";
 
 const FOOTER_COLUMNS = [
   {
-    title: "EXPLORE",
+    title: "Explore",
     links: [
       { name: "Editorial Stories", href: "/stories" },
       { name: "Builders On Radar", href: "/builders" },
@@ -19,7 +19,7 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "PLATFORM",
+    title: "Platform",
     links: [
       { name: "About The Lens", href: "/about" },
       { name: "Submit Startup", href: "/submit" },
@@ -29,7 +29,7 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "BUILDERS",
+    title: "Builders",
     links: [
       { name: "Create Profile", href: "/signup" },
       { name: "Document Journey", href: "/signup" },
@@ -70,22 +70,22 @@ export default function Footer() {
   };
 
   return (
-    <footer className="lens-chrome-dark border-t border-tsl-dark-grey/60 bg-tsl-black pb-12 pt-16 text-tsl-white transition-colors">
-      <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20">
-        <div className="pb-12 mb-12 border-b border-tsl-dark-grey/50 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <footer className="lens-chrome-dark relative px-3 pb-3 text-tsl-white sm:px-5 sm:pb-5">
+      <div className="mx-auto w-full max-w-[1400px] rounded-[2rem] border border-white/10 bg-[radial-gradient(900px_460px_at_88%_-160px,rgba(56,150,220,0.18),transparent_65%),linear-gradient(160deg,#101D2E_0%,#0C1522_58%,#0A111D_100%)] px-6 pb-10 pt-12 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] sm:px-10 sm:pt-14 lg:px-16 xl:px-20">
+        <div className="mb-12 flex flex-col justify-between gap-8 border-b border-white/[0.08] pb-12 lg:flex-row lg:items-center">
           <div className="space-y-1 max-w-md">
-            <div className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-tsl-white">
-              DON&apos;T MISS THE SIGNAL.
+            <div className="font-sans text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+              Don&apos;t miss the <span className="lens-serif lens-highlight">signal.</span>
             </div>
-            <p className="text-sm text-tsl-grey font-sans">
+            <p className="font-sans text-base text-white/70">
               Stories, builders and startups worth watching.
             </p>
           </div>
 
           {subscribed ? (
-            <div className="flex items-center space-x-2 text-tsl-blue font-mono text-xs uppercase tracking-wider py-3">
-              <CheckCircle2 className="w-4 h-4 text-tsl-blue" />
-              <span>YOU&apos;RE ON THE LENS SIGNAL LIST. WELCOME.</span>
+            <div className="flex min-h-11 items-center gap-2 rounded-full border border-sky-300/30 bg-sky-300/10 px-5 py-3 font-sans text-sm font-medium text-sky-200">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>You&apos;re on the Lens signal list. Welcome.</span>
             </div>
           ) : (
             <form
@@ -104,14 +104,14 @@ export default function Footer() {
                   placeholder="Email address"
                   required
                   disabled={submitting}
-                  className="bg-tsl-surface border border-tsl-dark-grey px-4 py-3 text-xs sm:text-sm text-tsl-white placeholder:text-tsl-grey/70 focus:outline-none focus:border-tsl-blue w-full sm:w-72 font-sans disabled:opacity-60"
+                  className="min-h-11 w-full rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 font-sans text-base text-white placeholder:text-white/45 focus:border-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-300/30 disabled:opacity-60 sm:w-72 sm:text-sm"
                 />
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-3 bg-tsl-blue text-tsl-black font-display font-bold text-xs uppercase tracking-widest hover:bg-tsl-white transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="min-h-11 rounded-full bg-[#BFE6FA] px-7 py-3 font-sans text-sm font-semibold text-[#12202F] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {submitting ? "SUBSCRIBING..." : "SUBSCRIBE"}
+                  {submitting ? "Subscribing..." : "Subscribe"}
                 </button>
               </div>
               {error && (
@@ -123,15 +123,15 @@ export default function Footer() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-tsl-dark-grey/40">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/[0.08] pb-14 md:grid-cols-12">
           <div className="md:col-span-5 space-y-6">
             <Logo variant="light" size="lg" />
-            <p className="text-tsl-grey text-sm max-w-md leading-relaxed font-sans">
+            <p className="max-w-md font-sans text-sm leading-relaxed text-white/65">
               The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
             </p>
             <div className="pt-2">
-              <span className="inline-flex items-center px-3 py-1 bg-tsl-surface border border-tsl-dark-grey text-xs font-mono text-tsl-blue">
-                <span>AFRICAN ECOSYSTEM REAL-TIME FEED</span>
+              <span className="inline-flex min-h-8 items-center gap-2 rounded-full border border-sky-300/25 bg-sky-300/10 px-4 py-1.5 font-sans text-xs font-semibold text-sky-200">
+                <span>African ecosystem, in real time</span>
               </span>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function Footer() {
           <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="space-y-4">
-                <h4 className="font-display text-xs font-bold uppercase tracking-widest text-tsl-grey">
+                <h4 className="font-sans text-sm font-semibold text-white/55">
                   {column.title}
                 </h4>
                 <ul className="space-y-2.5">
@@ -147,7 +147,7 @@ export default function Footer() {
                     <li key={link.name}>
                       <Link
                         href={link.href}
-                        className="text-sm text-tsl-white-soft/70 hover:text-tsl-blue transition-colors duration-200"
+                        className="inline-flex min-h-11 items-center font-sans text-sm text-white/75 transition-colors duration-200 hover:text-sky-200"
                       >
                         {link.name}
                       </Link>
@@ -159,20 +159,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-tsl-grey space-y-4 sm:space-y-0">
+        <div className="flex flex-col items-center justify-between gap-4 pt-7 font-sans text-xs text-white/55 sm:flex-row">
           <p suppressHydrationWarning>© {new Date().getFullYear()} The Startup Lens. Built for African Builders.</p>
-          <div className="flex items-center space-x-6">
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
-              X / TWITTER
+          <div className="flex flex-wrap items-center justify-center gap-x-5">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
+              X / Twitter
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
-              LINKEDIN
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
+              LinkedIn
             </a>
-            <a href="https://www.youtube.com/@thestartuplens2" target="_blank" rel="noopener noreferrer" className="hover:text-tsl-white transition-colors">
-              YOUTUBE
+            <a href="https://www.youtube.com/@thestartuplens2" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
+              YouTube
             </a>
-            <Link href="/privacy" className="hover:text-tsl-white transition-colors">
-              PRIVACY
+            <Link href="/privacy" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
+              Privacy
             </Link>
           </div>
         </div>

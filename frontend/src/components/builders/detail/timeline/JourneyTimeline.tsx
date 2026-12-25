@@ -71,7 +71,7 @@ export default function JourneyTimeline({ entries }: JourneyTimelineProps) {
 
               <div className="rounded-2xl bg-white/[0.03] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-blue">
+                  <span className="flex items-center gap-2 text-[10px] tracking-[0.01em] text-tsl-blue">
                     {isCurrent && (
                       <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full rounded-full bg-tsl-blue" />
@@ -90,12 +90,12 @@ export default function JourneyTimeline({ entries }: JourneyTimelineProps) {
                     )}
                     {entry.date}
                   </span>
-                  <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
+                  <span className="rounded-full bg-white/[0.04] px-2.5 py-1 text-[9px] tracking-[0.01em] text-tsl-grey">
                     {entry.type}
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-display text-lg font-bold uppercase leading-tight tracking-[-0.01em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
+                <h3 className="mt-3 font-display text-lg font-bold leading-tight tracking-[-0.01em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
                   {entry.title}
                 </h3>
 

@@ -13,13 +13,14 @@ interface LandingButtonProps {
   className?: string;
 }
 
-// The primary pill stays white on both themes so it reads as the single most
-// important action on the page. Cyan is a flat hover fill, never a glow.
+// The primary pill is the hero's pale blue on both themes so it reads as
+// the single most important action on the page.
 const BASE_CLASSES =
-  "group inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black";
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black";
 
 const VARIANT_CLASSES: Record<LandingButtonVariant, string> = {
-  primary: "bg-tsl-white text-tsl-black hover:bg-tsl-blue",
+  primary:
+    "bg-[#BFE6FA] text-[#12202F] shadow-[0_14px_30px_-16px_rgba(56,189,248,0.75)] hover:bg-white",
   secondary:
     "border border-tsl-dark-grey bg-tsl-surface text-tsl-white hover:border-tsl-blue/60",
   ghost: "text-tsl-white-soft hover:text-tsl-white",

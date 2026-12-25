@@ -41,7 +41,7 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
             </div>
 
             <div className="min-w-0">
-              <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+              <p className="flex items-center gap-3 text-xs tracking-[-0.01em] text-tsl-grey">
                 <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 Builder workspace
               </p>
@@ -50,19 +50,19 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
                 {profile.displayName}
               </h1>
 
-              <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-tsl-grey">
+              <p className="mt-4 text-xs tracking-[-0.01em] text-tsl-grey">
                 {profile.role} <span className="text-tsl-grey/40">/</span>{" "}
                 <span className="text-tsl-blue">{profile.startupName}</span>
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs tracking-[-0.01em] text-tsl-grey">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="h-3 w-3 text-tsl-blue" />
                   {location}
                 </span>
                 <span className="text-tsl-grey/40">/</span>
                 <span>@{profile.username}</span>
-                <span className="rounded-full border border-tsl-blue/30 bg-tsl-blue/10 px-2.5 py-1 text-[9px] text-tsl-blue">
+                <span className="rounded-full border border-tsl-blue/30 bg-tsl-blue/10 px-2.5 py-1 text-xs text-tsl-blue">
                   {profile.stage}
                 </span>
               </div>
@@ -72,7 +72,7 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
             <Link
               href={`/builders/${profile.username}`}
-              className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white"
+              className="group inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-3.5 font-display text-sm font-bold tracking-[-0.01em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white"
             >
               View public profile
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -80,7 +80,7 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
 
             <Link
               href="/builders"
-              className="inline-flex items-center gap-2 rounded-full border border-tsl-dark-grey px-5 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-white-soft transition-colors duration-300 hover:border-tsl-blue/60 hover:text-tsl-blue"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-5 py-3.5 font-display text-sm font-bold tracking-[-0.01em] text-tsl-white-soft transition-colors duration-300 hover:border-tsl-blue/60 hover:text-tsl-blue"
             >
               <Compass className="h-3.5 w-3.5" />
               Browse builders
@@ -89,7 +89,7 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
             <button
               type="button"
               onClick={onSignOutClick}
-              className="inline-flex items-center gap-2 rounded-full border border-tsl-dark-grey px-5 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-grey transition-colors duration-300 hover:border-red-400 hover:text-red-400"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tsl-dark-grey px-5 py-3.5 font-display text-sm font-bold tracking-[-0.01em] text-tsl-grey transition-colors duration-300 hover:border-red-400 hover:text-red-400"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out

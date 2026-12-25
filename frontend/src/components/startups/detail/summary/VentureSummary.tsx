@@ -14,7 +14,7 @@ export default function VentureSummary({
   return (
     <Reveal>
       <section className="border-t border-tsl-dark-grey/60 pt-12">
-        <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+        <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
           <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           What they are building
         </p>
@@ -27,7 +27,7 @@ export default function VentureSummary({
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {problem !== "" && (
               <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-8">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                   The friction
                 </p>
                 <p className="mt-4 font-inter text-base leading-relaxed text-tsl-white-soft/80">
@@ -38,7 +38,7 @@ export default function VentureSummary({
 
             {solution !== "" && (
               <div className="rounded-[24px] bg-tsl-surface-elevated p-6 sm:p-8">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-blue">
+                <p className="text-[10px] tracking-[0.01em] text-tsl-blue">
                   The build
                 </p>
                 <p className="mt-4 font-inter text-base leading-relaxed text-tsl-white-soft/80">

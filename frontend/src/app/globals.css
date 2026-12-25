@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
+/* Creative dark mode is the site-wide default: soft blue-black surfaces
+   (lifted, not pitch black), gentle borders and a bright blue accent, with
+   warm cream sections for contrast. Token names are historical — tsl-black
+   is the page background and tsl-white is the foreground. */
 @theme {
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
-  --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
-  --color-tsl-blue-glow: rgba(2, 132, 199, 0.15);
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #38BDF8;
+  --color-tsl-blue-glow: rgba(56, 189, 248, 0.18);
 
-  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-montserrat), sans-serif;
-  --font-mono: var(--font-montserrat), monospace;
+  --font-mono: var(--font-montserrat), sans-serif;
   --font-montserrat: var(--font-montserrat), sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-lens-cream: #F2EFE7;
-  --color-lens-cream-deep: #E8E2D3;
+  --color-lens-cream: #F4EFE3;
+  --color-lens-cream-deep: #EAE1CE;
   --color-lens-navy: #08111A;
   --color-lens-navy-card: #0E1A26;
   --color-lens-navy-deep: #0C1826;
@@ -32,20 +36,20 @@
 :root {
   --font-space-grotesk: "Space Grotesk", sans-serif;
   --font-montserrat: "Montserrat", sans-serif;
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
-  --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #38BDF8;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
   background-color: var(--color-tsl-black);
   color: var(--color-tsl-white);
@@ -53,6 +57,11 @@ html {
 
 body {
   background-color: var(--color-tsl-black);
+  background-image: radial-gradient(
+    1200px 560px at 50% -220px,
+    rgba(56, 150, 220, 0.1),
+    transparent 65%
+  );
   color: var(--color-tsl-white);
   font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
@@ -123,34 +132,43 @@ body {
 
 /* Custom Typography Utility Classes */
 .display-xl {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(3rem, 7vw, 7.5rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .display-lg {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5vw, 5.5rem);
   line-height: 1;
   letter-spacing: -0.035em;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
+}
+
+.heading-hero {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-transform: none;
 }
 
 .heading-section {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2rem, 3.5vw, 3.75rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .heading-sub {
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(1.25rem, 2vw, 2.25rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -159,15 +177,15 @@ body {
 
 /* Lens Accent Glows & Aesthetics */
 .lens-glow {
-  box-shadow: 0 0 35px -5px rgba(2, 132, 199, 0.2);
+  box-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.55);
 }
 
 .lens-border {
-  border: 1px solid rgba(2, 132, 199, 0.25);
+  border: 1px solid rgba(125, 211, 252, 0.35);
 }
 
 .lens-gradient-text {
-  background: linear-gradient(135deg, #0A0A0A 20%, #0284C7 100%);
+  background: linear-gradient(135deg, #F7FAFD 20%, #7DD3FC 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -175,13 +193,13 @@ body {
 .surface-card {
   background-color: var(--color-tsl-surface);
   border: 1px solid var(--color-tsl-surface-border);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.6);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(2, 132, 199, 0.4);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
   transform: translateY(-2px);
 }
 
@@ -190,14 +208,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #0E1622;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #24384F;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284C7;
+  background: #38BDF8;
 }
 
 /* Africa Map Atmospheric Light Drifts */
@@ -310,75 +328,85 @@ body {
   }
 }
 
-/* The landing page runs a dark palette while the rest of the site stays light.
-   Scoping the inverted tokens with :has keeps the fixed navbar and footer in
-   sync without a client theme provider or a hydration flash. */
+/* Pages that opt into .lens-theme-dark share the same dark tokens as the
+   site default; scoping with :has keeps the fixed navbar and footer in sync
+   without a client theme provider or a hydration flash. */
 html:has(.lens-theme-dark) {
   color-scheme: dark;
-  --color-tsl-black: #050505;
-  --color-tsl-black-soft: #0A0A0A;
-  --color-tsl-surface: #101010;
-  --color-tsl-surface-border: #232323;
-  --color-tsl-surface-elevated: #171717;
-  --color-tsl-white: #F7F7F5;
-  --color-tsl-white-soft: #B9B9B4;
-  --color-tsl-grey: #85857F;
-  --color-tsl-dark-grey: #242422;
-  --color-tsl-blue: #00D4FF;
-  --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #38BDF8;
+  --color-tsl-blue-glow: rgba(56, 189, 248, 0.18);
 }
 
-/* The navbar and footer are dark on every page, including the light pages we
-   have not redesigned yet. They cannot rely on the inverted tsl tokens alone
-   because outside a dark page tsl-black resolves to white. Scoping the dark
-   values to the chrome keeps it dark without flipping the page underneath. */
+/* Navbar/footer chrome tokens, pinned to the dark palette so the chrome
+   stays consistent inside any section variant. */
 .lens-chrome-dark {
   color-scheme: dark;
-  --color-tsl-black: #050505;
-  --color-tsl-black-soft: #0A0A0A;
-  --color-tsl-surface: #101010;
-  --color-tsl-surface-border: #232323;
-  --color-tsl-surface-elevated: #171717;
-  --color-tsl-white: #F7F7F5;
-  --color-tsl-white-soft: #B9B9B4;
-  --color-tsl-grey: #85857F;
-  --color-tsl-dark-grey: #242422;
-  --color-tsl-blue: #00D4FF;
-  --color-tsl-blue-glow: rgba(0, 212, 255, 0.18);
+  --color-tsl-black: #0A0F18;
+  --color-tsl-black-soft: #0E1622;
+  --color-tsl-surface: #121C2B;
+  --color-tsl-surface-border: #26374F;
+  --color-tsl-surface-elevated: #18263B;
+  --color-tsl-white: #F7FAFD;
+  --color-tsl-white-soft: #C3D2E2;
+  --color-tsl-grey: #A3B8CC;
+  --color-tsl-dark-grey: #283A52;
+  --color-tsl-blue: #38BDF8;
+  --color-tsl-blue-glow: rgba(56, 189, 248, 0.18);
 }
 
+/* Formerly the light section; now a raised blue-black panel so pages keep
+   section rhythm without leaving dark mode. Class name kept to avoid churn. */
+/* Warm cream contrast section: a light, editorial breathing moment inside
+   the dark site, as in the original design. */
 .lens-section-light {
   color-scheme: light;
-  --color-tsl-black: #FFFFFF;
-  --color-tsl-black-soft: #F8FAFC;
+  --color-tsl-black: #F6F1E7;
+  --color-tsl-black-soft: #FBF8F1;
   --color-tsl-surface: #FFFFFF;
-  --color-tsl-surface-border: #E2E8F0;
-  --color-tsl-surface-elevated: #F1F5F9;
-  --color-tsl-white: #0A0A0A;
-  --color-tsl-white-soft: #334155;
-  --color-tsl-grey: #64748B;
-  --color-tsl-dark-grey: #E2E8F0;
-  --color-tsl-blue: #0284C7;
-  --color-tsl-blue-glow: rgba(2, 132, 199, 0.15);
+  --color-tsl-surface-border: #E4DAC6;
+  --color-tsl-surface-elevated: #F1EAD9;
+  --color-tsl-white: #12202F;
+  --color-tsl-white-soft: #3D5064;
+  --color-tsl-grey: #5E7285;
+  --color-tsl-dark-grey: #E4DAC6;
+  --color-tsl-blue: #0277B6;
+  --color-tsl-blue-glow: rgba(2, 119, 182, 0.14);
   background-color: var(--color-tsl-black);
   color: var(--color-tsl-white);
 }
 
+/* Deep signal-blue band: darker than the old flat sky blue so it sits inside
+   dark mode instead of flashing as a light section. */
+/* Bright creative blue band — vivid but friendly, with a soft light wash. */
 .lens-section-blue {
   color-scheme: dark;
-  --color-tsl-black: #0284C7;
-  --color-tsl-black-soft: #0369A1;
-  --color-tsl-surface: #0369A1;
-  --color-tsl-surface-border: rgba(255, 255, 255, 0.22);
-  --color-tsl-surface-elevated: #0369A1;
-  --color-tsl-white: #FFFFFF;
-  --color-tsl-white-soft: #E0F2FE;
-  --color-tsl-grey: #BAE6FD;
-  --color-tsl-dark-grey: rgba(255, 255, 255, 0.2);
-  --color-tsl-blue: #FFFFFF;
-  --color-tsl-blue-glow: rgba(255, 255, 255, 0.2);
-  background-color: #0284C7;
-  color: #FFFFFF;
+  --color-tsl-black: #0B5E8C;
+  --color-tsl-black-soft: #0E6B9E;
+  --color-tsl-surface: #12739F;
+  --color-tsl-surface-border: rgba(186, 230, 253, 0.35);
+  --color-tsl-surface-elevated: #177CA8;
+  --color-tsl-white: #F4FBFF;
+  --color-tsl-white-soft: #D8F0FD;
+  --color-tsl-grey: #B5E2F9;
+  --color-tsl-dark-grey: rgba(186, 230, 253, 0.35);
+  --color-tsl-blue: #7DD3FC;
+  --color-tsl-blue-glow: rgba(125, 211, 252, 0.25);
+  background-color: #0B5E8C;
+  background-image: radial-gradient(
+    1000px 480px at 85% -140px,
+    rgba(125, 211, 252, 0.28),
+    transparent 65%
+  );
+  color: #F4FBFF;
 }
 
 /* Marquee rows are duplicated in markup; translating exactly half the track
@@ -567,6 +595,9 @@ html:has(.lens-theme-dark) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .lens-marquee-left,
   .lens-marquee-right,
   .lens-rise,
@@ -613,4 +644,370 @@ html:has(.lens-theme-dark) {
 ::view-transition-image-pair(.morph) {
   animation-name: auth-view-blur;
   animation-duration: 620ms;
+}
+
+/* --- Creative dark-mode polish -----------------------------------------
+   Soft, editorial touches only: no blueprint grids, terminal chips or neon
+   glow. Shared a11y floor below lifts every page. */
+::selection {
+  background: rgba(125, 211, 252, 0.9);
+  color: #0A0F18;
+}
+
+/* Visible keyboard focus everywhere, even where a component removes the
+   default outline. Mouse users are unaffected (:focus-visible only). */
+:focus-visible {
+  outline: 2px solid var(--color-tsl-blue);
+  outline-offset: 2px;
+}
+
+/* Micro-label floor: 9-10px labels were borderline unreadable. Bump the two
+   arbitrary sizes site-wide rather than editing hundreds of call sites. */
+.text-\[9px\] {
+  font-size: 10px;
+}
+.text-\[10px\] {
+  font-size: 11px;
+}
+
+/* Prevent iOS focus zoom on form fields without restyling every input. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-card {
+    transition: none;
+  }
+  .surface-card:hover {
+    transform: none;
+  }
+}
+
+/* Homepage hero panel: the approved soft cream/pale-blue editorial surface.
+   The continuity system below extends this same language site-wide. */
+.lens-hero-panel {
+  color-scheme: light;
+  background:
+    radial-gradient(720px 420px at 12% 0%, rgba(186, 230, 253, 0.72), transparent 68%),
+    radial-gradient(760px 460px at 92% 18%, rgba(125, 211, 252, 0.34), transparent 70%),
+    linear-gradient(145deg, #f8f2e7 0%, #f3efe4 46%, #e6f2fa 100%);
+}
+
+.lens-hero-panel :focus-visible {
+  outline-color: #0277b6;
+}
+
+.lens-hero-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.lens-hero-highlight {
+  background-image: linear-gradient(
+    to top,
+    transparent 4%,
+    rgba(147, 211, 247, 0.78) 4%,
+    rgba(147, 211, 247, 0.78) 42%,
+    transparent 42%
+  );
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+@keyframes lens-hero-sway {
+  0%,
+  100% {
+    transform: rotate(-0.7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.7deg) translateY(-5px);
+  }
+}
+
+.lens-hero-sway {
+  animation: lens-hero-sway 8s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-hero-sway {
+    animation: none !important;
+  }
+}
+
+/* Keep browser autofill on-palette instead of pale yellow on dark forms. */
+input:-webkit-autofill {
+  box-shadow: inset 0 0 0 100px var(--color-tsl-black-soft);
+  -webkit-text-fill-color: var(--color-tsl-white);
+  caret-color: var(--color-tsl-white);
+}
+
+/* --- Full-site continuity system ---------------------------------------
+   Extends the approved homepage hero language to every route: a dark navy
+   page frame, inset large-radius cream / pale-blue / deep-blue panels,
+   sentence-case editorial headings, Georgia italic accents, soft blue
+   highlighter marks, pill controls and friendly card radii. Shared classes
+   below are the maintainable source; the structural rules frame each
+   page's top-level sections so no route falls back to full-bleed
+   rectangles when the floating pill navbar is present. */
+
+.lens-panel {
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+.lens-panel-light {
+  color-scheme: light;
+  --color-tsl-black: #f6f1e7;
+  --color-tsl-black-soft: #fbf8f1;
+  --color-tsl-surface: #ffffff;
+  --color-tsl-surface-border: #e4dac6;
+  --color-tsl-surface-elevated: #f1ead9;
+  --color-tsl-white: #12202f;
+  --color-tsl-white-soft: #3d5064;
+  --color-tsl-grey: #5e7285;
+  --color-tsl-dark-grey: #e4dac6;
+  --color-tsl-blue: #0277b6;
+  --color-tsl-blue-glow: rgba(2, 119, 182, 0.14);
+  background:
+    radial-gradient(720px 420px at 12% 0%, rgba(186, 230, 253, 0.72), transparent 68%),
+    radial-gradient(760px 460px at 92% 18%, rgba(125, 211, 252, 0.34), transparent 70%),
+    linear-gradient(145deg, #f8f2e7 0%, #f3efe4 46%, #e6f2fa 100%);
+  color: #12202f;
+}
+
+.lens-panel-light :focus-visible,
+.lens-section-light :focus-visible {
+  outline-color: #0277b6;
+}
+
+.lens-panel-dark {
+  background:
+    radial-gradient(900px 460px at 88% -160px, rgba(56, 150, 220, 0.16), transparent 65%),
+    linear-gradient(160deg, #101b2a 0%, #0c1522 58%, #0a111d 100%);
+  border: 1px solid rgba(186, 230, 253, 0.1);
+  color: var(--color-tsl-white);
+}
+
+.lens-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-tsl-blue) 35%, transparent);
+  background: color-mix(in srgb, var(--color-tsl-blue) 10%, transparent);
+  padding: 0.35rem 0.85rem;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--color-tsl-blue);
+}
+
+.lens-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.lens-highlight {
+  background-image: linear-gradient(
+    to top,
+    transparent 4%,
+    rgba(147, 211, 247, 0.78) 4%,
+    rgba(147, 211, 247, 0.78) 42%,
+    transparent 42%
+  );
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+.lens-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-tsl-surface-border);
+  background: color-mix(in srgb, var(--color-tsl-surface) 88%, transparent);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lens-btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.lens-btn:hover {
+  transform: translateY(-1px);
+}
+
+.lens-btn-primary {
+  background: #bae6fd;
+  color: #0b2239;
+  box-shadow: 0 14px 30px -16px rgba(56, 189, 248, 0.75);
+}
+
+.lens-btn-primary:hover {
+  background: #e0f2fe;
+}
+
+.lens-panel-light .lens-btn-primary,
+.lens-section-light .lens-btn-primary {
+  background: #0b5e8c;
+  color: #f4fbff;
+}
+
+.lens-panel-light .lens-btn-primary:hover,
+.lens-section-light .lens-btn-primary:hover {
+  background: #0277b6;
+}
+
+.lens-btn-secondary {
+  border: 1px solid var(--color-tsl-surface-border);
+  background: color-mix(in srgb, var(--color-tsl-surface) 72%, transparent);
+  color: var(--color-tsl-white);
+}
+
+.lens-btn-secondary:hover {
+  border-color: var(--color-tsl-blue);
+  color: var(--color-tsl-blue);
+}
+
+.lens-card {
+  border-radius: 1.75rem;
+  border: 1px solid var(--color-tsl-surface-border);
+  background: var(--color-tsl-surface);
+  box-shadow: 0 18px 42px -28px rgba(2, 20, 38, 0.55);
+}
+
+.lens-input {
+  min-height: 2.75rem;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--color-tsl-surface-border);
+  background: var(--color-tsl-black-soft);
+  padding: 0.8rem 1rem;
+  color: var(--color-tsl-white);
+}
+
+.lens-input:focus {
+  border-color: var(--color-tsl-blue);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-tsl-blue-glow);
+}
+
+/* Page framing: top-level sections become inset panels on the navy frame.
+   The homepage hero keeps its approved full-width outer section (its inner
+   panel is already inset), so it is excluded. */
+main > section,
+main > div.lens-section-light,
+main > div.lens-section-blue {
+  margin: 0.75rem;
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+main#top > section:first-of-type {
+  margin: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+main > section:not(.lens-section-light):not(.lens-section-blue):not(.lens-panel-light):not([class*="bg-"]) {
+  background:
+    radial-gradient(900px 460px at 88% -160px, rgba(56, 150, 220, 0.14), transparent 65%),
+    linear-gradient(160deg, #101b2a 0%, #0c1522 58%, #0a111d 100%);
+  border: 1px solid rgba(186, 230, 253, 0.09);
+}
+
+/* Detail / directory pages whose content sits in one container div get the
+   same inset panel shell instead of floating on the page background. */
+main > .lens-page-shell {
+  width: calc(100% - 1.5rem);
+  margin: 0.75rem auto;
+  border-radius: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+}
+
+/* Editorial heading voice everywhere: friendly Inter, sentence case, tight
+   tracking — matching the hero instead of the old uppercase display. */
+main h1,
+main h2,
+main h3,
+footer h2,
+footer h3 {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+main blockquote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+/* Pill controls and friendly radii as the shared floor. Card-sized links
+   keep their own radius because they do not carry a background utility. */
+main button:not([class*="rounded-"]),
+footer button:not([class*="rounded-"]) {
+  border-radius: 999px;
+}
+
+main input:not([class*="rounded-"]),
+main select:not([class*="rounded-"]),
+footer input:not([class*="rounded-"]) {
+  border-radius: 999px;
+}
+
+main textarea {
+  border-radius: 1.25rem;
+}
+
+main a[class*="bg-"]:not([class*="rounded-"]),
+footer a[class*="bg-"]:not([class*="rounded-"]) {
+  border-radius: 999px;
+}
+
+.surface-card {
+  border-radius: 1.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-btn {
+    transition: none;
+  }
+  .lens-btn:hover {
+    transform: none;
+  }
 }

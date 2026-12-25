@@ -38,7 +38,7 @@ export default function Logo({
       <div className="relative flex items-center">
         <Image
           src={logoSrc}
-          alt="The Startup Lens"
+          alt=""
           width={currentSize.width}
           height={currentSize.height}
           priority
@@ -53,7 +53,11 @@ export default function Logo({
   );
 
   if (href) {
-    return <Link href={href}>{content}</Link>;
+    return (
+      <Link href={href} aria-label="The Startup Lens — home" className="inline-flex min-h-11 items-center">
+        {content}
+      </Link>
+    );
   }
 
   return content;

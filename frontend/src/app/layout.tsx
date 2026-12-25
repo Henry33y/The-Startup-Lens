@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -18,6 +18,11 @@ const ORGANIZATION_SCHEMA = {
     "@type": "Person",
     name: "Dennis Opoku Asiedu",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0A0F18",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -106,8 +111,14 @@ export default function RootLayout({
             </Script>
           </>
         )}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tsl-blue focus:px-5 focus:py-3 focus:font-sans focus:text-xs focus:font-bold focus:tracking-[0.01em] focus:text-tsl-black"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        {children}
+        <div id="main-content" tabIndex={-1} className="outline-none">{children}</div>
         <Footer />
       </body>
     </html>

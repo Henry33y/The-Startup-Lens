@@ -86,44 +86,42 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
   };
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 pb-24">
+    <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
       />
-      <div className="max-w-4xl mx-auto px-6 sm:px-10 space-y-12">
+      <div className="lens-panel lens-panel-dark mx-auto w-full max-w-5xl space-y-12 px-6 py-12 sm:px-10 sm:py-16">
 
         <Link
           href="/founder-drops"
-          className="inline-flex items-center space-x-2 text-xs font-mono text-tsl-grey hover:text-tsl-blue transition-colors"
+          className="lens-btn lens-btn-secondary"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>BACK TO ALL FOUNDER DROPS</span>
+          <span>Back to all founder drops</span>
         </Link>
 
         <div className="space-y-6">
-          <div className="flex items-center space-x-4 text-xs font-mono text-tsl-blue">
-            <span className="px-3 py-1 bg-tsl-surface border border-tsl-dark-grey uppercase font-bold">
-              FOUNDER DROP // RAW LESSON
-            </span>
+          <div className="flex items-center space-x-4 text-xs font-sans text-tsl-blue">
+            <span className="lens-eyebrow">Founder drop · Raw lesson</span>
             <span className="flex items-center space-x-1.5 text-tsl-grey">
               <Clock className="w-3.5 h-3.5" />
-              <span>{drop.duration} DURATION</span>
+              <span>{drop.duration}</span>
             </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-tsl-white leading-tight">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-tsl-white leading-tight">
             {drop.title}
           </h1>
 
           <div className="flex items-center justify-between pt-6 border-t border-tsl-dark-grey">
             <div className="flex items-center space-x-4">
-              <div className="relative w-12 h-12 overflow-hidden border border-tsl-dark-grey">
+              <div className="relative h-12 w-12 overflow-hidden rounded-full border border-tsl-dark-grey">
                 <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
               </div>
               <div>
-                <div className="text-base font-bold text-tsl-white">{drop.founderName}</div>
-                <div className="text-xs font-mono text-tsl-grey">
+                <div className="lens-serif text-xl text-tsl-white">{drop.founderName}</div>
+                <div className="text-xs font-sans text-tsl-grey">
                   {drop.founderRole} @ <span className="text-tsl-blue">{drop.startupName}</span>
                 </div>
               </div>
@@ -132,27 +130,27 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
             {matchedBuilder && (
               <Link
                 href={`/builders/${matchedBuilder.username}`}
-                className="inline-flex items-center space-x-1 text-xs font-mono text-tsl-blue hover:text-tsl-white transition-colors"
+                className="lens-btn lens-btn-secondary"
               >
-                <span>VIEW PROFILE</span>
+                <span>View profile</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             )}
           </div>
         </div>
 
-        <div className="relative h-96 sm:h-[480px] w-full bg-tsl-surface border border-tsl-dark-grey overflow-hidden group">
+        <div className="group relative h-96 w-full overflow-hidden rounded-[2rem] border border-white/10 bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(0,0,0,0.7)] sm:h-[480px]">
           <Image unoptimized
             src={drop.videoThumbnailUrl}
             alt={drop.title}
             fill
-            className="object-cover filter grayscale-[10%]"
+            className="object-cover"
             priority
           />
           <div className="absolute inset-0 bg-tsl-black/40 flex items-center justify-center">
             <button
               type="button"
-              className="w-20 h-20 rounded-full bg-tsl-blue text-tsl-black flex items-center justify-center shadow-[0_0_30px_rgba(0,212,255,0.6)] hover:scale-110 transition-transform"
+              className="flex h-20 w-20 items-center justify-center rounded-full bg-[#BFE6FA] text-[#12202F] shadow-[0_18px_40px_-18px_rgba(56,189,248,0.55)] transition-transform hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100"
               aria-label="Play video"
             >
               <Play className="w-8 h-8 fill-current ml-1" />
@@ -161,18 +159,18 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
         </div>
 
         <div className="surface-card p-8 sm:p-10 border-l-4 border-tsl-blue bg-tsl-surface/60 space-y-4">
-          <div className="flex items-center space-x-2 text-xs font-mono text-tsl-blue uppercase tracking-widest">
+          <div className="flex items-center space-x-2 text-xs font-sans text-tsl-blue tracking-[0.01em]">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>UNFILTERED VERBATIM</span>
+            <span>Unfiltered, verbatim</span>
           </div>
-          <blockquote className="font-display text-2xl sm:text-3xl uppercase tracking-wide text-tsl-white leading-relaxed">
+          <blockquote className="text-2xl leading-relaxed text-tsl-white sm:text-3xl">
             &ldquo;{drop.quote}&rdquo;
           </blockquote>
         </div>
 
         <div className="pt-12 border-t border-tsl-dark-grey/60 space-y-6">
-          <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white">
-            MORE FOUNDER DROPS
+          <h3 className="font-display text-xl font-bold tracking-tight text-tsl-white">
+            More founder <span className="lens-serif lens-highlight">drops</span>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {relatedDrops.map((d) => (
@@ -181,8 +179,8 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
                 href={`/founder-drops/${d.slug}`}
                 className="surface-card p-5 border border-tsl-dark-grey hover:border-tsl-blue transition-colors group space-y-2"
               >
-                <div className="text-xs font-mono text-tsl-blue">{d.duration} • {d.founderName}</div>
-                <div className="font-display text-base font-bold uppercase text-tsl-white group-hover:text-tsl-blue transition-colors">
+                <div className="text-xs font-sans text-tsl-blue">{d.duration} • {d.founderName}</div>
+                <div className="font-display text-base font-bold text-tsl-white group-hover:text-tsl-blue transition-colors">
                   {d.title}
                 </div>
               </Link>

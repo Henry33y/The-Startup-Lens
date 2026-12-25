@@ -121,11 +121,18 @@ const FLIP_STYLE: React.CSSProperties = {
 };
 
 const EFFECTS: Record<RotatingTextEffect, (up: boolean) => EffectPreset> = {
+  // Partial travel (not a full 100%/120%) keeps entering and exiting
+  // letters overlapping inside the clipped highlight block, so the
+  // headline never flashes as an empty blue rectangle mid-rotation.
   slide: (up) => ({
-    initial: { y: up ? "100%" : "-100%", opacity: 0 },
+    initial: { y: up ? "55%" : "-55%", opacity: 0 },
     animate: { y: 0, opacity: 1 },
-    exit: { y: up ? "-120%" : "120%", opacity: 0 },
-    transition: { type: "spring", damping: 25, stiffness: 300 },
+    exit: { y: up ? "-55%" : "55%", opacity: 0 },
+    transition: { type: "spring", damping: 32, stiffness: 420 },
+    // AnimatePresence runs in "wait" mode here, so a slow spring exit
+    // leaves the highlight block visibly empty before the next phrase
+    // enters. A short tween exit keeps that gap to a blink.
+    exitTransition: { type: "tween", duration: 0.18, ease: [0.16, 1, 0.3, 1] },
   }),
   flip: (up) => ({
     initial: {

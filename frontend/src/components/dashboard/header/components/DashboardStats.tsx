@@ -39,7 +39,7 @@ const DashboardStats = ({
                 : "border-l border-tsl-dark-grey/60 px-4 py-7 sm:px-6"
             }
           >
-            <dt className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+            <dt className="text-xs tracking-[-0.01em] text-tsl-grey">
               {stat.label}
             </dt>
             <dd className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">

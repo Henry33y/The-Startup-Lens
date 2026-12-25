@@ -94,11 +94,11 @@ export default async function BuilderProfilePage({
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
-      <div className="mx-auto w-full max-w-container px-6 pb-12 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
+      <div className="lens-page-shell lens-panel-light mx-auto w-full max-w-[1400px] px-6 pb-12 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
         <Reveal>
           <Link
             href="/builders"
-            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue"
+            className="lens-btn lens-btn-secondary"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to all builders
@@ -109,7 +109,7 @@ export default async function BuilderProfilePage({
           <header className="mt-10 border-b border-tsl-dark-grey/60 pb-10">
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
-                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[28px] bg-tsl-surface sm:h-36 sm:w-36">
+                <div className="relative h-28 w-28 shrink-0 -rotate-2 overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_24px_50px_-24px_rgba(2,20,38,0.55)] sm:h-36 sm:w-36">
                   <Image
                     src={builder.avatarUrl}
                     alt={builder.displayName}
@@ -122,14 +122,14 @@ export default async function BuilderProfilePage({
                 </div>
 
                 <div className="min-w-0">
-                  <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+                  <p className="lens-eyebrow">
                     <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
-                    Builder profile /{" "}
+                    Builder profile ·{" "}
                     {String(builderIndex + 1).padStart(2, "0")}
                   </p>
 
                   <h1 className="mt-4 flex flex-wrap items-center gap-3 font-inter text-[clamp(2.4rem,6vw,5rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-tsl-white">
-                    {builder.displayName}
+                    <span className="lens-serif">{builder.displayName}</span>
                     {builder.featured && (
                       <ShieldCheck
                         className="h-7 w-7 shrink-0 text-tsl-blue sm:h-9 sm:w-9"
@@ -138,12 +138,12 @@ export default async function BuilderProfilePage({
                     )}
                   </h1>
 
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-tsl-grey">
+                  <p className="mt-4 text-[11px] tracking-[0.01em] text-tsl-grey">
                     {builder.role} <span className="text-tsl-grey/40">/</span>{" "}
                     <span className="text-tsl-blue">{builder.startupName}</span>
                   </p>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.16em] text-tsl-grey">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] tracking-[0.01em] text-tsl-grey">
                     <span className="flex items-center gap-1.5">
                       <MapPin className="h-3 w-3 text-tsl-blue" />
                       {builder.city ? `${builder.city}, ` : ""}
@@ -157,7 +157,7 @@ export default async function BuilderProfilePage({
 
               <Link
                 href="/signup"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white"
+                className="lens-btn lens-btn-primary group shrink-0"
               >
                 Connect with builder
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -167,17 +167,13 @@ export default async function BuilderProfilePage({
         </Reveal>
 
         <Reveal delay={0.1}>
-          <dl className="grid grid-cols-3">
-            {stats.map((stat, index) => (
+          <dl className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+            {stats.map((stat) => (
               <div
                 key={stat.label}
-                className={`py-7 ${
-                  index === 0
-                    ? "pr-4"
-                    : "border-l border-tsl-dark-grey/60 px-4 sm:px-6"
-                }`}
+                className="rounded-[1.5rem] border border-tsl-surface-border bg-white/70 px-4 py-6 sm:px-6"
               >
-                <dt className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+                <dt className="text-[9px] tracking-[0.01em] text-tsl-grey">
                   {stat.label}
                 </dt>
                 <dd className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
@@ -195,7 +191,7 @@ export default async function BuilderProfilePage({
             <div className="space-y-6 lg:col-span-4">
               <Reveal>
                 <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
-                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+                  <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
                     <User className="h-3.5 w-3.5" />
                     Builder bio
                   </p>
@@ -206,14 +202,14 @@ export default async function BuilderProfilePage({
 
                   {builder.skills.length > 0 && (
                     <div className="mt-6 border-t border-tsl-surface-border pt-5">
-                      <p className="text-[9px] uppercase tracking-[0.2em] text-tsl-grey">
+                      <p className="text-[9px] tracking-[0.01em] text-tsl-grey">
                         Core domains
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {builder.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-white-soft"
+                            className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] tracking-[0.01em] text-tsl-white-soft"
                           >
                             {skill}
                           </span>
@@ -226,18 +222,18 @@ export default async function BuilderProfilePage({
 
               {startup && (
                 <Reveal delay={0.04}>
-                  <div className="group rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-colors hover:border-tsl-blue/60 hover:bg-tsl-surface sm:p-8">
+                  <div className="group rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 transition-colors hover:border-tsl-blue/60 sm:p-8">
                     <div className="flex items-center justify-between gap-4">
-                      <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+                      <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
                         <Layers className="h-3.5 w-3.5" />
                         Primary venture
                       </p>
-                      <span className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
+                      <span className="rounded-full border border-tsl-surface-border bg-tsl-surface px-2.5 py-1 text-[9px] tracking-[0.01em] text-tsl-grey">
                         {startup.category}
                       </span>
                     </div>
 
-                    <h2 className="mt-4 font-display text-2xl font-bold uppercase tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
+                    <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-tsl-white transition-colors duration-300 group-hover:text-tsl-blue">
                       {startup.name}
                     </h2>
                     <p className="mt-1.5 font-inter text-xs font-medium text-tsl-blue">
@@ -249,7 +245,7 @@ export default async function BuilderProfilePage({
 
                     <Link
                       href={`/startups/${startup.slug}`}
-                      className="mt-6 flex items-center justify-between gap-4 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-tsl-white transition-colors duration-300 hover:border-tsl-blue hover:bg-tsl-blue hover:text-white"
+                      className="mt-6 flex items-center justify-between gap-4 rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[9px] font-semibold tracking-[0.01em] text-tsl-white transition-colors duration-300 hover:border-tsl-blue hover:bg-tsl-blue hover:text-tsl-black"
                     >
                       Explore {startup.name} profile
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -261,7 +257,7 @@ export default async function BuilderProfilePage({
               {founderDrop && (
                 <Reveal delay={0.08}>
                   <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8">
-                    <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+                    <p className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
                       <Quote className="h-3.5 w-3.5" />
                       Founder drop / raw signal
                     </p>
@@ -272,7 +268,7 @@ export default async function BuilderProfilePage({
 
                     <Link
                       href={`/founder-drops/${founderDrop.slug}`}
-                      className="mt-5 inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-tsl-blue transition-colors hover:underline"
+                      className="mt-5 inline-flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.01em] text-tsl-blue transition-colors hover:underline"
                     >
                       Watch full lesson ({founderDrop.duration})
                       <ArrowUpRight className="h-3 w-3" />
@@ -286,14 +282,14 @@ export default async function BuilderProfilePage({
               <div className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 sm:p-8 lg:p-10">
                 <div className="flex flex-col gap-3 border-b border-tsl-surface-border pb-6 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+                    <p className="text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
                       Chronology
                     </p>
                     <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
                       Living build journey
                     </h2>
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
+                  <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                     {journeys.length} milestones
                   </p>
                 </div>
@@ -311,11 +307,11 @@ export default async function BuilderProfilePage({
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-container px-6 py-16 sm:px-10 sm:py-20 lg:px-16 xl:px-20">
+      <div className="lens-page-shell lens-panel-dark mx-auto w-full max-w-[1400px] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 xl:px-20">
         <Reveal>
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+              <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                 Keep scanning
               </p>
               <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">
@@ -324,7 +320,7 @@ export default async function BuilderProfilePage({
             </div>
             <Link
               href="/builders"
-              className="group inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-tsl-blue transition-colors hover:text-tsl-white"
+              className="group inline-flex items-center gap-1.5 text-[10px] tracking-[0.01em] text-tsl-blue transition-colors hover:text-tsl-white"
             >
               View all
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -349,10 +345,10 @@ export default async function BuilderProfilePage({
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display text-sm font-bold uppercase tracking-[-0.01em] text-tsl-white transition-colors group-hover:text-tsl-blue">
+                  <p className="truncate font-display text-sm font-bold tracking-[-0.01em] text-tsl-white transition-colors group-hover:text-tsl-blue">
                     {other.displayName}
                   </p>
-                  <p className="truncate text-[9px] uppercase tracking-[0.14em] text-tsl-grey">
+                  <p className="truncate text-[9px] tracking-[0.01em] text-tsl-grey">
                     {other.role} / {other.startupName}
                   </p>
                 </div>

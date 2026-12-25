@@ -36,18 +36,13 @@ export default async function FounderDropsPage() {
   const drops = await fetchPublicFounderDrops();
 
   return (
-    <main className="min-h-screen bg-tsl-black text-tsl-white pt-32 sm:pt-40 pb-24 sm:pb-32">
-      <div className="max-w-container mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 space-y-16">
+    <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
+      <div className="lens-panel lens-panel-dark mx-auto w-full max-w-[1400px] space-y-14 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
 
         <div className="space-y-6 max-w-3xl">
-          <div className="flex items-center space-x-3">
-            <span className="w-8 h-[2px] bg-tsl-blue" />
-            <span className="font-mono text-xs uppercase tracking-widest text-tsl-blue">
-              RAW SIGNAL // TRENCH LESSONS
-            </span>
-          </div>
+          <span className="lens-eyebrow">Raw signal · Trench lessons</span>
           <h1 className="heading-hero text-tsl-white">
-            FOUNDER DROPS.
+            Founder <span className="lens-serif lens-highlight">drops.</span>
           </h1>
           <p className="text-tsl-white-soft text-lg sm:text-xl font-sans leading-relaxed">
             No PR polish. No generic advice. Direct 2-minute video reflections from African founders encountering reality and adapting in real-time.
@@ -55,8 +50,8 @@ export default async function FounderDropsPage() {
         </div>
 
         {drops.length === 0 ? (
-          <div className="surface-card border border-tsl-dark-grey p-10 text-center sm:p-14">
-            <p className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white">
+          <div className="surface-card rounded-[2rem] border border-white/10 p-10 text-center shadow-[0_28px_60px_-30px_rgba(0,0,0,0.7)] sm:p-14">
+            <p className="font-display text-xl font-bold tracking-tight text-tsl-white">
               No founder drops published yet
             </p>
             <p className="mt-2 font-inter text-sm text-tsl-grey">
@@ -69,37 +64,37 @@ export default async function FounderDropsPage() {
             <Link
               key={drop.id}
               href={`/founder-drops/${drop.slug}`}
-              className="surface-card group border border-tsl-dark-grey hover:border-tsl-blue transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              className="surface-card group flex flex-col justify-between overflow-hidden border border-tsl-dark-grey transition-all duration-300 hover:border-tsl-blue/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
               <div>
 
                 <div className="relative h-52 w-full bg-tsl-surface overflow-hidden">
                   <Image unoptimized
                     src={drop.videoThumbnailUrl}
-                    alt={drop.title}
+                    alt=""
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 filter grayscale-[15%] group-hover:grayscale-0"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-tsl-black via-tsl-black/30 to-transparent" />
 
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-tsl-black/80 border border-tsl-blue text-tsl-blue flex items-center justify-center group-hover:scale-110 group-hover:bg-tsl-blue group-hover:text-tsl-black transition-all shadow-[0_0_20px_rgba(0,212,255,0.4)]">
+                    <div className="w-14 h-14 rounded-full bg-tsl-black/80 border border-tsl-blue text-tsl-blue flex items-center justify-center group-hover:scale-110 group-hover:bg-tsl-blue group-hover:text-tsl-black transition-all shadow-[0_18px_40px_-18px_rgba(56,189,248,0.55)]">
                       <Play className="w-6 h-6 fill-current ml-0.5" />
                     </div>
                   </div>
 
-                  <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-tsl-black/90 border border-tsl-dark-grey text-[10px] font-mono text-tsl-blue flex items-center space-x-1">
+                  <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-[#0A0F18]/90 px-3 py-1.5 font-sans text-xs font-medium text-sky-200 backdrop-blur">
                     <Clock className="w-3 h-3" />
                     <span>{drop.duration}</span>
                   </div>
                 </div>
 
                 <div className="p-6 space-y-4">
-                  <h3 className="font-display text-xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
+                  <h2 className="font-display text-xl font-bold tracking-tight text-tsl-white group-hover:text-tsl-blue transition-colors">
                     {drop.title}
-                  </h3>
+                  </h2>
 
-                  <blockquote className="text-xs sm:text-sm font-sans italic text-tsl-white-soft/80 border-l-2 border-tsl-blue/60 pl-3 leading-relaxed">
+                  <blockquote className="border-l-2 border-sky-300/60 pl-3 text-base leading-relaxed text-tsl-white-soft/90">
                     &ldquo;{drop.quote}&rdquo;
                   </blockquote>
                 </div>
@@ -111,8 +106,8 @@ export default async function FounderDropsPage() {
                     <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-tsl-white">{drop.founderName}</div>
-                    <div className="text-[10px] font-mono text-tsl-grey">{drop.founderRole} @ {drop.startupName}</div>
+                    <div className="lens-serif text-base text-tsl-white">{drop.founderName}</div>
+                    <div className="text-[10px] font-sans text-tsl-grey">{drop.founderRole} @ {drop.startupName}</div>
                   </div>
                 </div>
 

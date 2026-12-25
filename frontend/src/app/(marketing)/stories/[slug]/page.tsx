@@ -95,12 +95,12 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
       />
       <ReadingProgress />
 
-      <div className="mx-auto w-full max-w-container px-6 pb-14 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
+      <div className="lens-page-shell lens-panel-light mx-auto w-full max-w-[1400px] px-6 pb-14 pt-32 sm:px-10 sm:pt-40 lg:px-16 xl:px-20">
         <article>
           <Reveal>
             <Link
               href="/stories"
-              className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue"
+              className="lens-btn lens-btn-secondary"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to all stories
@@ -109,8 +109,8 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
 
           <Reveal delay={0.06}>
             <header className="mt-8 border-b border-tsl-dark-grey/60 pb-8">
-              <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.18em]">
-                <span className="bg-tsl-blue px-2.5 py-1 font-medium text-tsl-black">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] tracking-[0.01em]">
+                <span className="lens-chip">
                   {story.category} diary
                 </span>
                 <span className="flex items-center gap-1.5 text-tsl-blue">
@@ -124,7 +124,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 {story.title}
               </h1>
 
-              <p className="mt-6 max-w-3xl font-inter text-lg leading-relaxed text-tsl-white-soft/75 sm:text-xl">
+              <p className="lens-serif mt-6 max-w-3xl text-xl leading-relaxed text-tsl-white-soft sm:text-2xl">
                 {story.excerpt}
               </p>
             </header>
@@ -132,7 +132,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
 
           <Reveal delay={0.1}>
             {story.youtubeVideoId ? (
-              <div className="mt-10 overflow-hidden rounded-[28px] border border-tsl-dark-grey bg-[#0A0A0A] shadow-2xl">
+              <div className="mt-10 overflow-hidden rounded-[2rem] border border-tsl-dark-grey bg-[#0A0A0A] shadow-[0_28px_60px_-30px_rgba(2,20,38,0.55)]">
                 <div className="relative aspect-video w-full bg-black">
                   <iframe
                     src={`https://www.youtube.com/embed/${story.youtubeVideoId}?autoplay=1&mute=1&rel=0&modestbranding=1`}
@@ -143,14 +143,14 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                   />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-tsl-dark-grey/60 px-6 py-3.5 text-xs">
-                  <span className="font-mono uppercase tracking-wider text-tsl-grey">
+                  <span className="font-sans tracking-[0.01em] text-tsl-grey">
                     Episode playing &middot; Click sound icon in player to unmute
                   </span>
                   <a
                     href={`https://www.youtube.com/watch?v=${story.youtubeVideoId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-wider text-tsl-blue hover:underline"
+                    className="inline-flex items-center gap-1.5 font-sans font-bold tracking-[0.01em] text-tsl-blue hover:underline"
                   >
                     <span>Watch on YouTube</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -158,7 +158,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 </div>
               </div>
             ) : (
-              <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[28px] bg-tsl-surface sm:aspect-[16/8]">
+              <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(2,20,38,0.55)] sm:aspect-[16/8]">
                 <Image
                   src={story.coverImageUrl}
                   alt={story.title}
@@ -178,9 +178,9 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-3">
-              <aside className="space-y-8 rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated p-6 lg:sticky lg:top-28">
+              <aside className="space-y-8 rounded-[1.75rem] border border-tsl-surface-border bg-tsl-surface-elevated p-6 lg:sticky lg:top-28">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-tsl-blue">
+                  <p className="text-[10px] font-semibold tracking-[0.01em] text-tsl-blue">
                     Written by
                   </p>
                   <div className="mt-4 flex items-center gap-3">
@@ -195,10 +195,10 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                       />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-tsl-white">
+                      <p className="lens-serif text-lg text-tsl-white">
                         {story.author.name}
                       </p>
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-tsl-grey">
+                      <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                         {story.author.role}
                       </p>
                     </div>
@@ -209,7 +209,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
 
                 <div className="space-y-5">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                    <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                       Published
                     </p>
                     <p className="mt-1.5 text-sm font-medium text-tsl-white-soft">
@@ -217,7 +217,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                    <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                       Reading time
                     </p>
                     <p className="mt-1.5 text-sm font-medium text-tsl-white-soft">
@@ -225,7 +225,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey">
+                    <p className="text-[10px] tracking-[0.01em] text-tsl-grey">
                       Filed under
                     </p>
                     <p className="mt-1.5 text-sm font-semibold capitalize text-tsl-blue">
@@ -239,7 +239,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 <button
                   type="button"
                   aria-label="Share this story"
-                  className="flex w-full items-center justify-between rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
+                  className="flex min-h-11 w-full items-center justify-between rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[10px] font-semibold tracking-[0.01em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
                 >
                   Share story
                   <Share2 className="h-3.5 w-3.5" />
@@ -271,14 +271,14 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
                   <Link
                     href="/stories"
-                    className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-grey transition-colors hover:text-tsl-blue"
+                    className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-grey transition-colors hover:text-tsl-blue"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     More stories from the build
                   </Link>
                   <Link
                     href="/signup"
-                    className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-tsl-blue transition-colors hover:underline"
+                    className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.01em] text-tsl-blue transition-colors hover:underline"
                   >
                     Document your build
                     <ArrowUpRight className="h-3.5 w-3.5" />

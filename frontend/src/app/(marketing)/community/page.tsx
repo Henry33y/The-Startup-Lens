@@ -47,16 +47,16 @@ export default function CommunityPage() {
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       {/* Dark Masthead */}
-      <section className="pb-16 pt-32 sm:pb-24 sm:pt-40">
+      <section className="lens-panel-light relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-tsl-blue">
+            <span className="lens-eyebrow">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               TSL Community
-            </div>
+            </span>
             <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">
               Where Africa&apos;s unseen builders{" "}
-              <span className="text-tsl-blue">connect.</span>
+              <span className="lens-serif lens-highlight">connect.</span>
             </h1>
             <p className="mt-5 max-w-2xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
               Join our WhatsApp Community to meet fellow founders and operators,
@@ -72,18 +72,18 @@ export default function CommunityPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="grid gap-8 md:grid-cols-2">
             {/* WhatsApp Community */}
-            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg sm:p-9">
+            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(56,189,248,0.35)] sm:p-9">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tsl-blue/10 text-tsl-blue">
                     <MessageCircle className="h-6 w-6" />
                   </span>
-                  <span className="rounded-full bg-tsl-blue/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-blue">
+                  <span className="rounded-full bg-tsl-blue/10 px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-blue">
                     Interactive Group
                   </span>
                 </div>
 
-                <h2 className="mt-6 font-display text-2xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue sm:text-3xl">
+                <h2 className="mt-6 font-display text-2xl font-bold tracking-tight text-tsl-white group-hover:text-tsl-blue sm:text-3xl">
                   WhatsApp Community
                 </h2>
                 <p className="mt-3 font-inter text-sm leading-relaxed text-tsl-white-soft sm:text-base">
@@ -114,7 +114,7 @@ export default function CommunityPage() {
                   href={WHATSAPP_COMMUNITY_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <span>Join WhatsApp Community</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -123,18 +123,18 @@ export default function CommunityPage() {
             </div>
 
             {/* WhatsApp Channel */}
-            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:bg-tsl-surface hover:shadow-lg sm:p-9">
+            <div className="group flex flex-col justify-between rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated p-7 transition-all duration-300 hover:border-tsl-blue hover:shadow-[0_16px_40px_-18px_rgba(56,189,248,0.35)] sm:p-9">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tsl-blue/10 text-tsl-blue">
                     <Radio className="h-6 w-6" />
                   </span>
-                  <span className="rounded-full bg-tsl-blue/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-blue">
+                  <span className="rounded-full bg-tsl-blue/10 px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-blue">
                     Broadcasts
                   </span>
                 </div>
 
-                <h2 className="mt-6 font-display text-2xl font-bold uppercase tracking-tight text-tsl-white group-hover:text-tsl-blue sm:text-3xl">
+                <h2 className="mt-6 font-display text-2xl font-bold tracking-tight text-tsl-white group-hover:text-tsl-blue sm:text-3xl">
                   WhatsApp Channel
                 </h2>
                 <p className="mt-3 font-inter text-sm leading-relaxed text-tsl-white-soft sm:text-base">
@@ -164,7 +164,7 @@ export default function CommunityPage() {
                   href={WHATSAPP_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-tsl-blue bg-transparent px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-tsl-blue transition-colors hover:bg-tsl-blue hover:text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-tsl-blue bg-transparent px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-blue transition-colors hover:bg-tsl-blue hover:text-tsl-black"
                 >
                   <span>Follow WhatsApp Channel</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -179,7 +179,7 @@ export default function CommunityPage() {
       <section className="lens-section-blue py-16 sm:py-20">
         <div className="mx-auto flex w-full max-w-container flex-col items-start justify-between gap-6 px-6 sm:px-10 md:flex-row md:items-center lg:px-16 xl:px-20">
           <div>
-            <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-tsl-white sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-tsl-white sm:text-3xl">
               Want to put your startup on the Lens?
             </h2>
             <p className="mt-2 font-inter text-sm text-tsl-white-soft">
@@ -190,14 +190,14 @@ export default function CommunityPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-[#0284C7] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 min-h-11 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
             >
               <span>Create Builder Profile</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href="/submit"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-white transition-colors hover:bg-white/10"
             >
               <span>Pitch a Story</span>
             </Link>

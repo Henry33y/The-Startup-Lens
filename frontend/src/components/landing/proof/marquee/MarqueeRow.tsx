@@ -22,10 +22,10 @@ export default function MarqueeRow({ cities, direction }: MarqueeRowProps) {
               key={`${groupIndex}-${city.name}`}
               className="flex shrink-0 items-baseline gap-2 pr-12 sm:pr-16"
             >
-              <span className="font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white-soft/35 transition-colors duration-300 hover:text-tsl-white/80 sm:text-3xl">
+              <span className="font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white-soft/60 transition-colors duration-300 hover:text-tsl-white/80 sm:text-3xl">
                 {city.name}
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-tsl-grey/45">
+              <span className="text-[10px] tracking-[0.01em] text-tsl-grey">
                 {city.code}
               </span>
             </div>

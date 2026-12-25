@@ -119,69 +119,73 @@ export default function LoginPage() {
     <AuthSplitLayout mode="login">
       <div className="space-y-6">
         <div className="space-y-2">
-          <h1 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-900">
-            WELCOME BACK
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 font-sans">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-tsl-white">
+            Welcome <span className="lens-serif lens-highlight">back</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-tsl-grey font-sans">
             Sign in to access your builder radar, signals, and ecosystem index.
           </p>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200/80 flex items-start space-x-2.5 text-xs text-red-600 font-sans">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
+          <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-400/40 flex items-start space-x-2.5 text-xs text-red-300 font-sans">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
             <span>{error}</span>
           </div>
         )}
 
         {resetSent && (
-          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-start space-x-2.5 text-xs text-emerald-700 font-sans">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
+          <div role="status" className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-start space-x-2.5 text-xs text-emerald-300 font-sans">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
             <span>Password reset link sent to your email. Check your inbox!</span>
           </div>
         )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
-              EMAIL ADDRESS
+            <label htmlFor="login-email" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+              Email address
             </label>
             <input
+              id="login-email"
+              autoComplete="email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="founder@startup.africa"
-              className="w-full bg-slate-50/80 hover:bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 transition-all font-sans"
+              className="w-full bg-tsl-black-soft hover:border-tsl-blue/50 border border-tsl-grey/40 focus:bg-tsl-black-soft min-h-11 rounded-xl px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 transition-all font-sans"
             />
           </div>
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-mono uppercase tracking-wider text-slate-700 font-semibold block">
-                PASSWORD
+              <label htmlFor="login-password" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
+                Password
               </label>
               <button
                 type="button"
                 onClick={handleForgotPassword}
-                className="text-[11px] font-mono text-[#0284C7] hover:underline uppercase transition-colors"
+                className="text-[11px] font-sans text-tsl-blue hover:underline transition-colors"
               >
                 Forgot Password?
               </button>
             </div>
             <div className="relative">
               <input
+                id="login-password"
+                autoComplete="current-password"
                 type={showPassword ? "text" : "password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-50/80 hover:bg-slate-50 border border-slate-200 focus:bg-white rounded-xl px-4 py-3 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/15 transition-all font-sans"
+                className="w-full bg-tsl-black-soft hover:border-tsl-blue/50 border border-tsl-grey/40 focus:bg-tsl-black-soft min-h-11 rounded-xl px-4 py-3 pr-12 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 transition-all font-sans"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-tsl-grey hover:text-tsl-blue transition-colors"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -195,9 +199,9 @@ export default function LoginPage() {
               id="remember"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 rounded border-slate-300 bg-white text-[#0284C7] focus:ring-[#0284C7] focus:ring-offset-0 cursor-pointer accent-[#0284C7]"
+              className="h-5 w-5 rounded border-tsl-grey/50 bg-tsl-black-soft text-tsl-blue focus:ring-tsl-blue focus:ring-offset-0 cursor-pointer accent-[#38BDF8]"
             />
-            <label htmlFor="remember" className="text-xs text-slate-600 font-sans cursor-pointer select-none">
+            <label htmlFor="remember" className="text-xs text-tsl-white-soft font-sans cursor-pointer select-none">
               Remember this device for 30 days
             </label>
           </div>
@@ -205,17 +209,17 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="group relative mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-colors duration-300 hover:bg-[#00D4FF] hover:text-[#0A0A0A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="group relative mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#BFE6FA] px-6 py-3.5 font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
 
             {loading ? (
               <span className="relative z-10 flex items-center justify-center space-x-2">
                 <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>SIGNING IN...</span>
+                <span>Signing in...</span>
               </span>
             ) : (
               <span className="relative z-10 flex items-center justify-center space-x-2">
-                <span>SIGN IN TO THE LENS</span>
+                <span>Sign in to the Lens</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1.5" />
               </span>
             )}
@@ -224,9 +228,9 @@ export default function LoginPage() {
 
         <div className="relative flex items-center justify-center my-4">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-tsl-surface-border" />
           </div>
-          <span className="relative bg-[#F4F0E6] px-3 text-[10px] font-mono uppercase tracking-widest text-slate-400">
+          <span className="relative bg-tsl-surface px-3 text-[10px] font-sans tracking-[0.01em] text-tsl-grey">
             OR
           </span>
         </div>
@@ -235,26 +239,26 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={loading || googleLoading}
-          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-black/15 px-4 py-3 font-mono text-xs uppercase tracking-wider text-slate-800 transition-colors duration-200 hover:border-black/30 hover:bg-black/5 active:scale-[0.99] disabled:opacity-60"
+          className="group flex min-h-11 w-full items-center justify-center gap-3 rounded-full border border-tsl-surface-border px-4 py-3 font-sans text-sm font-medium text-tsl-white transition-colors duration-200 hover:border-tsl-blue/60 hover:bg-tsl-blue/10 active:scale-[0.99] disabled:opacity-60"
         >
           {googleLoading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-slate-500" />
-              <span>CONNECTING GOOGLE...</span>
+              <Loader2 className="w-4 h-4 animate-spin text-tsl-grey" />
+              <span>Connecting Google...</span>
             </>
           ) : (
             <>
               <GoogleIcon className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-              <span>SIGN IN WITH GOOGLE</span>
+              <span>Sign in with Google</span>
             </>
           )}
         </button>
 
         <div className="text-center pt-2">
-          <span className="text-xs text-slate-500 font-sans">Need an account? </span>
+          <span className="text-xs text-tsl-grey font-sans">Need an account? </span>
           <Link
             href="/signup"
-            className="text-xs font-mono uppercase tracking-wider text-[#0284C7] hover:text-slate-900 font-semibold transition-colors ml-1"
+            className="text-xs font-sans tracking-[0.01em] text-tsl-blue hover:text-tsl-white font-semibold transition-colors ml-1"
           >
             Join The Lens →
           </Link>

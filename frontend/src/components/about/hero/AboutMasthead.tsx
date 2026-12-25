@@ -20,7 +20,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function AboutMasthead() {
   return (
-    <section className="relative overflow-hidden pb-16 pt-44 sm:pb-20 sm:pt-52 lg:pt-56">
+    <section className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="lens-fade-y absolute inset-0">
         <Image
           src={HERO_IMAGE}
@@ -29,9 +29,9 @@ export default function AboutMasthead() {
           priority
           unoptimized
           sizes="100vw"
-          className="object-cover object-center opacity-60 grayscale-[30%]"
+          className="object-cover object-center opacity-60"
         />
-        <div className="absolute inset-0 bg-tsl-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F18]/90 via-[#0A0F18]/55 to-[#0A0F18]/35" />
       </div>
 
       <div className="relative mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -41,20 +41,20 @@ export default function AboutMasthead() {
           animate={{ opacity: 1 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
-          <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-tsl-grey">
+          <div className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             About the Lens
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-            <span>Vol. 01</span>
-            <span>{new Date().getFullYear()}</span>
-            <span>Across Africa</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="lens-chip">Vol. 01</span>
+            <span className="lens-chip">{new Date().getFullYear()}</span>
+            <span className="lens-chip">Across Africa</span>
           </div>
         </motion.div>
 
         <motion.h1
-          className="mt-10 max-w-5xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.22] tracking-[-0.06em] text-tsl-white"
+          className="mt-10 max-w-5xl font-inter text-[clamp(3rem,8vw,7rem)] font-semibold leading-[1.08] tracking-[-0.06em] text-tsl-white"
           initial={{ opacity: 0, y: ENTRANCE_OFFSET_PX }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
@@ -93,7 +93,7 @@ export default function AboutMasthead() {
         >
           <Link
             href="/discover"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-black transition-colors duration-300 hover:bg-tsl-white sm:w-auto"
+            className="lens-btn lens-btn-primary group w-full sm:w-auto"
           >
             <Compass className="h-4 w-4" />
             Explore the Lens
@@ -102,7 +102,7 @@ export default function AboutMasthead() {
 
           <Link
             href="/signup"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.06] px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-tsl-white transition-colors duration-300 hover:bg-white/[0.12] sm:w-auto"
+            className="lens-btn lens-btn-secondary group w-full sm:w-auto"
           >
             <UserPlus className="h-4 w-4" />
             Join the Lens
@@ -111,7 +111,7 @@ export default function AboutMasthead() {
         </motion.div>
 
         <motion.div
-          className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-tsl-dark-grey/60 pt-6 text-[10px] uppercase tracking-[0.18em] text-tsl-grey"
+          className="mt-12 flex flex-wrap items-center gap-2 border-t border-white/15 pt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{
@@ -119,12 +119,9 @@ export default function AboutMasthead() {
             delay: META_DELAY_SECONDS,
           }}
         >
-          {CITIES.map((city, index) => (
-            <span key={city} className="flex items-center gap-4">
+          {CITIES.map((city) => (
+            <span key={city} className="lens-chip">
               {city}
-              {index < CITIES.length - 1 && (
-                <span className="text-tsl-grey/40">/</span>
-              )}
             </span>
           ))}
         </motion.div>

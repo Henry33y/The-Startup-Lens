@@ -24,7 +24,7 @@ export default function SectionHeading({
     <Reveal>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+          <p className="lens-eyebrow">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             {eyebrow}
           </p>
@@ -43,7 +43,7 @@ export default function SectionHeading({
         {action && (
           <Link
             href={action.href}
-            className="group inline-flex shrink-0 items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-blue transition-colors hover:text-tsl-white"
+            className="lens-btn lens-btn-secondary group shrink-0"
           >
             {action.label}
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

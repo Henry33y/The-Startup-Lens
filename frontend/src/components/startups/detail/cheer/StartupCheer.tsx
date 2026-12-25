@@ -42,7 +42,7 @@ export default function StartupCheer({
       <section className="rounded-[28px] bg-tsl-surface-elevated p-6 sm:p-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-blue">
+            <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-blue">
               <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Community signal
             </p>
@@ -73,7 +73,7 @@ export default function StartupCheer({
                 ? `Remove your cheer for ${startupName}`
                 : `Cheer for ${startupName}`
             }
-            className={`group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${
+            className={`group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 font-display text-[10px] font-bold tracking-[0.01em] transition-colors duration-300 ${
               isCheering
                 ? "bg-tsl-blue text-tsl-black"
                 : "bg-white/[0.06] text-tsl-white hover:bg-white/[0.12]"

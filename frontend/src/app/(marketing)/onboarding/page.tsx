@@ -133,14 +133,14 @@ export default function OnboardingPage() {
   };
 
   return (
-    <main className="min-h-screen bg-tsl-black-soft text-tsl-white pb-24 pt-32">
-      <div className="mx-auto w-full max-w-2xl px-6 sm:px-10">
+    <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
+      <div className="lens-panel lens-panel-dark mx-auto w-full max-w-3xl px-6 py-12 sm:px-10 sm:py-14">
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-tsl-blue">
+            <p className="lens-eyebrow">
               Step {step} of 2 &middot; Builder Onboarding
             </p>
-            <h1 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-tsl-white sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-tsl-white sm:text-4xl">
               {step === 1 ? "Set up your builder profile" : "What are you building?"}
             </h1>
           </div>
@@ -162,12 +162,12 @@ export default function OnboardingPage() {
 
         <form
           onSubmit={handleFinish}
-          className="rounded-[28px] border border-tsl-surface-border bg-tsl-surface p-7 shadow-sm sm:p-10"
+          className="rounded-[2rem] border border-tsl-surface-border bg-tsl-surface p-7 shadow-sm sm:p-10"
         >
           {error && (
             <div
               role="alert"
-              className="mb-5 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-xs text-red-500"
+              className="mb-5 rounded-xl border border-red-400/50 bg-red-500/10 px-4 py-3 text-xs text-red-300"
             >
               {error}
             </div>
@@ -179,7 +179,7 @@ export default function OnboardingPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ob-name"
-                    className="font-mono text-xs uppercase text-tsl-grey"
+                    className="font-sans text-xs text-tsl-grey"
                   >
                     Full Name
                   </label>
@@ -190,13 +190,13 @@ export default function OnboardingPage() {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ob-username"
-                    className="font-mono text-xs uppercase text-tsl-grey"
+                    className="font-sans text-xs text-tsl-grey"
                   >
                     Username (lowercase, hyphens)
                   </label>
@@ -207,7 +207,7 @@ export default function OnboardingPage() {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="your-username"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
               </div>
@@ -216,7 +216,7 @@ export default function OnboardingPage() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ob-role"
-                    className="font-mono text-xs uppercase text-tsl-grey"
+                    className="font-sans text-xs text-tsl-grey"
                   >
                     Role
                   </label>
@@ -226,13 +226,13 @@ export default function OnboardingPage() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="Founder & CTO"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ob-city"
-                    className="font-mono text-xs uppercase text-tsl-grey"
+                    className="font-sans text-xs text-tsl-grey"
                   >
                     City
                   </label>
@@ -242,13 +242,13 @@ export default function OnboardingPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="Accra"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="ob-country"
-                    className="font-mono text-xs uppercase text-tsl-grey"
+                    className="font-sans text-xs text-tsl-grey"
                   >
                     Country
                   </label>
@@ -258,7 +258,7 @@ export default function OnboardingPage() {
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
                     placeholder="Ghana"
-                    className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                   />
                 </div>
               </div>
@@ -266,7 +266,7 @@ export default function OnboardingPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="ob-bio"
-                  className="font-mono text-xs uppercase text-tsl-grey"
+                  className="font-sans text-xs text-tsl-grey"
                 >
                   Short Bio (1&ndash;2 sentences)
                 </label>
@@ -276,12 +276,12 @@ export default function OnboardingPage() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="What are you building or exploring right now?"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs uppercase text-tsl-grey">
+                <span className="block font-sans text-xs text-tsl-grey">
                   Skills &amp; Focus Areas
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -292,10 +292,11 @@ export default function OnboardingPage() {
                         key={skill}
                         type="button"
                         onClick={() => toggleItem(skills, setSkills, skill)}
+                          aria-pressed={selected}
                         className={cn(
-                          "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                          "min-h-11 rounded-full px-3.5 py-1.5 font-sans text-xs transition-colors",
                           selected
-                            ? "bg-tsl-blue text-white font-semibold"
+                            ? "bg-tsl-blue text-tsl-black font-semibold"
                             : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                         )}
                       >
@@ -310,7 +311,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <span>Next: Your Build</span>
                   <ArrowRight className="h-4 w-4" />
@@ -322,7 +323,7 @@ export default function OnboardingPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="ob-startup"
-                  className="font-mono text-xs uppercase text-tsl-grey"
+                  className="font-sans text-xs text-tsl-grey"
                 >
                   Startup / Project Name
                 </label>
@@ -332,12 +333,12 @@ export default function OnboardingPage() {
                   value={startupName}
                   onChange={(e) => setStartupName(e.target.value)}
                   placeholder="e.g. Your startup name (or leave blank if exploring)"
-                  className="w-full rounded-xl border border-tsl-surface-border bg-tsl-black-soft px-4 py-3 text-sm text-tsl-white focus:border-tsl-blue focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-tsl-grey/40 bg-tsl-black-soft px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:border-tsl-blue focus:outline-none focus:ring-2 focus:ring-tsl-blue/40"
                 />
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs uppercase text-tsl-grey">
+                <span className="block font-sans text-xs text-tsl-grey">
                   Current Stage
                 </span>
                 <div className="grid grid-cols-3 gap-3">
@@ -346,10 +347,11 @@ export default function OnboardingPage() {
                       key={s}
                       type="button"
                       onClick={() => setStage(s)}
+                          aria-pressed={stage === s}
                       className={cn(
-                        "rounded-xl border py-3 font-display text-xs font-bold uppercase tracking-wider transition-colors",
+                        "min-h-11 rounded-xl border py-3 font-display text-xs font-bold tracking-[0.01em] transition-colors",
                         stage === s
-                          ? "border-tsl-blue bg-tsl-blue text-white"
+                          ? "border-tsl-blue bg-tsl-blue text-tsl-black"
                           : "border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                       )}
                     >
@@ -360,7 +362,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs uppercase text-tsl-grey">
+                <span className="block font-sans text-xs text-tsl-grey">
                   What are you looking for right now? (Matches you with peers)
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -374,9 +376,9 @@ export default function OnboardingPage() {
                           toggleItem(lookingFor, setLookingFor, tag)
                         }
                         className={cn(
-                          "rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors",
+                          "min-h-11 rounded-full px-3.5 py-1.5 font-sans text-xs transition-colors",
                           selected
-                            ? "bg-tsl-blue text-white font-semibold"
+                            ? "bg-tsl-blue text-tsl-black font-semibold"
                             : "border border-tsl-surface-border bg-tsl-black-soft text-tsl-grey hover:border-tsl-blue"
                         )}
                       >
@@ -391,7 +393,7 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-tsl-grey hover:text-tsl-white"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs text-tsl-grey hover:text-tsl-white"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span>Back</span>
@@ -400,7 +402,7 @@ export default function OnboardingPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-7 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {saving ? (
                     <span>Saving...</span>
@@ -416,7 +418,7 @@ export default function OnboardingPage() {
           )}
         </form>
 
-        <div className="mt-6 flex items-center justify-center gap-6 font-mono text-[11px] text-tsl-grey">
+        <div className="mt-6 flex items-center justify-center gap-6 font-sans text-[11px] text-tsl-grey">
           <span className="inline-flex items-center gap-1.5">
             <User className="h-3.5 w-3.5 text-tsl-blue" />
             Editable anytime

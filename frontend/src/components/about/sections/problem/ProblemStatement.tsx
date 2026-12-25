@@ -23,7 +23,7 @@ export default function ProblemStatement() {
     <section className="relative py-20 sm:py-28">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <Reveal>
-          <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
+          <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
             <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The problem
           </p>
@@ -55,7 +55,7 @@ export default function ProblemStatement() {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-5">
-            <blockquote className="border-l-2 border-tsl-blue pl-6 font-display text-lg font-semibold uppercase leading-snug tracking-[-0.01em] text-tsl-white sm:text-xl">
+            <blockquote className="border-l-2 border-tsl-blue pl-6 font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-tsl-white sm:text-xl">
               &ldquo;{QUOTE}&rdquo;
             </blockquote>
           </Reveal>

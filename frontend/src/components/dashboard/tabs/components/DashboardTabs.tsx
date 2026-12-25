@@ -42,7 +42,7 @@ const DashboardTabs = ({
                 onClick={() => onTabChange(tab.id)}
                 aria-pressed={active}
                 className={cn(
-                  "relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-colors duration-200",
+                  "relative inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium tracking-[-0.01em] transition-colors duration-200",
                   active
                     ? "font-bold text-white"
                     : "border border-tsl-surface-border bg-tsl-surface text-tsl-grey hover:border-tsl-blue hover:text-tsl-white"

@@ -39,11 +39,7 @@ export default function SectionIntro({
       )}
     >
       <motion.div
-        className={cn(
-          "flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em]",
-          isLight ? "text-tsl-black/50" : "text-tsl-grey",
-          isCentered && "justify-center"
-        )}
+        className={cn("lens-eyebrow", isCentered && "mx-auto")}
         initial={{ opacity: 0, y: INTRO_DISTANCE }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: VIEWPORT_MARGIN }}

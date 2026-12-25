@@ -140,14 +140,14 @@ export default function ServicesShowcase() {
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-tsl-blue">
+            <p className="font-sans text-xs tracking-[0.01em] text-tsl-blue">
               Core Capabilities
             </p>
             <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
               Select a service to explore what we deliver.
             </h2>
           </div>
-          <p className="font-mono text-xs uppercase tracking-widest text-tsl-grey">
+          <p className="font-sans text-xs tracking-[0.01em] text-tsl-grey">
             04 Flagship Services
           </p>
         </div>
@@ -161,9 +161,10 @@ export default function ServicesShowcase() {
                 <button
                   key={service.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setActiveId(service.id)}
                   className={cn(
-                    "group flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-200",
+                    "group flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black",
                     active
                       ? "border-tsl-blue bg-tsl-surface shadow-md"
                       : "border-tsl-surface-border bg-tsl-surface-elevated hover:border-tsl-blue/50 hover:bg-tsl-surface"
@@ -173,7 +174,7 @@ export default function ServicesShowcase() {
                     className={cn(
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors",
                       active
-                        ? "bg-tsl-blue text-white"
+                        ? "bg-tsl-blue text-tsl-black"
                         : "bg-tsl-blue/10 text-tsl-blue"
                     )}
                   >
@@ -182,13 +183,13 @@ export default function ServicesShowcase() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-tsl-blue">
+                      <span className="font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-blue">
                         {service.number}
                       </span>
                     </div>
-                    <h3 className="mt-1 font-display text-base font-bold uppercase tracking-tight text-tsl-white sm:text-lg">
+                    <span className="block mt-1 font-display text-base font-bold tracking-tight text-tsl-white sm:text-lg">
                       {service.title}
-                    </h3>
+                    </span>
                     <p className="mt-1 font-inter text-xs leading-relaxed text-tsl-grey">
                       {service.shortDesc}
                     </p>
@@ -203,7 +204,7 @@ export default function ServicesShowcase() {
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-tsl-surface-elevated">
                 <Image unoptimized
                   src={activeService.imageUrl}
-                  alt={activeService.title}
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
@@ -211,10 +212,10 @@ export default function ServicesShowcase() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
                 <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3 text-white">
                   <div>
-                    <span className="rounded-full bg-[#0284C7] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white">
+                    <span className="rounded-full bg-tsl-blue px-3 py-1 font-sans text-[10px] font-bold tracking-[0.01em] text-tsl-black">
                       Service {activeService.number}
                     </span>
-                    <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight sm:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                       {activeService.title}
                     </h3>
                   </div>
@@ -242,13 +243,13 @@ export default function ServicesShowcase() {
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-tsl-surface-border pt-6">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-tsl-grey">
+                    <span className="font-sans text-[10px] tracking-[0.01em] text-tsl-grey">
                       Best for:
                     </span>
                     {activeService.bestFor.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-tsl-blue/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase text-tsl-blue"
+                        className="rounded-full bg-tsl-blue/10 px-3 py-1 font-sans text-[10px] font-semibold text-tsl-blue"
                       >
                         {tag}
                       </span>
@@ -257,7 +258,7 @@ export default function ServicesShowcase() {
 
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold uppercase tracking-widest text-white transition-opacity hover:opacity-90"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
                   >
                     <span>Book this service</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -281,12 +282,12 @@ export default function ServicesShowcase() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-tsl-blue">
+                  <p className="font-sans text-[10px] tracking-[0.01em] text-tsl-blue">
                     Supporting Capability
                   </p>
-                  <h4 className="mt-1 font-display text-lg font-bold uppercase tracking-tight text-tsl-white">
+                  <h3 className="mt-1 font-display text-lg font-bold tracking-tight text-tsl-white">
                     {cap.title}
-                  </h4>
+                  </h3>
                   <p className="mt-1.5 font-inter text-sm leading-relaxed text-tsl-grey">
                     {cap.description}
                   </p>
