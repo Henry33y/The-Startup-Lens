@@ -23,7 +23,15 @@ export const createApp = (deps: AppDeps): Express => {
   app.use(requestId);
   app.use(
     cors({
-      origin: deps.env.corsOrigin,
+      origin: (origin, callback) => {
+        // Non-browser clients do not send Origin. Browser requests are
+        // credentialed, so only reflect exact origins from the allowlist.
+        if (!origin || deps.env.corsOrigins.includes("*") || deps.env.corsOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
     }),
   );

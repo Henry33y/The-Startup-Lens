@@ -45,7 +45,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `PORT` | `4000` | API port |
-| `CORS_ORIGIN` | `http://localhost:3000` | Exact allowed origin for credentialed requests |
+| `CORS_ORIGIN` | `http://localhost:3000` | Comma-separated exact allowed origins for credentialed requests |
 | `NODE_ENV` | `development` | `production` forces secure cookies |
 | `DATABASE_URL` | `postgres://tsl:tsl@localhost:5432/the_startup_lens` | Matches `docker-compose.yml`; non-local hosts use SSL automatically |
 | `JWT_SECRET` | development placeholder | Set a long random value in deployed environments |
@@ -58,7 +58,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 
 Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience, issuer, subject, and expiry against `GOOGLE_CLIENT_ID`. No Google SDK or client secret is needed for this ID-token flow. Use the same OAuth web client ID as the frontend `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, and add the frontend origins to that client's Authorized JavaScript origins in Google Cloud.
 
-For a deployed frontend and API on different origins, set `CORS_ORIGIN` to the exact frontend origin, `COOKIE_SECURE=true`, and `COOKIE_SAMESITE=none` so the browser accepts the cross-site session cookie. Same-site deployments can keep `COOKIE_SAMESITE=lax`.
+For a deployed frontend and API on different origins, set `CORS_ORIGIN` to the exact frontend origin (comma-separate multiple origins, such as production plus `http://localhost:3000` for local development against the deployed API), `COOKIE_SECURE=true`, and `COOKIE_SAMESITE=none` so the browser accepts the cross-site session cookie. Same-site deployments can keep `COOKIE_SAMESITE=lax`.
 
 ## Deploying the backend
 
@@ -69,7 +69,7 @@ Before deploying, create a production Postgres database (for example Neon, Supab
 - `DATABASE_URL`: the production Postgres connection string
 - `GOOGLE_CLIENT_ID`: the same Google OAuth web client ID used by the frontend
 
-The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
+The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app,http://localhost:3000,http://localhost`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
 
 ## API
 

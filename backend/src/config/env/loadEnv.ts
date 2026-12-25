@@ -9,7 +9,7 @@ const DEFAULT_DATABASE_URL = "postgres://tsl:tsl@localhost:5432/the_startup_lens
 
 export type AppEnv = {
   port: number;
-  corsOrigin: string;
+  corsOrigins: string[];
   nodeEnv: string;
   databaseUrl: string;
 };
@@ -23,7 +23,10 @@ export const loadEnv = (): AppEnv => {
 
   return {
     port,
-    corsOrigin: process.env.CORS_ORIGIN ?? DEFAULT_CORS_ORIGIN,
+    corsOrigins: (process.env.CORS_ORIGIN ?? DEFAULT_CORS_ORIGIN)
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
     nodeEnv: process.env.NODE_ENV ?? DEFAULT_NODE_ENV,
     databaseUrl: process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL,
   };
