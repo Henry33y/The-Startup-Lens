@@ -10,7 +10,7 @@ import { signAccessToken } from "../src/modules/auth/token/signAccessToken.js";
 
 const env = {
   port: 0,
-  corsOrigin: "*",
+  corsOrigins: ["https://the-startup-lens.vercel.app", "http://localhost:3000"],
   nodeEnv: "test",
   databaseUrl: "postgres://unused",
 };
@@ -202,4 +202,17 @@ test("founder drops return the documented response keys", async () => {
 
   assert.equal(detailResponse.status, 200);
   assert.equal(detailBody.data?.drop?.slug, "the-six-month-pivot");
+});
+
+test("CORS reflects only allowlisted browser origins", async () => {
+  const allowed = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: "http://localhost:3000" },
+  });
+  assert.equal(allowed.headers.get("access-control-allow-origin"), "http://localhost:3000");
+  assert.equal(allowed.headers.get("access-control-allow-credentials"), "true");
+
+  const blocked = await fetch(`${baseUrl}/api/health`, {
+    headers: { Origin: "https://example.com" },
+  });
+  assert.equal(blocked.headers.get("access-control-allow-origin"), null);
 });
