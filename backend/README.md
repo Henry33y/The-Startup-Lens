@@ -2,7 +2,7 @@
 
 Express + TypeScript API for The Startup Lens. It uses Postgres for persistence and JWT access tokens stored in an httpOnly cookie.
 
-The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend reads public content from this API with demo-data fallbacks, and auth, onboarding, dashboard, startup actions, and intake forms call it with cookie sessions.
+The data contract lives in `../frontend/docs/BACKEND_DATA_MODELS.md`. The Next.js frontend reads public content from this API with live records only, and auth, onboarding, dashboard, startup actions, and intake forms call it with cookie sessions.
 
 ## Stack
 
@@ -56,7 +56,9 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 | `COOKIE_DOMAIN` | unset | Only needed for cross-subdomain cookies |
 | `GOOGLE_CLIENT_ID` | unset | Required for `POST /api/auth/google` |
 
-Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience against `GOOGLE_CLIENT_ID`. No Google SDK is needed.
+Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience, issuer, subject, and expiry against `GOOGLE_CLIENT_ID`. No Google SDK or client secret is needed for this ID-token flow. Use the same OAuth web client ID as the frontend `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, and add the frontend origins to that client's Authorized JavaScript origins in Google Cloud.
+
+For a deployed frontend and API on different origins, set `CORS_ORIGIN` to the exact frontend origin, `COOKIE_SECURE=true`, and `COOKIE_SAMESITE=none` so the browser accepts the cross-site session cookie. Same-site deployments can keep `COOKIE_SAMESITE=lax`.
 
 ## API
 

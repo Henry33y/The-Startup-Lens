@@ -11,7 +11,7 @@ Monorepo for The Startup Lens: an editorial platform for discovering the builder
 | `frontend/docs/BACKEND_DATA_MODELS.md` | Source-of-truth data models and endpoint spec shared by both workspaces |
 | `.github/workflows/ci.yml` | Frontend and backend CI checks |
 
-The frontend reads public content from the backend API with demo-data fallbacks, and auth, onboarding, dashboard, startup actions, and intake forms use the API with cookie sessions. Legacy Firebase helpers remain in `frontend/src/lib/firebase`.
+The frontend reads public content from the backend API with live records only, and auth, onboarding, dashboard, startup actions, and intake forms use the API with cookie sessions. Legacy Firebase helpers remain in `frontend/src/lib/firebase`.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` to the backend base URL, which defaults to `http://localhost:4000/api`. See `frontend/README.md` for routes, environment variables, and design-system notes.
+Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` to the backend base URL, which defaults to `http://localhost:4000/api`. For Google login/signup, set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the frontend and the same client ID as `GOOGLE_CLIENT_ID` in the backend. See `frontend/README.md` for the Google Cloud origins and other environment variables.
 
 ## Backend
 

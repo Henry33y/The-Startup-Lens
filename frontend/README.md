@@ -42,6 +42,7 @@ Copy the values into `.env.local` for local development. The API base URL defaul
 ```bash
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:4000/api
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=
 ```
 
 Optional integrations:
@@ -54,6 +55,25 @@ NEXT_PUBLIC_WHATSAPP_CHANNEL_URL=
 ```
 
 The legacy Firebase helper in `src/lib/firebase/config.ts` still reads `NEXT_PUBLIC_FIREBASE_*` values, but current pages use the backend API.
+
+### Google sign-in
+
+The login and signup pages use Google Identity Services. The browser receives a Google ID token and sends it to `POST /api/auth/google`; the backend verifies it and sets the normal Startup Lens session cookie.
+
+Create one **Web application** OAuth client in Google Cloud / Google Auth Platform, then use its client ID in both places:
+
+- Frontend host: `NEXT_PUBLIC_GOOGLE_CLIENT_ID=<client-id>`
+- Backend host: `GOOGLE_CLIENT_ID=<same-client-id>`
+
+Add every origin that displays the button under **Authorized JavaScript origins**, with no path or trailing slash. For this project that normally means:
+
+```text
+http://localhost
+http://localhost:3000
+https://the-startup-lens.vercel.app
+```
+
+Add the production custom domain too when one is connected. No redirect URI is needed for this popup/ID-token flow. Because `NEXT_PUBLIC_*` values are bundled at build time, redeploy the frontend after changing `NEXT_PUBLIC_GOOGLE_CLIENT_ID` or `NEXT_PUBLIC_API_URL`.
 
 ## Routes
 
@@ -136,4 +156,4 @@ A separate backend job runs typecheck, tests, and build for `backend/`. Run the 
 
 ## Deployment
 
-The app deploys as a standard Next.js project, for example on Vercel. Set the environment variables above in the host, then run `npm run build`. The production server starts with `npm run start`.
+The app deploys as a standard Next.js project, for example on Vercel. Set the environment variables above in the host, including the deployed backend URL in `NEXT_PUBLIC_API_URL` and the Google client ID, then run `npm run build`. The production server starts with `npm run start`.
