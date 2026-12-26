@@ -12,7 +12,7 @@ export type SignupInput = {
   displayName: string;
 };
 
-const MIN_PASSWORD_LENGTH = 8;
+const MIN_PASSWORD_LENGTH = 10;
 
 export const signupWithEmail = async (pool: pg.Pool, input: SignupInput): Promise<User> => {
   const email = input.email.trim().toLowerCase();

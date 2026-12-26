@@ -6,6 +6,7 @@ import StoryFeed from "@/components/stories/feed/StoryFeed";
 import StoriesCTA from "@/components/stories/cta/StoriesCTA";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/stories" },
   title: "Stories from the Build | The Startup Lens",
   description:
     "The people, ideas, experiments and lessons behind Africa's emerging startups. Read authentic accounts of building early-stage companies across the continent.",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Stories from the Build | The Startup Lens",
     description:
       "The people, ideas, experiments and lessons behind Africa's emerging startups.",
-    url: "https://thestartuplens.com/stories",
+    url: "/stories",
     siteName: "The Startup Lens",
     images: [
       {

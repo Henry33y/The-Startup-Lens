@@ -31,27 +31,29 @@ export const ADMIN_ENTITIES: Record<string, EntityConfig> = {
   },
   startups: {
     table: "startups", orderBy: "featured DESC, created_at DESC", searchColumns: ["name", "slug", "tagline"],
-    patchFields: { featured: "boolean", status: "string", name: "string", tagline: "string", description: "string", cover_image_url: "string", logo_url: "string" },
+    patchFields: { featured: "boolean", status: "string", name: "string", slug: "string", tagline: "string", description: "string", problem: "string", solution: "string", category: "string", stage: "string", country: "string", city: "string", cover_image_url: "string", logo_url: "string", website_url: "string", source_url: "string" },
+    createFields: { name: "string", slug: "string", tagline: "string", description: "string", problem: "string", solution: "string", category: "string", stage: "string", country: "string", city: "string", cover_image_url: "string", logo_url: "string", website_url: "string", source_url: "string", featured: "boolean", status: "string" },
+    requiredOnCreate: ["name", "slug", "tagline", "description", "country"],
     deletable: true,
   },
   stories: {
     table: "stories", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "slug"],
-    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", youtube_video_id: "string" },
-    createFields: { title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", featured: "boolean", published: "boolean", youtube_video_id: "string" },
-    requiredOnCreate: ["title", "slug", "excerpt", "content", "cover_image_url"],
+    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", youtube_video_id: "string", source_url: "string" },
+    createFields: { title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", featured: "boolean", published: "boolean", youtube_video_id: "string", source_url: "string" },
+    requiredOnCreate: ["title", "slug", "excerpt", "content"],
     deletable: true,
   },
   "founder-drops": {
     table: "founder_drops", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "founder_name", "startup_name"],
-    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string" },
-    createFields: { title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string", featured: "boolean", published: "boolean" },
+    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string", source_url: "string" },
+    createFields: { title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string", source_url: "string", featured: "boolean", published: "boolean" },
     requiredOnCreate: ["title", "slug", "quote", "founder_name", "founder_role", "startup_name"],
     deletable: true,
   },
   events: {
     table: "events", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "location", "country"],
-    patchFields: { featured: "boolean", published: "boolean", title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string" },
-    createFields: { title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string", featured: "boolean", published: "boolean" },
+    patchFields: { featured: "boolean", published: "boolean", title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string", source_url: "string" },
+    createFields: { title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string", source_url: "string", featured: "boolean", published: "boolean" },
     requiredOnCreate: ["title", "date", "location", "country", "description"],
     deletable: true,
   },
@@ -179,12 +181,17 @@ export const createAdminRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
       const [columns, values] = pickFields(body, config.createFields);
       // Schema defaults for fields the admin form may omit.
       const defaults: Record<string, Record<string, unknown>> = {
-        stories: { category: "founder", reading_time: 4, author: JSON.stringify({ name: "The Startup Lens", role: "Editorial", avatarUrl: "" }) },
+        stories: { category: "founder", reading_time: 4, cover_image_url: "", author: JSON.stringify({ name: "The Startup Lens", role: "Editorial", avatarUrl: "" }) },
+        startups: { problem: "", solution: "", category: "AI", stage: "Launched", status: "published", founders: "[]" },
         "founder-drops": { avatar_url: "", video_thumbnail_url: "", duration: "" },
         events: { time: "", type: "In-Person", category: "Meetup", flyer_url: "", registration_url: "", registration_platform: "" },
       };
       for (const [field, value] of Object.entries(defaults[entity] ?? {})) {
         if (!columns.includes(field)) { columns.push(field); values.push(value); }
+      }
+      if (entity === "startups" && !columns.includes("founder_uid")) {
+        columns.push("founder_uid");
+        values.push(req.auth?.id);
       }
       const placeholders = columns.map((_, i) => `$${i + 1}`).join(", ");
       const result = await pool.query(

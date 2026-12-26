@@ -1,3 +1,7 @@
+"use client";
+
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
 import {
   Compass,
   Film,
@@ -18,10 +22,10 @@ const PILLARS = [
   },
   {
     id: "discovery",
-    name: "Discovery",
+    name: "Index",
     icon: Compass,
     headline:
-      "A clear way to explore emerging startups and ideas across regions.",
+      "A clear way to explore emerging startups and ideas, starting in Ghana.",
   },
   {
     id: "builders",
@@ -49,13 +53,15 @@ const PILLARS = [
 const REVEAL_DELAY_SECONDS = 0.05;
 
 export default function PlatformPillars() {
+  const content = useSiteSection("about.pillars", SECTION_DEFAULTS["about.pillars"]);
+  if (!content.visible) return null;
   return (
     <section className="relative py-20 sm:py-28">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <SectionHeading
-          eyebrow="What we're building"
-          title="One lens, five surfaces."
-          description="The Startup Lens is expanding into an interconnected platform where discovery, builder identity, storytelling, and community operate as one ecosystem."
+          eyebrow={content.eyebrow}
+          title={`${content.headlineLead} ${content.headlineHighlight}`}
+          description={content.description}
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Play, ArrowUpRight, Clock } from "lucide-react";
-import { fetchPublicFounderDrops } from "@/lib/api/public";
+import { fetchPublicFounderDrops, fetchPublicSiteContent } from "@/lib/api/public";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/founder-drops" },
   title: "Founder Drops | The Startup Lens",
   description:
-    "Raw, unvarnished 2-minute video lessons and hard-won insights from African founders building in the trenches.",
+    "Founder videos and interviews, linked to the original source.",
   openGraph: {
     title: "Founder Drops | The Startup Lens",
-    description: "Raw 2-minute video lessons from African founders building in the trenches.",
-    url: "https://thestartuplens.com/founder-drops",
+    description: "Founders in their own words.",
+    url: "/founder-drops",
     siteName: "The Startup Lens",
     images: [
       {
@@ -27,25 +29,26 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Founder Drops | The Startup Lens",
-    description: "Raw 2-minute video lessons from African founders.",
+    description: "Founders in their own words.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };
 
 export default async function FounderDropsPage() {
-  const drops = await fetchPublicFounderDrops();
+  const [drops, siteContent] = await Promise.all([fetchPublicFounderDrops(), fetchPublicSiteContent()]);
+  const content = resolveContent(SECTION_DEFAULTS["founderDrops.page"], siteContent["founderDrops.page"]);
 
   return (
     <main className="min-h-screen px-3 pb-3 pt-[92px] sm:px-5 sm:pb-5 sm:pt-[104px]">
       <div className="lens-panel lens-panel-dark mx-auto w-full max-w-[1400px] space-y-14 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
 
         <div className="space-y-6 max-w-3xl">
-          <span className="lens-eyebrow">Raw signal · Trench lessons</span>
+          <span className="lens-eyebrow">{content.eyebrow}</span>
           <h1 className="heading-hero text-tsl-white">
-            Founder <span className="lens-serif lens-highlight">drops.</span>
+            {content.headlineLead} <span className="lens-serif">{content.headlineHighlight}</span>
           </h1>
           <p className="text-tsl-white-soft text-lg sm:text-xl font-sans leading-relaxed">
-            No PR polish. No generic advice. Direct 2-minute video reflections from African founders encountering reality and adapting in real-time.
+            {content.description}
           </p>
         </div>
 
@@ -103,7 +106,7 @@ export default async function FounderDropsPage() {
               <div className="p-6 pt-0 border-t border-tsl-dark-grey/60 mt-4 flex items-center justify-between">
                 <div className="flex items-center space-x-3 pt-4">
                   <div className="relative w-9 h-9 rounded-full overflow-hidden border border-tsl-dark-grey shrink-0">
-                    <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
+                    {drop.avatarUrl ? <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" /> : <span className="flex h-full items-center justify-center bg-[#12202F] text-sm font-semibold text-white" aria-hidden="true">{drop.founderName.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>}
                   </div>
                   <div>
                     <div className="lens-serif text-base text-tsl-white">{drop.founderName}</div>

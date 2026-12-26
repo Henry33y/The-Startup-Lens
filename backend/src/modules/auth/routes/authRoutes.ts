@@ -7,6 +7,7 @@ import { loginController } from "../controller/login/loginController.js";
 import { logoutController } from "../controller/logout/logoutController.js";
 import { meController } from "../controller/me/meController.js";
 import { signupController } from "../controller/signup/signupController.js";
+import { successEnvelope } from "../../../http/response/envelope.js";
 
 export const createAuthRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
   const router = Router();
@@ -17,6 +18,14 @@ export const createAuthRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
   router.post("/logout", logoutController(auth));
   // /me is protected by cookie auth; the controller reads req.auth.id set by middleware.
   router.get("/me", requireAuth(auth), meController(pool, auth));
+  router.delete("/me", requireAuth(auth), async (req, res, next) => {
+    try {
+      if (!req.auth) throw new Error("Authentication required");
+      await pool.query("DELETE FROM users WHERE id = $1", [req.auth.id]);
+      res.clearCookie(auth.jwtCookieName, { httpOnly: true, secure: auth.cookieSecure, sameSite: auth.cookieSameSite, path: "/" });
+      res.json(successEnvelope({ httpStatus: 200, message: "Account deleted", data: { deleted: true }, code: "ACCOUNT_DELETED", requestId: req.requestId }));
+    } catch (error) { next(error); }
+  });
 
   return router;
 };

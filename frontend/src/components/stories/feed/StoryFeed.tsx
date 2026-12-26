@@ -98,12 +98,14 @@ export default function StoryFeed({ stories }: StoryFeedProps) {
                 No stories in this category yet
               </p>
               <p className="mt-2 font-inter text-sm text-tsl-grey">
-                Check back soon as we document more builders across the
-                continent.
+                Our founding-cohort stories are being published now — check back soon, or pitch yours.
               </p>
             </div>
           ) : activeCategory === "all" ? (
             <div className="space-y-8 sm:space-y-10">
+              {filteredStories.length === 1 && (
+                <StoryCard story={filteredStories[0]} variant="wide" priority />
+              )}
               {filteredStories.length >= 2 && (
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 sm:gap-8">
                   <StoryCard story={filteredStories[0]} priority />

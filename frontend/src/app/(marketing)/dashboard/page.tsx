@@ -19,6 +19,7 @@ import type { DashboardTab } from "@/components/dashboard/tabs/model/dashboardTa
 import {
   getCurrentUserApi,
   logoutApi,
+  deleteAccountApi,
   notifyAuthStateChanged,
 } from "@/lib/api/auth";
 import {
@@ -379,6 +380,31 @@ const BuilderDashboardPage = () => {
               )}
             </motion.div>
           </AnimatePresence>
+        </div>
+      </section>
+
+      <section className="px-3 pb-10 sm:px-5">
+        <div className="mx-auto w-full max-w-[1400px] rounded-[2rem] border border-red-300/25 bg-red-500/[0.06] px-6 py-8 sm:px-10">
+          <h2 className="font-display text-xl font-bold">Delete account</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
+            Permanently delete your account, builder profile and stored profile picture. This cannot be undone.
+          </p>
+          <button
+            type="button"
+            className="mt-5 inline-flex min-h-11 items-center rounded-full border border-red-300/40 px-6 py-3 text-sm font-semibold text-red-200 hover:bg-red-500/10"
+            onClick={async () => {
+              if (!window.confirm("Delete your account and builder profile permanently?")) return;
+              try {
+                await deleteAccountApi();
+                notifyAuthStateChanged();
+                router.replace("/");
+              } catch {
+                flashError("Could not delete your account. Contact thestartuplens2@gmail.com and we will delete it for you.");
+              }
+            }}
+          >
+            Delete my account
+          </button>
         </div>
       </section>
 

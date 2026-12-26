@@ -16,7 +16,6 @@ export default function AfricaOutline({ className }: AfricaOutlineProps) {
       aria-hidden="true"
       fill
       priority
-      unoptimized
       sizes="(max-width: 768px) 80vw, 460px"
       className={cn("object-contain invert opacity-[0.14]", className)}
     />

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact The Team | The Startup Lens",
   description:
-    "Reach The Startup Lens research bureau, editorial reporters, or partnership desk.",
+    "Story tips, partnership enquiries, event coverage and corrections — contact The Startup Lens.",
   openGraph: {
     title: "Contact The Team | The Startup Lens",
     description:
-      "Reach The Startup Lens research bureau, editorial reporters, or partnership desk.",
-    url: "https://thestartuplens.com/contact",
+      "Story tips, partnership enquiries, event coverage and corrections — contact The Startup Lens.",
+    url: "/contact",
     siteName: "The Startup Lens",
     images: [
       {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact The Team | The Startup Lens",
     description:
-      "Reach The Startup Lens research bureau, editorial reporters, or partnership desk.",
+      "Story tips, partnership enquiries, event coverage and corrections — contact The Startup Lens.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };

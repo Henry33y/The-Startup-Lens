@@ -11,6 +11,10 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [enquiryType, setEnquiryType] = useState("Story tip");
+  const [eventDate, setEventDate] = useState("");
+  const [location, setLocation] = useState("");
+  const [budget, setBudget] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +36,7 @@ export default function ContactPage() {
       await submitContactApi({
         name: name.trim(),
         email: email.trim(),
-        message: message.trim(),
+        message: [`Enquiry: ${enquiryType}`, eventDate ? `Date: ${eventDate}` : "", location ? `Location: ${location}` : "", budget ? `Budget: ${budget}` : "", "", message.trim()].filter(Boolean).join("\n"),
       });
       setSubmitted(true);
     } catch (err) {
@@ -66,10 +70,10 @@ export default function ContactPage() {
             <div className="surface-card p-6 sm:p-8 space-y-6 border border-tsl-dark-grey">
               <div className="space-y-2">
                 <h2 className="font-display text-xl font-bold text-tsl-white">
-                  Editorial tip line
+                  Story tips & corrections
                 </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
-                  Have an unreleased product drop or confidential ecosystem development?
+                  Building something, spotted a builder we should document, or need a correction?
                 </p>
                 <a href={`mailto:${content.editorialEmail}`} className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
                   {content.editorialEmail}
@@ -78,10 +82,10 @@ export default function ContactPage() {
 
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
                 <h2 className="font-display text-xl font-bold text-tsl-white">
-                  Partnerships & syndicates
+                  Partnerships & event coverage
                 </h2>
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
-                  For venture syndicates, accelerators, and university engineering labs looking to integrate with our builder database.
+                  For event organisers, accelerators, universities and brands. Event coverage from GH₵800; tell us the date, location and budget.
                 </p>
                 <a href={`mailto:${content.partnershipsEmail}`} className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
                   {content.partnershipsEmail}
@@ -91,12 +95,10 @@ export default function ContactPage() {
               <div className="pt-4 border-t border-tsl-dark-grey/60 space-y-2">
                 <div className="flex items-center space-x-2 text-xs font-sans text-tsl-grey">
                   <MapPin className="w-3.5 h-3.5 text-tsl-blue" />
-                  <span>Regional hubs</span>
+                  <span>Based in</span>
                 </div>
                 <div className="text-xs text-tsl-white-soft font-sans space-y-1">
-                  <div>• Lagos: Victoria Island</div>
-                  <div>• Nairobi: Kilimani</div>
-                  <div>• Accra: Airport Residential</div>
+                  <div>Accra, Ghana — covering Ghana first, growing across Africa.</div>
                 </div>
               </div>
             </div>
@@ -114,7 +116,7 @@ export default function ContactPage() {
                     Message sent
                   </h2>
                   <p className="text-sm text-tsl-white-soft font-sans">
-                    Thank you, <span className="text-tsl-blue font-bold">{name}</span>. Our desk has received your note and will reply promptly.
+                    Thank you, <span className="text-tsl-blue font-bold">{name}</span>. We have received your note and will reply when we can help.
                   </p>
                 </div>
 
@@ -160,6 +162,29 @@ export default function ContactPage() {
                       placeholder="samuel@domain.com"
                       className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans"
                     />
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-type" className="text-xs font-sans text-tsl-grey">Enquiry type</label>
+                      <select id="contact-type" value={enquiryType} onChange={(e) => setEnquiryType(e.target.value)} className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans">
+                        {["Story tip", "Event coverage", "Partnership", "Featured placement", "Correction / removal", "Other"].map((option) => (
+                          <option key={option} value={option}>{option}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-date" className="text-xs font-sans text-tsl-grey">Event date (if relevant)</label>
+                      <input id="contact-date" type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-location" className="text-xs font-sans text-tsl-grey">Location</label>
+                      <input id="contact-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Accra, Ghana" className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="contact-budget" className="text-xs font-sans text-tsl-grey">Budget range (GH₵)</label>
+                      <input id="contact-budget" type="text" inputMode="numeric" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="e.g. 800–1,500" className="w-full min-h-11 bg-tsl-black-soft border border-tsl-grey/40 px-4 py-3 text-base sm:text-sm text-tsl-white placeholder:text-tsl-grey focus:outline-none focus:border-tsl-blue focus:ring-2 focus:ring-tsl-blue/40 font-sans" />
+                    </div>
                   </div>
 
                   <div className="space-y-1.5">

@@ -57,6 +57,10 @@ export async function logoutApi(): Promise<void> {
   });
 }
 
+export async function deleteAccountApi(): Promise<void> {
+  await apiFetch<{ deleted: boolean }>("/auth/me", { method: "DELETE" });
+}
+
 export const AUTH_STATE_CHANGED_EVENT = "tsl:auth-state-changed";
 
 // The navbar lives in the root layout, so it does not remount when a page

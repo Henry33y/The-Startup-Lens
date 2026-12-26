@@ -6,8 +6,11 @@ import {
   MessageCircle,
   Radio,
 } from "lucide-react";
+import { fetchPublicSiteContent } from "@/lib/api/public";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/community" },
   title: "Join the Community | The Startup Lens",
   description:
     "Join The Startup Lens WhatsApp Community to connect with African founders and builders, or follow our WhatsApp Channel for new episodes and events.",
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
     title: "Join the Community | The Startup Lens",
     description:
       "Join The Startup Lens WhatsApp Community and Channel for builders across Africa.",
-    url: "https://thestartuplens.com/community",
+    url: "/community",
     siteName: "The Startup Lens",
     images: [
       {
@@ -37,13 +40,15 @@ export const metadata: Metadata = {
   },
 };
 
-const WHATSAPP_COMMUNITY_URL =
-  process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL || "https://chat.whatsapp.com";
+const WHATSAPP_COMMUNITY_URL = process.env.NEXT_PUBLIC_WHATSAPP_COMMUNITY_URL || "";
 
-const WHATSAPP_CHANNEL_URL =
-  process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || "https://whatsapp.com/channel";
+const WHATSAPP_CHANNEL_URL = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL || "";
 
-export default function CommunityPage() {
+export default async function CommunityPage() {
+  const siteContent = await fetchPublicSiteContent();
+  const content = resolveContent(SECTION_DEFAULTS["community.page"], siteContent["community.page"]);
+  const communityUrl = content.whatsappCommunityUrl || WHATSAPP_COMMUNITY_URL;
+  const channelUrl = content.whatsappChannelUrl || WHATSAPP_CHANNEL_URL;
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       {/* Dark Masthead */}
@@ -51,16 +56,14 @@ export default function CommunityPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-3xl">
             <span className="lens-eyebrow">
-              TSL Community
+              {content.eyebrow}
             </span>
             <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">
-              Where Africa&apos;s unseen builders{" "}
-              <span className="lens-serif lens-highlight">connect.</span>
+              {content.headlineLead}{" "}
+              <span className="lens-serif">{content.headlineHighlight}</span>
             </h1>
             <p className="mt-5 max-w-2xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
-              Join our WhatsApp Community to meet fellow founders and operators,
-              or follow our WhatsApp Channel for new episodes, events, and
-              ecosystem drops.
+              {content.description}
             </p>
           </div>
         </div>
@@ -94,7 +97,7 @@ export default function CommunityPage() {
                 <ul className="mt-6 space-y-2.5 border-t border-tsl-surface-border pt-5">
                   {[
                     "Share what you're building & get peer feedback",
-                    "Connect with builders across Accra, Lagos, Nairobi & more",
+                    "Connect with builders across Ghana and beyond",
                     "Early access to pitch jams, meetups & demo days",
                   ].map((item) => (
                     <li
@@ -110,12 +113,12 @@ export default function CommunityPage() {
 
               <div className="mt-8">
                 <a
-                  href={WHATSAPP_COMMUNITY_URL}
+                  href={communityUrl || "/contact"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsl-blue px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
-                  <span>Join WhatsApp Community</span>
+                  <span>{communityUrl ? "Join WhatsApp Community" : "Request an invite"}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
@@ -160,12 +163,12 @@ export default function CommunityPage() {
 
               <div className="mt-8">
                 <a
-                  href={WHATSAPP_CHANNEL_URL}
+                  href={channelUrl || "/contact"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-tsl-blue bg-transparent px-6 py-3.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-blue transition-colors hover:bg-tsl-blue hover:text-tsl-black"
                 >
-                  <span>Follow WhatsApp Channel</span>
+                  <span>{channelUrl ? "Follow WhatsApp Channel" : "Ask for the channel link"}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>

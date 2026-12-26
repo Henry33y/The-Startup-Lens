@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/shared/motion/Reveal";
 import JourneyTimeline from "@/components/builders/detail/timeline/JourneyTimeline";
+import ConnectButton from "@/components/builders/ConnectButton";
 import { getBuilderProfileData } from "@/components/builders/detail/model/builderProfile";
 import {
   fetchPublicBuilderByUsername,
@@ -42,11 +43,12 @@ export async function generateMetadata({
 
   return {
     title,
+    alternates: { canonical: `/builders/${builder.username}` },
     description: builder.bio,
     openGraph: {
       title,
       description: builder.bio,
-      url: `https://thestartuplens.com/builders/${builder.username}`,
+      url: `/builders/${builder.username}`,
       siteName: "The Startup Lens",
       type: "profile",
       images: builder.avatarUrl
@@ -124,7 +126,7 @@ export default async function BuilderProfilePage({
                     {builder.featured && (
                       <ShieldCheck
                         className="h-7 w-7 shrink-0 text-tsl-blue sm:h-9 sm:w-9"
-                        aria-label="Verified builder"
+                        aria-label="Featured builder"
                       />
                     )}
                   </h1>
@@ -146,13 +148,7 @@ export default async function BuilderProfilePage({
                 </div>
               </div>
 
-              <Link
-                href="/signup"
-                className="lens-btn lens-btn-primary group shrink-0"
-              >
-                Connect with builder
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              <ConnectButton username={builder.username} name={builder.displayName} />
             </div>
           </header>
         </Reveal>

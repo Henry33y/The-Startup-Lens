@@ -181,7 +181,7 @@ export default function StartupDirectory({
                 className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
                 <p className="font-display text-xl font-bold text-tsl-white">
-                  No startups match thoses
+                  No startups match those filters
                 </p>
                 <p className="mt-2 font-inter text-sm text-tsl-grey">
                   Try another city, stage, or a broader search.

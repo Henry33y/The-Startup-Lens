@@ -29,6 +29,8 @@ export type StartupRow = {
   cheers_count: number;
   featured: boolean;
   status: StartupStatus;
+  website_url?: string | null;
+  source_url?: string | null;
   created_at: Date;
   updated_at: Date;
 };
@@ -58,6 +60,8 @@ export const mapStartupRow = (row: StartupRow): Startup => {
     cheersCount: row.cheers_count,
     featured: row.featured,
     status: row.status,
+    ...(row.website_url ? { websiteUrl: row.website_url } : {}),
+    ...(row.source_url ? { sourceUrl: row.source_url } : {}),
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
   };

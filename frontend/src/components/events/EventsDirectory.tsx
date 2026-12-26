@@ -243,7 +243,7 @@ export default function EventsDirectory({ events }: { events: EventItem[] }) {
         {filteredEvents.length === 0 ? (
           <div className="mt-10 rounded-[24px] border border-tsl-surface-border bg-tsl-surface-elevated p-12 text-center">
             <p className="font-display text-xl font-bold text-tsl-white">
-              No events match thoses
+              No events match those filters
             </p>
             <p className="mt-2 font-inter text-sm text-tsl-grey">
               Try switching category, format, or clearing your search.

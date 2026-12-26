@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Clock, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
+import ShareButton from "@/components/shared/ShareButton";
+import { APP_URL } from "@/lib/site";
 import { fetchPublicStoryBySlug } from "@/lib/api/public";
 import Reveal from "@/components/shared/motion/Reveal";
 import ReadingProgress from "@/components/stories/detail/progress/ReadingProgress";
@@ -27,11 +29,12 @@ export async function generateMetadata({
 
   return {
     title,
+    alternates: { canonical: `/stories/${story.slug}` },
     description: story.excerpt,
     openGraph: {
       title,
       description: story.excerpt,
-      url: `https://thestartuplens.com/stories/${story.slug}`,
+      url: `/stories/${story.slug}`,
       siteName: "The Startup Lens",
       type: "article",
       images: story.coverImageUrl
@@ -83,7 +86,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
     publisher: {
       "@type": "Organization",
       name: "The Startup Lens",
-      url: "https://thestartuplens.com",
+      url: APP_URL,
     },
   };
 
@@ -158,7 +161,8 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                 </div>
               </div>
             ) : (
-              <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(2,20,38,0.55)] sm:aspect-[16/8]">
+              <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[2rem] bg-[#12202F] shadow-[0_28px_60px_-30px_rgba(2,20,38,0.55)] sm:aspect-[16/8]">
+                {story.coverImageUrl ? (
                 <Image
                   src={story.coverImageUrl}
                   alt={story.title}
@@ -168,6 +172,9 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                   sizes="(max-width: 1280px) 100vw, 1200px"
                   className="object-cover"
                 />
+                ) : (
+                  <div className="flex h-full items-center justify-center px-8 text-center font-display text-3xl font-semibold text-white">{story.title}</div>
+                )}
               </div>
             )}
           </Reveal>
@@ -184,7 +191,8 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                     Written by
                   </p>
                   <div className="mt-4 flex items-center gap-3">
-                    <div className="relative h-11 w-11 overflow-hidden rounded-full">
+                    <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#12202F] font-semibold text-white">
+                      {story.author.avatarUrl ? (
                       <Image
                         src={story.author.avatarUrl}
                         alt={story.author.name}
@@ -193,6 +201,9 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                         sizes="44px"
                         className="object-cover"
                       />
+                      ) : (
+                        <span aria-hidden="true">{story.author.name.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>
+                      )}
                     </div>
                     <div>
                       <p className="lens-serif text-lg text-tsl-white">
@@ -236,14 +247,7 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
 
                 <div className="h-px w-full bg-tsl-surface-border" />
 
-                <button
-                  type="button"
-                  aria-label="Share this story"
-                  className="flex min-h-11 w-full items-center justify-between rounded-full border border-tsl-surface-border bg-tsl-surface px-4 py-2.5 text-[10px] font-semibold tracking-[0.01em] text-tsl-white transition-colors hover:border-tsl-blue hover:text-tsl-blue"
-                >
-                  Share story
-                  <Share2 className="h-3.5 w-3.5" />
-                </button>
+                <ShareButton title={story.title} text={story.excerpt} />
               </aside>
             </Reveal>
 
@@ -259,7 +263,16 @@ export default async function StoryDetailPage({ params }: StoryDetailPageProps) 
                           : undefined
                       }
                     >
-                      {paragraph}
+                      {paragraph.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g).map((part, partIndex) => {
+                        const match = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+                        return match ? (
+                          <a key={partIndex} href={match[2]} target="_blank" rel="noopener noreferrer" className="text-tsl-blue underline underline-offset-4 hover:no-underline">
+                            {match[1]}
+                          </a>
+                        ) : (
+                          <span key={partIndex}>{part}</span>
+                        );
+                      })}
                     </p>
                   ))
                 ) : (

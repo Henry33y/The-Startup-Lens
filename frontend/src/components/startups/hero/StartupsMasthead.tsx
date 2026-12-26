@@ -1,17 +1,13 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import Image from "next/image";
 import { motion } from "framer-motion";
-import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 import type { PublicStartup } from "@/lib/api/public";
 
 const HERO_IMAGE = "/logos/pexels-kingjulas-10353711 (1).jpg";
-const ROTATING_PHRASES = [
-  "everyday life.",
-  "the market.",
-  "what's next.",
-];
-const ROTATION_INTERVAL_MS = 3000;
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
 const COPY_DELAY_SECONDS = 0.12;
@@ -26,6 +22,8 @@ interface StartupsMastheadProps {
 export default function StartupsMasthead({
   startups,
 }: StartupsMastheadProps) {
+  const content = useSiteSection("startups.masthead", SECTION_DEFAULTS["startups.masthead"]);
+  if (!content.visible) return null;
   const cities = Array.from(
     new Set(startups.map((startup) => startup.city).filter(Boolean))
   );
@@ -51,12 +49,12 @@ export default function StartupsMasthead({
       <div className="relative mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="lens-eyebrow">
-            The Index
+            {content.eyebrow}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="lens-chip">Vol. 01</span>
             <span className="lens-chip">{new Date().getFullYear()}</span>
-            <span className="lens-chip">{startups.length} ventures</span>
+            {startups.length > 0 ? <span className="lens-chip">{startups.length} ventures</span> : null}
           </div>
         </div>
 
@@ -66,12 +64,9 @@ export default function StartupsMasthead({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
-          Ideas shaping
+          {content.headlineLead}
           <br />
-          <LensRotatingText
-            texts={ROTATING_PHRASES}
-            rotationInterval={ROTATION_INTERVAL_MS}
-          />
+          <span className="lens-serif">{content.headlineHighlight}</span>
         </motion.h1>
 
         <motion.p
@@ -84,8 +79,7 @@ export default function StartupsMasthead({
             ease: EASE,
           }}
         >
-          The problems people live with, the founders building around them, and
-          the reality on the ground before anyone calls it a market.
+          {content.description}
         </motion.p>
 
         <motion.div

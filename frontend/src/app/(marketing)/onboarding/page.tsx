@@ -118,7 +118,7 @@ export default function OnboardingPage() {
         avatarUrl,
         skills: skills.length > 0 ? skills : ["Product"],
         lookingFor: lookingFor.length > 0 ? lookingFor : ["Feedback"],
-        startupName: startupName.trim() || "Stealth Build",
+        startupName: startupName.trim() || "Independent builder",
         stage,
       });
       router.push("/dashboard");

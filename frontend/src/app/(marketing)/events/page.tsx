@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { fetchPublicEvents } from "@/lib/api/public";
+import { fetchPublicEvents, fetchPublicSiteContent } from "@/lib/api/public";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 import EventsDirectory from "@/components/events/EventsDirectory";
 
 export const metadata: Metadata = {
-  title: "Events & Hubs | The Startup Lens",
+  alternates: { canonical: "/events" },
+  title: "Events | The Startup Lens",
   description:
-    "Discover and register for early-stage demo days, hackathons, workshops, and founder meetups across Accra, Lagos, Nairobi, Kigali, and Dakar.",
+    "Upcoming startup, tech and business events we are tracking and covering, starting in Accra.",
   openGraph: {
-    title: "Events & Hubs | The Startup Lens",
+    title: "Events | The Startup Lens",
     description:
-      "Discover and register for early-stage demo days, hackathons, and ecosystem gatherings across Africa.",
-    url: "https://thestartuplens.com/events",
+      "Startup and business gatherings worth showing up for.",
+    url: "/events",
     siteName: "The Startup Lens",
     images: [
       {
@@ -27,14 +29,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Events & Hubs | The Startup Lens",
-    description: "Discover and register for African tech events and founder meetups.",
+    title: "Events | The Startup Lens",
+    description: "Events worth showing up for, starting in Accra.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };
 
 export default async function EventsPage() {
-  const events = await fetchPublicEvents();
+  const [events, siteContent] = await Promise.all([fetchPublicEvents(), fetchPublicSiteContent()]);
+  const content = resolveContent(SECTION_DEFAULTS["events.page"], siteContent["events.page"]);
 
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
@@ -42,14 +45,13 @@ export default async function EventsPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-3xl">
             <span className="lens-eyebrow">
-              Ecosystem gatherings
+              {content.eyebrow}
             </span>
             <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">
-              Events &amp; <span className="lens-serif lens-highlight">founder hubs.</span>
+              {content.headlineLead} <span className="lens-serif">{content.headlineHighlight}</span>
             </h1>
             <p className="mt-5 max-w-xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
-              Browse upcoming demo days, hackathons, workshops, and meetups —
-              and register directly on each event&apos;s platform.
+              {content.description}
             </p>
           </div>
         </div>

@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowLeft, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy & Data Architecture | The Startup Lens",
-  description: "Privacy policy, data sovereignty, and founder protection principles at The Startup Lens.",
+  alternates: { canonical: "/privacy" },
+  title: "Privacy Policy | The Startup Lens",
+  description: "What The Startup Lens collects, why, who processes it, and how to correct or delete your data.",
   openGraph: {
-    title: "Privacy & Data Architecture | The Startup Lens",
+    title: "Privacy Policy | The Startup Lens",
     description: "Privacy policy and founder protection principles at The Startup Lens.",
-    url: "https://thestartuplens.com/privacy",
+    url: "/privacy",
     siteName: "The Startup Lens",
     images: [
       {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy & Data Architecture | The Startup Lens",
+    title: "Privacy Policy | The Startup Lens",
     description: "Privacy policy at The Startup Lens.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
@@ -50,17 +51,17 @@ export default function PrivacyPage() {
             Privacy <span className="lens-serif lens-highlight">policy.</span>
           </h1>
           <p className="text-xs font-sans text-tsl-grey">
-            Effective date: October 2026 · Revision 2.1
+            Effective date: 26 December 2026
           </p>
         </div>
 
         <div className="surface-card p-8 sm:p-10 border border-tsl-dark-grey space-y-8 text-tsl-white-soft font-sans leading-relaxed text-sm sm:text-base">
           <section className="space-y-3">
             <h2 className="font-display text-xl font-bold text-tsl-white">
-              1. Our founder-first privacy principle
+              1. Our principle
             </h2>
             <p>
-              The Startup Lens is committed to documenting the African technological revolution while respecting the intellectual property and confidentiality of early-stage builders. We only publish information, metrics, and milestones that founders explicitly choose to share in public or have agreed to publish through editorial interviews.
+              We publish what builders choose to share publicly, what they agree to publish through editorial work, and clearly sourced summaries of public information with links to the original source. We do not sell personal data.
             </p>
           </section>
 
@@ -69,13 +70,13 @@ export default function PrivacyPage() {
               2. Information we collect
             </h2>
             <p>
-              When you create a builder profile, join the lens signal list, or submit a venture for tracking, we collect:
+              When you create an account or builder profile, subscribe, submit a startup/story/event, or contact us, we collect:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-tsl-grey">
-              <li>Profile identity details (name, email address, role, social profiles)</li>
-              <li>Company metadata (startup name, sector, stage, problem/solution statement)</li>
-              <li>Public milestones and founder drop recordings you submit</li>
-              <li>Technical analytics regarding website navigation and engagement</li>
+              <li>Account and profile details (name, email address, role, city/country, bio, profile picture)</li>
+              <li>Startup details you submit (name, sector, stage, problem and solution)</li>
+              <li>Milestones, stories, submissions, contact messages and newsletter email</li>
+              <li>Basic technical data needed to run and secure the site</li>
             </ul>
           </section>
 
@@ -84,16 +85,16 @@ export default function PrivacyPage() {
               3. How we use your data
             </h2>
             <p>
-              Your data powers the discovery engine, builder radar, and ecosystem intelligence reports. We do not sell your personal data or private contact information to third-party data brokers.
+              We use your data to run accounts and profiles, publish what you choose to share, respond to submissions and messages, send the newsletter you asked for, and keep the platform secure. Service providers that process data for us include Vercel (website hosting), Render (API hosting), Neon (database) and Google (sign-in, if you choose it). Analytics, if enabled, will only load after consent.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="font-display text-xl font-bold text-tsl-white">
-              4. Data deletion & editorial corrections
+              4. Corrections, claims and deletion
             </h2>
             <p>
-              Builders maintain full sovereignty over their profiles. If you wish to update, modify, or remove your profile or milestones from the index, contact our desk at <span className="text-tsl-blue font-sans"><a href="mailto:editorial@thestartuplens.com" className="text-tsl-blue hover:underline break-all">editorial@thestartuplens.com</a></span>.
+              To correct, claim or remove a profile or listing, or to delete your account and personal data, contact us through the contact page or at <span className="text-tsl-blue font-sans"><a href="mailto:thestartuplens2@gmail.com" className="text-tsl-blue hover:underline break-all">thestartuplens2@gmail.com</a></span>. We will respond promptly and honour deletion requests, keeping only records we must retain by law.
             </p>
           </section>
         </div>

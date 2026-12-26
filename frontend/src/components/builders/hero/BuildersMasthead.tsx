@@ -1,18 +1,14 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Builder } from "@/types";
-import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 import RadarScope from "@/components/builders/hero/RadarScope";
 
-const ROTATING_PHRASES = [
-  "on radar.",
-  "in the open.",
-  "on the rise.",
-];
-const ROTATION_INTERVAL_MS = 3000;
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
 const COPY_DELAY_SECONDS = 0.12;
@@ -25,6 +21,8 @@ interface BuildersMastheadProps {
 }
 
 export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
+  const content = useSiteSection("builders.masthead", SECTION_DEFAULTS["builders.masthead"]);
+  if (!content.visible) return null;
   const hubs = Array.from(
     new Set(
       builders
@@ -45,10 +43,10 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
             >
               <span className="lens-eyebrow">
-                On the radar
+                {content.eyebrow}
               </span>
               <span className="lens-chip">
-                {builders.length} profiles · updated continuously
+                {builders.length > 0 ? `${builders.length} founding profiles` : "Founding cohort onboarding"}
               </span>
             </motion.div>
 
@@ -58,12 +56,9 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
             >
-              Builders
+              {content.headlineLead}
               <br />
-              <LensRotatingText
-                texts={ROTATING_PHRASES}
-                rotationInterval={ROTATION_INTERVAL_MS}
-              />
+              <span className="lens-serif">{content.headlineHighlight}</span>
             </motion.h1>
 
             <motion.p
@@ -76,9 +71,7 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
                 ease: EASE,
               }}
             >
-              The operators, engineers and visionaries building Africa&apos;s
-              next generation of technological infrastructure. Follow their
-              unpolished journeys from day zero.
+              {content.description}
             </motion.p>
 
             <motion.div

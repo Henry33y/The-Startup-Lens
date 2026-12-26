@@ -1,5 +1,8 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -88,7 +91,7 @@ const CORE_SERVICES: CoreService[] = [
     title: "Media Partnerships & Campaigns",
     shortDesc: "Sponsored series, ecosystem campaigns & media distribution.",
     fullDesc:
-      "Collaborate with The Startup Lens to co-produce storytelling campaigns and reach founders, operators, and tech-forward audiences across Africa.",
+      "Collaborate with The Startup Lens to co-produce storytelling campaigns and reach our founding-cohort audience in Ghana and beyond.",
     imageUrl:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1200",
     deliverables: [
@@ -131,6 +134,7 @@ function renderIcon(icon: CoreService["icon"]) {
 }
 
 export default function ServicesShowcase() {
+  const content = useSiteSection("discover.services", SECTION_DEFAULTS["discover.services"]);
   const [activeId, setActiveId] = useState<string>(CORE_SERVICES[0].id);
   const activeService =
     CORE_SERVICES.find((s) => s.id === activeId) || CORE_SERVICES[0];
@@ -141,14 +145,14 @@ export default function ServicesShowcase() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-sans text-xs tracking-[0.01em] text-tsl-blue">
-              Core Capabilities
+              {content.eyebrow}
             </p>
             <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
-              Select a service to explore what we deliver.
+              {content.headlineLead} {content.headlineHighlight}
             </h2>
           </div>
           <p className="font-sans text-xs tracking-[0.01em] text-tsl-grey">
-            04 Flagship Services
+            {content.description}
           </p>
         </div>
 

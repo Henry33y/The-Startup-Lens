@@ -62,8 +62,8 @@ export default function SignUpPage() {
       return;
     }
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters long.");
+    if (password.length < 10) {
+      setError("Password must be at least 10 characters long.");
       return;
     }
 
@@ -77,6 +77,7 @@ export default function SignUpPage() {
         displayName,
       });
       notifyAuthStateChanged();
+      try { window.sessionStorage.setItem("tsl-signup-sector", sector); } catch { /* private mode */ }
       router.push("/onboarding");
     } catch (err: unknown) {
       if (err instanceof ApiError) {
@@ -86,7 +87,7 @@ export default function SignUpPage() {
           setError(err.message);
         }
       } else {
-        setError("Unable to reach the backend server. Please ensure it is running on port 4000.");
+        setError("Unable to reach the server. Please check your connection and try again.");
       }
     } finally {
       setLoading(false);
@@ -101,7 +102,7 @@ export default function SignUpPage() {
             Create your <span className="lens-serif lens-highlight">account</span>
           </h2>
           <p className="text-xs sm:text-sm text-tsl-grey font-sans">
-            Join Africa&apos;s premier early-stage builder radar and signal network.
+            Join the founding cohort documenting Ghana&apos;s builders first.
           </p>
         </div>
 
@@ -182,7 +183,7 @@ export default function SignUpPage() {
 
           <div className="space-y-1">
             <label htmlFor="signup-password" className="text-[11px] font-sans tracking-[0.01em] text-tsl-white-soft font-semibold block">
-              Password (min 6 chars)
+              Password (min 10 chars)
             </label>
             <div className="relative">
               <input
@@ -216,11 +217,11 @@ export default function SignUpPage() {
             />
             <label htmlFor="terms" className="text-xs text-tsl-white-soft font-sans leading-snug cursor-pointer select-none">
               I agree to the{" "}
-              <Link href="/privacy" className="text-tsl-blue hover:underline">
+              <Link href="/terms" target="_blank" className="text-tsl-blue hover:underline">
                 Terms of Service
               </Link>{" "}
               &amp;{" "}
-              <Link href="/privacy" className="text-tsl-blue hover:underline">
+              <Link href="/privacy" target="_blank" className="text-tsl-blue hover:underline">
                 Privacy Policy
               </Link>
             </label>
