@@ -85,7 +85,7 @@ export default function PrivacyPage() {
               3. How we use your data
             </h2>
             <p>
-              We use your data to run accounts and profiles, publish what you choose to share, respond to submissions and messages, send the newsletter you asked for, and keep the platform secure. Service providers that process data for us include Vercel (website hosting), Render (API hosting), Neon (database) and Google (sign-in, if you choose it). Analytics, if enabled, will only load after consent.
+              We use your data to run accounts and profiles, publish what you choose to share, respond to submissions and messages, send the newsletter you asked for, and keep the platform secure. Service providers that process data for us include Vercel (website hosting), Render (API hosting), Neon (database) and Google (sign-in, if you choose it). We use Vercel Analytics for aggregate, cookieless page-view measurement so we can understand which stories and events people read; it does not build advertising profiles.
             </p>
           </section>
 

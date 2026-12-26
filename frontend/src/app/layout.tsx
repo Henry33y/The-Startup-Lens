@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { APP_URL } from "@/lib/site";
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     "Ghana founders",
   ],
   authors: [{ name: "Dennis Opoku Asiedu" }],
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
   openGraph: {
     title: "The Startup Lens | See What's Being Built Next",
     description:
@@ -97,22 +98,7 @@ export default function RootLayout({
             __html: JSON.stringify(ORGANIZATION_SCHEMA),
           }}
         />
-        {GA_MEASUREMENT_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}');
-              `}
-            </Script>
-          </>
-        )}
+        <Analytics />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tsl-blue focus:px-5 focus:py-3 focus:font-sans focus:text-xs focus:font-bold focus:tracking-[0.01em] focus:text-tsl-black"
