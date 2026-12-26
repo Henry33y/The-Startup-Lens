@@ -8,7 +8,7 @@ import {
   Trash2, Users,
 } from "lucide-react";
 import { getCurrentUserApi, type PublicUser } from "@/lib/api/auth";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, getApiBaseUrl } from "@/lib/api/client";
 import {
   createAdminItemApi, deleteAdminItemApi, fetchAdminListApi,
   fetchAdminOverviewApi, fetchSiteContentApi, patchAdminItemApi,
@@ -348,6 +348,15 @@ export default function AdminDashboard() {
                   <p className="mt-1 text-sm text-white/60">{label}</p>
                 </div>
               ))}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+              <div>
+                <h2 className="text-lg font-semibold">System status</h2>
+                <p className="mt-1 text-sm text-white/60">Check API and database health after deploys.</p>
+              </div>
+              <a href={`${getApiBaseUrl()}/health`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-[#BFE6FA] px-4 py-2 text-sm font-semibold text-[#12202F]">
+                Open API health
+              </a>
             </div>
             <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Recent sign-ups</h2>
