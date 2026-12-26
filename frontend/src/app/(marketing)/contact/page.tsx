@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, MapPin } from "lucide-react";
 import { submitContactApi } from "@/lib/api/intake";
+import { fetchSiteContentApi } from "@/lib/api/admin";
+import { CONTACT_DEFAULTS, resolveContent } from "@/lib/content/siteContent";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -12,6 +14,14 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [content, setContent] = useState(CONTACT_DEFAULTS);
+  useEffect(() => {
+    let active = true;
+    fetchSiteContentApi()
+      .then((map) => { if (active) setContent(resolveContent(CONTACT_DEFAULTS, map["contact.page"])); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,12 +51,12 @@ export default function ContactPage() {
       <div className="lens-panel lens-panel-light mx-auto w-full max-w-5xl space-y-12 px-6 py-12 sm:px-10 sm:py-16">
 
         <div className="space-y-4 max-w-2xl">
-          <span className="lens-eyebrow">Communications · Contact desk</span>
+          <span className="lens-eyebrow">{content.eyebrow}</span>
           <h1 className="heading-hero text-tsl-white">
-            Contact the <span className="lens-serif lens-highlight">team.</span>
+            {content.headlineLead} <span className="lens-serif lens-highlight">{content.headlineHighlight}</span>
           </h1>
           <p className="text-tsl-white-soft text-lg font-sans">
-            Reach our research bureau, editorial reporters, or platform team directly.
+            {content.description}
           </p>
         </div>
 
@@ -61,8 +71,8 @@ export default function ContactPage() {
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   Have an unreleased product drop or confidential ecosystem development?
                 </p>
-                <a href="mailto:editorial@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
-                  editorial@thestartuplens.com
+                <a href={`mailto:${content.editorialEmail}`} className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
+                  {content.editorialEmail}
                 </a>
               </div>
 
@@ -73,8 +83,8 @@ export default function ContactPage() {
                 <p className="text-xs text-tsl-grey font-sans leading-relaxed">
                   For venture syndicates, accelerators, and university engineering labs looking to integrate with our builder database.
                 </p>
-                <a href="mailto:partners@thestartuplens.com" className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
-                  partners@thestartuplens.com
+                <a href={`mailto:${content.partnershipsEmail}`} className="inline-flex min-h-11 items-center break-all text-sm font-sans text-tsl-blue pt-1 hover:underline">
+                  {content.partnershipsEmail}
                 </a>
               </div>
 

@@ -36,7 +36,7 @@ export const parseUpdateBuilderBody = (
   }
 
   if (hasProvidedField(body, "avatarUrl")) {
-    input.avatarUrl = readRequiredString(body, "avatarUrl");
+    input.avatarUrl = typeof body.avatarUrl === "string" ? body.avatarUrl.trim() : readRequiredString(body, "avatarUrl");
   }
 
   if (hasProvidedField(body, "startupName")) {

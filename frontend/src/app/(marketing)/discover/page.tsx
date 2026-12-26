@@ -73,7 +73,6 @@ export default function ServicesPage() {
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="lens-eyebrow">
-                <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 TSL Studio &amp; Services
               </span>
               <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">

@@ -42,7 +42,6 @@ export default function AboutMasthead() {
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
           <div className="lens-eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             About the Lens
           </div>
 

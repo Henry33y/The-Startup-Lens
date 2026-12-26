@@ -9,6 +9,8 @@ import {
   Users,
 } from "lucide-react";
 import type { Builder, FounderDrop, Story } from "@/types";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
+import { HERO_DEFAULTS, resolveContent } from "@/lib/content/siteContent";
 import type { PublicStartup } from "@/lib/api/public";
 
 const EXPLORE_LINKS = [
@@ -23,9 +25,10 @@ const PHOTO_TILE_CLASS =
   "relative overflow-hidden rounded-[1.35rem] border-4 border-white bg-white shadow-[0_24px_50px_-24px_rgba(18,32,47,0.45)]";
 
 const PHOTO_LABEL_CLASS =
-  "absolute bottom-3 left-3 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-[#12202F] shadow-sm backdrop-blur";
+  "absolute bottom-3 left-3 rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold tracking-[-0.01em] text-[#12202F] shadow-sm";
 
 interface LandingHeroProps {
+  content?: Record<string, unknown>;
   builders: Builder[];
   startups: PublicStartup[];
   stories: Story[];
@@ -35,7 +38,8 @@ interface LandingHeroProps {
 // The homepage passes the full live collections; the approved hero only
 // surfaces builders (avatar proof below) and links out to the rest, so the
 // other collections are accepted here but intentionally not rendered.
-export default function LandingHero({ builders }: LandingHeroProps) {
+export default function LandingHero({ builders, content: remoteContent }: LandingHeroProps) {
+  const content = resolveContent(HERO_DEFAULTS, remoteContent);
   const heroAvatars = builders.slice(0, 4);
   const builderLabel = `${builders.length} ${
     builders.length === 1 ? "builder" : "builders"
@@ -44,14 +48,6 @@ export default function LandingHero({ builders }: LandingHeroProps) {
   return (
     <section className="relative overflow-hidden bg-[#0A0F18] px-3 pb-4 pt-[92px] text-[#12202F] sm:px-5 sm:pb-5 sm:pt-[104px]">
       <div className="lens-hero-panel relative mx-auto flex min-h-[calc(100svh-112px)] w-full max-w-[1400px] flex-col overflow-hidden rounded-[2rem] px-5 pb-6 pt-10 shadow-[0_32px_80px_-40px_rgba(0,0,0,0.75)] sm:rounded-[2.75rem] sm:px-10 sm:pb-8 lg:min-h-[calc(100svh-128px)] lg:px-16 lg:pb-10 lg:pt-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-sky-200/35 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-blue-200/30 blur-3xl"
-        />
 
         {/* Desktop documentary tiles hang around the copy rather than sitting
             inside a product/dashboard frame. They are decorative mood imagery;
@@ -118,20 +114,18 @@ export default function LandingHero({ builders }: LandingHeroProps) {
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center text-center">
-          <p className="lens-rise inline-flex min-h-9 items-center gap-2 rounded-full border border-[#12202F]/10 bg-white/65 px-4 py-2 text-xs font-semibold tracking-[-0.01em] text-[#31536E] shadow-sm backdrop-blur sm:text-[13px]">
-            <span className="h-2 w-2 rounded-full bg-[#38A8D8]" />
-            Documenting Africa&apos;s unseen builders
+          <p className="lens-rise inline-flex min-h-9 items-center gap-2 rounded-full border border-[#12202F]/10 bg-white/65 px-4 py-2 text-xs font-semibold tracking-[-0.01em] text-[#31536E] shadow-sm sm:text-[13px]">
+            {content.badge}
           </p>
 
           <h1
             className="lens-rise mt-6 font-inter text-[clamp(2.9rem,6.4vw,5rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[#12202F]"
             style={{ animationDelay: "80ms" }}
           >
-            <span className="block">See what&apos;s being built{" "}</span>
+            <span className="block">{content.headlineLead}{" "}</span>
             <span className="block">
-              before the{" "}
               <span className="lens-hero-serif lens-hero-highlight">
-                headlines.
+                {content.headlineHighlight}
               </span>
             </span>
           </h1>
@@ -140,8 +134,7 @@ export default function LandingHero({ builders }: LandingHeroProps) {
             className="lens-rise mt-6 max-w-xl font-inter text-base leading-relaxed text-[#3D5064] sm:text-lg"
             style={{ animationDelay: "160ms" }}
           >
-            Documenting Africa&apos;s founders and early-stage startups while
-            the work is still happening.
+            {content.subcopy}
           </p>
 
           <div
@@ -149,17 +142,17 @@ export default function LandingHero({ builders }: LandingHeroProps) {
             style={{ animationDelay: "240ms" }}
           >
             <Link
-              href="/stories"
+              href={content.primaryCtaHref}
               className="group inline-flex min-h-[52px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#12202F] px-3 sm:gap-2 py-3.5 text-sm font-semibold tracking-[-0.01em] text-white sm:px-7 sm:text-[15px] shadow-[0_18px_36px_-20px_rgba(18,32,47,0.75)] transition-colors duration-300 hover:bg-[#0B5E8C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0277B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7] sm:flex-none"
             >
-              Explore Stories
+              {content.primaryCtaLabel}
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
-              href="/signup"
-              className="group inline-flex min-h-[52px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border sm:gap-2 border-[#12202F]/15 bg-white/65 px-3 py-3.5 text-sm font-semibold tracking-[-0.01em] text-[#12202F] sm:px-7 sm:text-[15px] backdrop-blur transition-colors duration-300 hover:border-[#0277B6]/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0277B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7] sm:flex-none"
+              href={content.secondaryCtaHref}
+              className="group inline-flex min-h-[52px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border sm:gap-2 border-[#12202F]/15 bg-white/65 px-3 py-3.5 text-sm font-semibold tracking-[-0.01em] text-[#12202F] sm:px-7 sm:text-[15px] transition-colors duration-300 hover:border-[#0277B6]/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0277B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7] sm:flex-none"
             >
-              Join the Lens
+              {content.secondaryCtaLabel}
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
@@ -177,14 +170,7 @@ export default function LandingHero({ builders }: LandingHeroProps) {
                     key={builder.id}
                     className="relative h-7 w-7 overflow-hidden rounded-full border-2 border-white bg-white shadow-sm"
                   >
-                    <Image
-                      unoptimized
-                      src={builder.avatarUrl}
-                      alt={builder.displayName}
-                      fill
-                      sizes="28px"
-                      className="object-cover"
-                    />
+                    <BuilderAvatar name={builder.displayName} avatarUrl={builder.avatarUrl} className="h-full w-full" textClassName="text-[10px]" sizes="28px" />
                   </div>
                 ))}
               </div>
@@ -192,7 +178,7 @@ export default function LandingHero({ builders }: LandingHeroProps) {
                 <span className="font-semibold text-[#12202F]">
                   {builderLabel}
                 </span>{" "}
-                documenting in public
+                {content.proofSuffix}
               </span>
             </div>
           )}
@@ -259,7 +245,7 @@ export default function LandingHero({ builders }: LandingHeroProps) {
             <Link
               key={href}
               href={href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#12202F]/10 bg-white/60 px-4 py-2.5 text-sm font-medium tracking-[-0.01em] text-[#24445E] backdrop-blur transition-colors duration-300 hover:border-[#0277B6]/35 hover:bg-white hover:text-[#12202F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0277B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#12202F]/10 bg-white/60 px-4 py-2.5 text-sm font-medium tracking-[-0.01em] text-[#24445E] transition-colors duration-300 hover:border-[#0277B6]/35 hover:bg-white hover:text-[#12202F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0277B6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E7]"
             >
               <Icon className="h-4 w-4 text-[#0277B6]" aria-hidden="true" />
               {label}

@@ -61,7 +61,7 @@ export default function FounderDrop({ drop }: FounderDropProps) {
               aria-label={isPlaying ? "Pause video drop" : "Play video drop"}
               aria-pressed={isPlaying}
             >
-              <div className="w-16 h-16 rounded-full bg-tsl-blue text-tsl-black flex items-center justify-center shadow-[0_0_30px_#00D4FF] hover:bg-tsl-white transition-all">
+              <div className="w-16 h-16 rounded-full bg-tsl-blue text-tsl-black flex items-center justify-center hover:bg-tsl-white transition-all">
                 <Play className="w-6 h-6 fill-tsl-black ml-1" />
               </div>
             </button>

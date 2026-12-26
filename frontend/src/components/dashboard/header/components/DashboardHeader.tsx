@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -29,20 +29,11 @@ const DashboardHeader = ({ profile, onSignOutClick }: DashboardHeaderProps) => {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
             <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-[28px] bg-tsl-surface sm:h-36 sm:w-36">
-              <Image
-                src={profile.avatarUrl}
-                alt={profile.displayName}
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 640px) 112px, 144px"
-                className="object-cover"
-              />
+              <BuilderAvatar name={profile.displayName} avatarUrl={profile.avatarUrl} className="h-full w-full rounded-none" textClassName="text-xl" />
             </div>
 
             <div className="min-w-0">
               <p className="flex items-center gap-3 text-xs tracking-[-0.01em] text-tsl-grey">
-                <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 Builder workspace
               </p>
 

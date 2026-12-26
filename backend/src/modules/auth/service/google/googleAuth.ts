@@ -5,10 +5,12 @@ import { createUser } from "../../../users/repo/write/createUser.js";
 import { findUserByEmail } from "../../../users/repo/read/findUserByEmail.js";
 import { updateUserAuth } from "../../../users/repo/write/updateUserAuth.js";
 import type { User } from "../../../users/model/User.js";
+import { isAdminEmail, promoteAdminIfListed } from "../admin/promoteAdmin.js";
 
 export type GoogleAuthInput = {
   idToken: string;
   googleClientId?: string;
+  adminEmails?: string[];
 };
 
 export const googleAuth = async (pool: pg.Pool, input: GoogleAuthInput): Promise<User> => {
@@ -33,7 +35,7 @@ export const googleAuth = async (pool: pg.Pool, input: GoogleAuthInput): Promise
       passwordHash: null,
     });
 
-    return updated ?? existing;
+    return promoteAdminIfListed(pool, updated ?? existing, input.adminEmails);
   }
 
   return createUser(pool, {
@@ -41,6 +43,6 @@ export const googleAuth = async (pool: pg.Pool, input: GoogleAuthInput): Promise
     passwordHash: null,
     displayName: identity.displayName,
     provider: "google",
-    role: "builder",
+    role: isAdminEmail(identity.email, input.adminEmails) ? "admin" : "builder",
   });
 };

@@ -14,6 +14,7 @@ export const signupController = (pool: pg.Pool, auth: AuthConfig) => {
     try {
       const body = parseJsonObject(req.body);
       const user = await signupWithEmail(pool, {
+        adminEmails: auth.adminEmails,
         email: readRequiredString(body, "email"),
         password: readRequiredString(body, "password"),
         displayName: readRequiredString(body, "displayName"),

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Builder, JourneyEntry } from "@/types";
@@ -26,13 +26,7 @@ export default function BuildLogPanel({
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="relative h-10 w-10 overflow-hidden rounded-full bg-tsl-surface">
-          <Image unoptimized
-            src={builder.avatarUrl}
-            alt={builder.displayName}
-            fill
-            sizes="40px"
-            className="object-cover"
-          />
+          <BuilderAvatar name={builder.displayName} avatarUrl={builder.avatarUrl} className="h-full w-full rounded-none" textClassName="text-xl" />
         </div>
         <div>
           <p className="text-sm font-medium text-white/85">

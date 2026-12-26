@@ -3,8 +3,8 @@
 import { useReducedMotion } from "framer-motion";
 import RotatingText from "@/components/shared/rotating-text/RotatingText";
 
-const HIGHLIGHT_COLOR = "rgba(147, 211, 247, 0.38)";
-const HIGHLIGHT_TEXT_COLOR = "#12202F";
+const HIGHLIGHT_COLOR = "transparent";
+const HIGHLIGHT_TEXT_COLOR = "#0B5E8C";
 const LETTER_STAGGER_SECONDS = 0.02;
 const DEFAULT_ROTATION_INTERVAL_MS = 3000;
 
@@ -14,7 +14,7 @@ interface LensRotatingTextProps {
   className?: string;
 }
 
-// Every masthead uses the same slide, stagger, and soft highlighter swatch
+// Every masthead uses the same slide, stagger, and plain editorial blue
 // with a Georgia italic voice, matching the homepage hero. Keeping those
 // defaults here means a new page only has to supply its phrases.
 export default function LensRotatingText({

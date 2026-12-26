@@ -10,7 +10,7 @@ export const findFounderDropBySlug = async (
     `SELECT id, title, slug, quote, founder_name, founder_role, startup_name,
             avatar_url, video_thumbnail_url, video_url, duration, created_at
      FROM founder_drops
-     WHERE slug = $1
+     WHERE slug = $1 AND published = true
      LIMIT 1`,
     [slug],
   );

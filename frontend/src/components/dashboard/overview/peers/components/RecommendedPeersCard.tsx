@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
 import Link from "next/link";
 import { ArrowUpRight, Send, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -66,14 +66,7 @@ const RecommendedPeersCard = ({
                 <div>
                   <div className="flex items-center gap-3">
                     <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-tsl-surface-elevated">
-                      <Image
-                        src={builder.avatarUrl}
-                        alt={builder.displayName}
-                        fill
-                        unoptimized
-                        sizes="44px"
-                        className="object-cover"
-                      />
+                      <BuilderAvatar name={builder.displayName} avatarUrl={builder.avatarUrl} className="h-full w-full rounded-none" textClassName="text-xl" />
                     </div>
                     <div className="min-w-0">
                       <Link

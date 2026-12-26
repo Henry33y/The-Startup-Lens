@@ -42,7 +42,6 @@ export default async function EventsPage() {
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-3xl">
             <span className="lens-eyebrow">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Ecosystem gatherings
             </span>
             <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">

@@ -21,6 +21,7 @@ const auth: AuthConfig = {
   jwtExpiresInSeconds: 3600,
   cookieSecure: false,
   cookieSameSite: "lax",
+  adminEmails: [],
 };
 
 const founderDropRow = {

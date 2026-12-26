@@ -13,10 +13,11 @@ export const listFounderDrops = async (
             avatar_url, video_thumbnail_url, video_url, duration, created_at,
             COUNT(*) OVER() AS total_count
      FROM founder_drops
-     WHERE ($1::text IS NULL OR title ILIKE '%' || $1 || '%'
+     WHERE published = true
+       AND ($1::text IS NULL OR title ILIKE '%' || $1 || '%'
        OR founder_name ILIKE '%' || $1 || '%'
        OR startup_name ILIKE '%' || $1 || '%')
-     ORDER BY created_at DESC
+     ORDER BY featured DESC, created_at DESC
      LIMIT $2 OFFSET $3`,
     [q ?? null, limit, offset],
   );

@@ -8,7 +8,6 @@ export default function DiscoveryCTA() {
       <div className="mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <Reveal className="mx-auto max-w-3xl">
           <div className="flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.24em] text-[#5E7285]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#0277B6]" />
             Get discovered
           </div>
 

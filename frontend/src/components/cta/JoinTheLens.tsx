@@ -35,7 +35,7 @@ export default function JoinTheLens() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-6">
             <Link
               href="/signup"
-              className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-white border-2 border-tsl-white hover:border-tsl-blue text-tsl-black font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300 shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:shadow-[0_0_40px_rgba(0,212,255,0.5)]"
+              className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-white border-2 border-tsl-white hover:border-tsl-blue text-tsl-black font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300 hover:"
             >
 
               <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />

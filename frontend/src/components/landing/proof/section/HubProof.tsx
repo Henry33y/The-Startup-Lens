@@ -60,7 +60,6 @@ export default function HubProof({ builders, startups }: HubProofProps) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="lens-eyebrow">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Across the continent
             </div>
             <h2 className="mt-4 font-inter text-2xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-3xl">

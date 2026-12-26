@@ -2,8 +2,9 @@ import type pg from "pg";
 import { AppError } from "../../../../http/errors/AppError.js";
 import { findUserById } from "../../../users/repo/read/findUserById.js";
 import type { User } from "../../../users/model/User.js";
+import { promoteAdminIfListed } from "../admin/promoteAdmin.js";
 
-export const getCurrentUser = async (pool: pg.Pool, userId: string): Promise<User> => {
+export const getCurrentUser = async (pool: pg.Pool, userId: string, adminEmails: string[] = []): Promise<User> => {
   const user = await findUserById(pool, userId);
 
   // The cookie may still be valid after the user record is deleted/disabled.
@@ -16,5 +17,5 @@ export const getCurrentUser = async (pool: pg.Pool, userId: string): Promise<Use
     });
   }
 
-  return user;
+  return promoteAdminIfListed(pool, user, adminEmails);
 };

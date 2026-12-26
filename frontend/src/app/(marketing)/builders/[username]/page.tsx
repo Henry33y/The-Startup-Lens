@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -110,20 +110,11 @@ export default async function BuilderProfilePage({
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
                 <div className="relative h-28 w-28 shrink-0 -rotate-2 overflow-hidden rounded-[2rem] bg-tsl-surface shadow-[0_24px_50px_-24px_rgba(2,20,38,0.55)] sm:h-36 sm:w-36">
-                  <Image
-                    src={builder.avatarUrl}
-                    alt={builder.displayName}
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 640px) 112px, 144px"
-                    className="object-cover"
-                  />
+                  <BuilderAvatar name={builder.displayName} avatarUrl={builder.avatarUrl} className="h-full w-full rounded-none" textClassName="text-4xl" />
                 </div>
 
                 <div className="min-w-0">
                   <p className="lens-eyebrow">
-                    <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                     Builder profile ·{" "}
                     {String(builderIndex + 1).padStart(2, "0")}
                   </p>
@@ -335,14 +326,7 @@ export default async function BuilderProfilePage({
                 className="group flex items-center gap-4 rounded-[22px] border border-tsl-surface-border bg-tsl-surface-elevated p-4 transition-all duration-300 hover:-translate-y-1 hover:border-tsl-blue/60"
               >
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-tsl-surface">
-                  <Image
-                    src={other.avatarUrl}
-                    alt={other.displayName}
-                    fill
-                    unoptimized
-                    sizes="48px"
-                    className="object-cover"
-                  />
+                  <BuilderAvatar name={other.displayName} avatarUrl={other.avatarUrl} className="h-full w-full rounded-none" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-sm font-bold tracking-[-0.01em] text-tsl-white transition-colors group-hover:text-tsl-blue">

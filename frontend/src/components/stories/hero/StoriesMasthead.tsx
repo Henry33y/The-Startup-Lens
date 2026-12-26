@@ -25,7 +25,6 @@ export default function StoriesMasthead() {
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="lens-eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The Journal
           </div>
           <div className="flex flex-wrap items-center gap-2">

@@ -80,7 +80,6 @@ export default function DiscoveryResults({
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-tsl-dark-grey/60 pb-6">
         <div>
           <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-tsl-grey">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             Index results
           </p>
           <h2 className="mt-2 font-inter text-2xl font-semibold tracking-[-0.03em] text-tsl-white sm:text-3xl">

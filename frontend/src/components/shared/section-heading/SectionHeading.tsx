@@ -25,7 +25,6 @@ export default function SectionHeading({
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="lens-eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             {eyebrow}
           </p>
 

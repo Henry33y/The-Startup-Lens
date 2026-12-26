@@ -42,7 +42,7 @@ export default function OnTheRadar({ builders, startups }: OnTheRadarProps) {
               onClick={() => setActiveTab("builders")}
               className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all ${
                 activeTab === "builders"
-                  ? "bg-tsl-blue text-tsl-black font-bold shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                  ? "bg-tsl-blue text-tsl-black font-bold"
                   : "text-tsl-grey hover:text-tsl-white"
               }`}
             >
@@ -53,7 +53,7 @@ export default function OnTheRadar({ builders, startups }: OnTheRadarProps) {
               onClick={() => setActiveTab("startups")}
               className={`px-5 py-2 text-xs font-mono uppercase tracking-wider transition-all ${
                 activeTab === "startups"
-                  ? "bg-tsl-blue text-tsl-black font-bold shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                  ? "bg-tsl-blue text-tsl-black font-bold"
                   : "text-tsl-grey hover:text-tsl-white"
               }`}
             >

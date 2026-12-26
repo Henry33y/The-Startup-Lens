@@ -13,17 +13,19 @@ import {
   fetchPublicFounderDrops,
   fetchPublicStartups,
   fetchPublicStories,
+  fetchPublicSiteContent,
 } from "@/lib/api/public";
 
 // Homepage is the only page in the marketing route group that fetches without
 // owning a dedicated segment, so its fallback lives here instead of a group
 // loading.tsx that would also flash skeleton UI on static pages.
 const MarketingHomeContent = async () => {
-  const [builders, startups, stories, drops] = await Promise.all([
+  const [builders, startups, stories, drops, siteContent] = await Promise.all([
     fetchPublicBuilders(),
     fetchPublicStartups(),
     fetchPublicStories(),
     fetchPublicFounderDrops(),
+    fetchPublicSiteContent(),
   ]);
 
   const primaryBuilder = builders.find((builder) => builder.featured) ?? builders[0];
@@ -43,6 +45,7 @@ const MarketingHomeContent = async () => {
         startups={startups}
         stories={stories}
         drops={drops}
+        content={siteContent["home.hero"]}
       />
       <HubProof builders={builders} startups={startups} />
       <ManifestoSection />

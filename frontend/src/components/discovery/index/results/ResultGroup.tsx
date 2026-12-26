@@ -17,7 +17,6 @@ export default function ResultGroup({ label, entries }: ResultGroupProps) {
     <div>
       <div className="flex items-center justify-between border-b border-tsl-dark-grey/60 pb-4">
         <h3 className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-tsl-white">
-          <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           {label}
         </h3>
         <span className="text-[10px] uppercase tracking-[0.18em] text-tsl-grey">

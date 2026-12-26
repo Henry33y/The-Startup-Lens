@@ -24,7 +24,6 @@ export default function ProblemStatement() {
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <Reveal>
           <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The problem
           </p>
 

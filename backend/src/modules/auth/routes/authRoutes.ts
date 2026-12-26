@@ -16,7 +16,7 @@ export const createAuthRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
   router.post("/google", googleController(pool, auth));
   router.post("/logout", logoutController(auth));
   // /me is protected by cookie auth; the controller reads req.auth.id set by middleware.
-  router.get("/me", requireAuth(auth), meController(pool));
+  router.get("/me", requireAuth(auth), meController(pool, auth));
 
   return router;
 };

@@ -14,7 +14,6 @@ export default function ManifestoSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <div className="lens-eyebrow">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               {MANIFESTO_EYEBROW}
             </div>
             <p className="mt-6 max-w-sm font-inter text-base leading-relaxed text-tsl-white-soft/75">

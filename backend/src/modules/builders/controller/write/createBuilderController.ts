@@ -41,7 +41,7 @@ export const createBuilderController = (pool: pg.Pool) => {
         bio: readRequiredString(body, "bio"),
         country: readRequiredString(body, "country"),
         city: readOptionalString(body, "city"),
-        avatarUrl: readRequiredString(body, "avatarUrl"),
+        avatarUrl: readOptionalString(body, "avatarUrl") ?? "",
         skills: parseStringArray(body.skills, "skills", true) ?? [],
         lookingFor: parseEnumArray(body.lookingFor, LOOKING_FOR_TAGS, "lookingFor", true) ?? [],
         startupName: readRequiredString(body, "startupName"),

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/shared/Logo";
 import { subscribeNewsletterApi } from "@/lib/api/intake";
 import { CheckCircle2 } from "lucide-react";
+import { fetchSiteContentApi } from "@/lib/api/admin";
+import { FOOTER_DEFAULTS, resolveContent } from "@/lib/content/siteContent";
 
 const FOOTER_COLUMNS = [
   {
@@ -15,7 +17,7 @@ const FOOTER_COLUMNS = [
       { name: "Builders On Radar", href: "/builders" },
       { name: "Startup Index", href: "/startups" },
       { name: "Founder Drops", href: "/founder-drops" },
-      { name: "Discovery Engine", href: "/discover" },
+      { name: "Services", href: "/discover" },
     ],
   },
   {
@@ -45,6 +47,14 @@ export default function Footer() {
   const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [content, setContent] = useState(FOOTER_DEFAULTS);
+  useEffect(() => {
+    let active = true;
+    fetchSiteContentApi()
+      .then((map) => { if (active) setContent(resolveContent(FOOTER_DEFAULTS, map["global.footer"])); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   const isAuthPage = pathname === "/login" || pathname === "/signup";
   if (isAuthPage) return null;
@@ -71,14 +81,14 @@ export default function Footer() {
 
   return (
     <footer className="lens-chrome-dark relative px-3 pb-3 text-tsl-white sm:px-5 sm:pb-5">
-      <div className="mx-auto w-full max-w-[1400px] rounded-[2rem] border border-white/10 bg-[radial-gradient(900px_460px_at_88%_-160px,rgba(56,150,220,0.18),transparent_65%),linear-gradient(160deg,#101D2E_0%,#0C1522_58%,#0A111D_100%)] px-6 pb-10 pt-12 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] sm:px-10 sm:pt-14 lg:px-16 xl:px-20">
+      <div className="mx-auto w-full max-w-[1400px] rounded-[2rem] border border-white/10 bg-[#0E1826] px-6 pb-10 pt-12 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)] sm:px-10 sm:pt-14 lg:px-16 xl:px-20">
         <div className="mb-12 flex flex-col justify-between gap-8 border-b border-white/[0.08] pb-12 lg:flex-row lg:items-center">
           <div className="space-y-1 max-w-md">
             <div className="font-sans text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-              Don&apos;t miss the <span className="lens-serif lens-highlight">signal.</span>
+              {content.headlineLead} <span className="lens-serif lens-highlight">{content.headlineHighlight}</span>
             </div>
             <p className="font-sans text-base text-white/70">
-              Stories, builders and startups worth watching.
+              {content.subcopy}
             </p>
           </div>
 
@@ -127,11 +137,11 @@ export default function Footer() {
           <div className="md:col-span-5 space-y-6">
             <Logo variant="light" size="lg" />
             <p className="max-w-md font-sans text-sm leading-relaxed text-white/65">
-              The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa&apos;s tech future before everyone else catches on.
+              {content.blurb}
             </p>
             <div className="pt-2">
               <span className="inline-flex min-h-8 items-center gap-2 rounded-full border border-sky-300/25 bg-sky-300/10 px-4 py-1.5 font-sans text-xs font-semibold text-sky-200">
-                <span>African ecosystem, in real time</span>
+                <span>{content.badge}</span>
               </span>
             </div>
           </div>

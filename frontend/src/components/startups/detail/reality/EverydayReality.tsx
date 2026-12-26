@@ -9,7 +9,6 @@ export default function EverydayReality({ reality }: EverydayRealityProps) {
     <Reveal>
       <section className="border-t border-tsl-dark-grey/60 pt-12">
         <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-blue">
-          <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           The reality on the ground
         </p>
         <p className="mt-6 max-w-3xl font-inter text-xl leading-relaxed text-tsl-white sm:text-2xl sm:leading-relaxed">

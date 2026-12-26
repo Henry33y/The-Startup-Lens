@@ -12,6 +12,7 @@ import {
 } from "@/lib/api/builders";
 import type { Stage } from "@/types";
 import { cn } from "@/lib/utils";
+import AvatarUpload from "@/components/shared/avatar/AvatarUpload";
 
 const SKILL_SUGGESTIONS = [
   "Full-Stack Engineering",
@@ -39,6 +40,7 @@ export default function OnboardingPage() {
   const [startupName, setStartupName] = useState("");
   const [stage, setStage] = useState<Stage>("Idea");
   const [lookingFor, setLookingFor] = useState<string[]>(["Feedback"]);
+  const [avatarUrl, setAvatarUrl] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -113,8 +115,7 @@ export default function OnboardingPage() {
           `Building ${startupName.trim() || "new products"} from ${city || country}.`,
         country: country.trim() || "Ghana",
         city: city.trim() || "Accra",
-        avatarUrl:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
+        avatarUrl,
         skills: skills.length > 0 ? skills : ["Product"],
         lookingFor: lookingFor.length > 0 ? lookingFor : ["Feedback"],
         startupName: startupName.trim() || "Stealth Build",
@@ -175,6 +176,7 @@ export default function OnboardingPage() {
 
           {step === 1 ? (
             <div className="space-y-5">
+              <AvatarUpload name={displayName} value={avatarUrl} onChange={setAvatarUrl} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <label

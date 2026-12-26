@@ -15,7 +15,6 @@ export default function StartupFounders({ founders }: StartupFoundersProps) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-grey">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Founding team
             </p>
             <h2 className="mt-2 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">
