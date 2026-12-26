@@ -16,6 +16,7 @@ export const googleController = (pool: pg.Pool, auth: AuthConfig) => {
       const user = await googleAuth(pool, {
         idToken: readRequiredString(body, "idToken"),
         googleClientId: auth.googleClientId,
+        adminEmails: auth.adminEmails,
       });
 
       const token = signAccessToken({ sub: user.id, role: user.role }, auth);

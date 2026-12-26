@@ -102,3 +102,8 @@ export async function fetchPublicEvents(): Promise<EventItem[]> {
   const data = await serverGet<{ events: EventItem[] }>("/events?limit=50");
   return data?.events ?? [];
 }
+
+export async function fetchPublicSiteContent(): Promise<Record<string, Record<string, unknown>>> {
+  const data = await serverGet<{ content: Record<string, Record<string, unknown>> }>("/site-content");
+  return data?.content ?? {};
+}

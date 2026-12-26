@@ -1,4 +1,4 @@
-import Image from "next/image";
+import BuilderAvatar from "@/components/shared/avatar/BuilderAvatar";
 import Link from "next/link";
 import { ArrowUpRight, Layers, MapPin, ShieldCheck } from "lucide-react";
 import { Builder } from "@/types";
@@ -18,7 +18,6 @@ interface BuilderCardProps {
 export default function BuilderCard({
   builder,
   index,
-  priority = false,
 }: BuilderCardProps) {
   const stageStyle =
     STAGE_STYLES[builder.stage.toLowerCase()] ?? STAGE_STYLES.idea;
@@ -60,15 +59,7 @@ export default function BuilderCard({
         {/* Colored Portrait + Identity */}
         <div className="mt-5 flex items-center gap-4">
           <div className="relative h-20 w-20 shrink-0 -rotate-2 overflow-hidden rounded-[1.5rem] border-2 border-white bg-tsl-surface shadow-[0_16px_36px_-18px_rgba(2,20,38,0.5)] transition-all duration-300 group-hover:rotate-0 group-hover:border-tsl-blue motion-reduce:transition-none">
-            <Image
-              src={builder.avatarUrl}
-              alt=""
-              fill
-              priority={priority}
-              unoptimized
-              sizes="80px"
-              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            />
+            <BuilderAvatar name={builder.displayName} avatarUrl={builder.avatarUrl} className="h-full w-full rounded-none" textClassName="text-xl" />
           </div>
 
           <div className="min-w-0 flex-1">

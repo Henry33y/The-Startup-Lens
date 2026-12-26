@@ -20,6 +20,7 @@ export const createApp = (deps: AppDeps): Express => {
   const app = express();
 
   app.disable("x-powered-by");
+  if (deps.env.nodeEnv === "production") app.set("trust proxy", 1);
   app.use(requestId);
   app.use(
     cors({

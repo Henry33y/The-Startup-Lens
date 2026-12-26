@@ -45,7 +45,6 @@ export default function BuildersMasthead({ builders }: BuildersMastheadProps) {
               transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
             >
               <span className="lens-eyebrow">
-                <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
                 On the radar
               </span>
               <span className="lens-chip">

@@ -20,7 +20,6 @@ export default function ClosingSection({
       <div className="relative z-10 mx-auto w-full max-w-container px-6 text-center sm:px-10 lg:px-16 xl:px-20">
         <div className="mx-auto max-w-3xl">
           <div className="lens-eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The next story
           </div>
 

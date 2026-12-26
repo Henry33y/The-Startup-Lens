@@ -6,6 +6,7 @@ import {
   LOOKING_FOR_OPTIONS,
   type BackendBuilder,
 } from "@/lib/api/builders";
+import AvatarUpload from "@/components/shared/avatar/AvatarUpload";
 import {
   FIELD_INPUT_CLASS,
   FIELD_LABEL_CLASS,
@@ -62,6 +63,12 @@ const ProfileForm = ({
           Update builder profile
         </h2>
       </div>
+
+      <AvatarUpload
+        name={profile.displayName}
+        value={profile.avatarUrl || ""}
+        onChange={(avatarUrl) => onProfileChange({ ...profile, avatarUrl })}
+      />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">

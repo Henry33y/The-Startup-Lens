@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` to the backend base URL, which defaults to `http://localhost:4000/api`. For Google login/signup, set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the frontend and the same client ID as `GOOGLE_CLIENT_ID` in the backend. See `frontend/README.md` for the Google Cloud origins and other environment variables.
+Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` to the backend base URL, which defaults to `http://localhost:4000/api`. For Google login/signup, set `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the frontend and the same client ID as `GOOGLE_CLIENT_ID` in the backend. See `frontend/README.md` for the Google Cloud origins and other environment variables. For the admin dashboard at `/admin/dashboard`, set backend `ADMIN_EMAILS=asiedudennis30@gmail.com,thestartuplens2@gmail.com` (already in `render.yaml`); either email is promoted to admin on sign-in.
 
 ## Backend
 

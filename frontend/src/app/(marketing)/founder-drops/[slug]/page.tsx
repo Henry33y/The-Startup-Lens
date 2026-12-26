@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Play, Clock, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowLeft, Play, Clock, ArrowUpRight } from "lucide-react";
 import {
   fetchPublicBuilders,
   fetchPublicFounderDropBySlug,
@@ -160,7 +160,6 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
 
         <div className="surface-card p-8 sm:p-10 border-l-4 border-tsl-blue bg-tsl-surface/60 space-y-4">
           <div className="flex items-center space-x-2 text-xs font-sans text-tsl-blue tracking-[0.01em]">
-            <Sparkles className="w-3.5 h-3.5" />
             <span>Unfiltered, verbatim</span>
           </div>
           <blockquote className="text-2xl leading-relaxed text-tsl-white sm:text-3xl">

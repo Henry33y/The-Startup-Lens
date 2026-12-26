@@ -85,7 +85,6 @@ export default function AuthSplitLayout({ children, mode }: AuthSplitLayoutProps
               <Logo variant="dark" size="header" className="mb-10" />
 
               <span className="mt-10 flex w-fit items-center gap-2 rounded-full border border-[#0277B6]/35 bg-[#0277B6]/10 px-4 py-1.5 font-sans text-sm font-semibold text-[#0277B6]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0277B6]" />
                 {isSignup ? "Builder access" : "Member access"}
               </span>
 

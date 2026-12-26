@@ -43,7 +43,6 @@ export default function StartupCheer({
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="flex items-center gap-3 text-[10px] tracking-[0.01em] text-tsl-blue">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Community signal
             </p>
             <p className="mt-3 font-inter text-2xl font-semibold tracking-[-0.03em] text-tsl-white sm:text-3xl">

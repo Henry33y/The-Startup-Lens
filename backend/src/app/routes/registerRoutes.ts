@@ -12,6 +12,9 @@ import { createStartupsRoutes } from "../../modules/startups/routes/startupsRout
 import { createStoriesRoutes } from "../../modules/stories/routes/storiesRoutes.js";
 import { createSubmissionsRoutes } from "../../modules/submissions/routes/submissionsRoutes.js";
 import { createSubscribersRoutes } from "../../modules/subscribers/routes/subscribersRoutes.js";
+import { createMediaRoutes } from "../../modules/media/mediaRoutes.js";
+import { createAdminRoutes } from "../../modules/admin/adminRoutes.js";
+import { createSiteContentRoutes } from "../../modules/site-content/siteContentRoutes.js";
 
 type RouteDeps = {
   pool: pg.Pool;
@@ -32,4 +35,7 @@ export const registerRoutes = (app: Express, deps: RouteDeps): void => {
   app.use("/api/submissions", createSubmissionsRoutes(deps.pool));
   app.use("/api/contact", createContactRoutes(deps.pool));
   app.use("/api/newsletter", createSubscribersRoutes(deps.pool));
+  app.use("/api/media", createMediaRoutes(deps.pool, deps.auth));
+  app.use("/api/admin", createAdminRoutes(deps.pool, deps.auth));
+  app.use("/api/site-content", createSiteContentRoutes(deps.pool, deps.auth));
 };

@@ -14,6 +14,7 @@ export const loginController = (pool: pg.Pool, auth: AuthConfig) => {
     try {
       const body = parseJsonObject(req.body);
       const user = await loginWithEmail(pool, {
+        adminEmails: auth.adminEmails,
         email: readRequiredString(body, "email"),
         password: readRequiredString(body, "password"),
       });

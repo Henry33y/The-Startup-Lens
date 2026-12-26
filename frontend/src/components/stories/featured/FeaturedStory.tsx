@@ -16,7 +16,6 @@ export default function FeaturedStory({ story }: FeaturedStoryProps) {
         <Reveal>
           <div className="mb-6 flex items-center justify-between text-[10px] tracking-[0.01em] text-tsl-grey">
             <span className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Featured
             </span>
             <span>Cover story / 01</span>

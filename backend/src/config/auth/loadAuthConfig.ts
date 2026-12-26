@@ -17,6 +17,7 @@ export type AuthConfig = {
   cookieDomain?: string;
   // Google client ID is required only when Google auth is used.
   googleClientId?: string;
+  adminEmails: string[];
 };
 
 const parseSameSite = (value: string | undefined): CookieSameSite => {
@@ -45,5 +46,9 @@ export const loadAuthConfig = (env: AppEnv): AuthConfig => {
     cookieSameSite: parseSameSite(process.env.COOKIE_SAMESITE),
     cookieDomain: process.env.COOKIE_DOMAIN,
     googleClientId: process.env.GOOGLE_CLIENT_ID,
+    adminEmails: (process.env.ADMIN_EMAILS ?? "")
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
   };
 };

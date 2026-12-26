@@ -163,6 +163,7 @@ const BuilderDashboardPage = () => {
         city: profile.city,
         country: profile.country,
         lookingFor: profile.lookingFor,
+        avatarUrl: profile.avatarUrl || "",
       });
       // Replace local state with the API response so server-normalized fields
       // stay in sync with what other pages will render.

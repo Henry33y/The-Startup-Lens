@@ -22,7 +22,8 @@ export const listEvents = async (
             description, flyer_url, registration_url, registration_platform,
             featured, created_at, COUNT(*) OVER() AS total_count
      FROM events
-     WHERE ($1::text IS NULL OR title ILIKE '%' || $1 || '%'
+     WHERE published = true
+       AND ($1::text IS NULL OR title ILIKE '%' || $1 || '%'
        OR description ILIKE '%' || $1 || '%')
        AND ($2::event_type IS NULL OR type = $2)
        AND ($3::event_category IS NULL OR category = $3)

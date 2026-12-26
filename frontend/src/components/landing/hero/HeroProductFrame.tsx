@@ -93,7 +93,6 @@ export default function HeroProductFrame({
               </kbd>
             </button>
             <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-tsl-blue">
-              <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
               Live
             </span>
             {builder ? (

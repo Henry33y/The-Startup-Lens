@@ -8,7 +8,7 @@ export default function AfricaHeroMap() {
     >
 
       <div
-        className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-75 filter invert contrast-200 drop-shadow-[0_0_18px_rgba(29,78,216,0.65)]"
+        className="absolute inset-0 bg-contain bg-center bg-no-repeat opacity-75 filter invert contrast-200 drop-"
         style={{ backgroundImage: `url('/africa_outline.svg')` }}
       />
 

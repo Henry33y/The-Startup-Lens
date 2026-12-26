@@ -67,7 +67,6 @@ export default function StartupHero({ profile }: StartupHeroProps) {
           delay={COPY_REVEAL_DELAY_SECONDS}
         >
           <div className="lens-eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             Startup index
           </div>
 

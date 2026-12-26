@@ -29,6 +29,16 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",
       },
+      {
+        protocol: "https",
+        hostname: "*.onrender.com",
+        pathname: "/api/media/**",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        pathname: "/api/media/**",
+      },
     ],
   },
 };

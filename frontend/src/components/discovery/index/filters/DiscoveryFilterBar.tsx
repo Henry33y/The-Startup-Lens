@@ -97,7 +97,6 @@ export default function DiscoveryFilterBar({
         </nav>
 
         <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-tsl-grey">
-          <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           {isFiltering ? (
             <>
               Showing{" "}

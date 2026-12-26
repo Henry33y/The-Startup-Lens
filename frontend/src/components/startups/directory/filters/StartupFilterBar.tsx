@@ -147,7 +147,6 @@ export default function StartupFilterBar({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-tsl-dark-grey/60 pt-4">
         <p aria-live="polite" className="flex items-center gap-2 text-[11px] tracking-[0.01em] text-tsl-grey">
-          <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
           Showing {resultCount} of {totalCount} startups
         </p>
 

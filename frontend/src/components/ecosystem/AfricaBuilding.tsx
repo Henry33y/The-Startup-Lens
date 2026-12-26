@@ -144,7 +144,7 @@ export default function AfricaBuilding({
 
           <Link
             href="/discover"
-            className="group relative inline-flex items-center justify-center btn-hero bg-tsl-surface border border-tsl-dark-grey hover:border-tsl-blue text-tsl-white font-display font-bold text-xs sm:text-sm tracking-widest uppercase overflow-hidden transition-all duration-300 shadow-[0_0_20px_rgba(0,212,255,0.1)] hover:shadow-[0_0_30px_rgba(0,212,255,0.3)]"
+            className="group relative inline-flex items-center justify-center btn-hero bg-tsl-surface border border-tsl-dark-grey hover:border-tsl-blue text-tsl-white font-display font-bold text-xs sm:text-sm tracking-widest uppercase overflow-hidden transition-all duration-300 hover:"
           >
             <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />
             <span className="relative z-10 flex items-center space-x-2 transition-colors duration-300 group-hover:text-tsl-black pointer-events-none">

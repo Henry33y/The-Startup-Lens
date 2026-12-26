@@ -87,7 +87,7 @@ export default function BuilderJourney({
           </p>
           <Link
             href="/signup"
-            className="inline-flex items-center space-x-2 px-8 py-4 bg-tsl-white text-tsl-black font-display font-bold text-xs tracking-widest uppercase hover:bg-tsl-blue transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+            className="inline-flex items-center space-x-2 px-8 py-4 bg-tsl-white text-tsl-black font-display font-bold text-xs tracking-widest uppercase hover:bg-tsl-blue transition-colors"
           >
             <span>START DOCUMENTING YOUR JOURNEY</span>
             <ArrowUpRight className="w-4 h-4" />

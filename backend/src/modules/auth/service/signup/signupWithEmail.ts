@@ -4,8 +4,10 @@ import { hashPassword } from "../../password/hashPassword.js";
 import { createUser } from "../../../users/repo/write/createUser.js";
 import { findUserByEmail } from "../../../users/repo/read/findUserByEmail.js";
 import type { User } from "../../../users/model/User.js";
+import { isAdminEmail } from "../admin/promoteAdmin.js";
 
 export type SignupInput = {
+  adminEmails?: string[];
   email: string;
   password: string;
   displayName: string;
@@ -44,6 +46,6 @@ export const signupWithEmail = async (pool: pg.Pool, input: SignupInput): Promis
     passwordHash,
     displayName,
     provider: "email",
-    role: "builder",
+    role: isAdminEmail(email, input.adminEmails) ? "admin" : "builder",
   });
 };

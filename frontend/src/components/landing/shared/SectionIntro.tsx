@@ -49,7 +49,6 @@ export default function SectionIntro({
           ease: [0.16, 1, 0.3, 1] as const,
         }}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
         <span>{eyebrow}</span>
       </motion.div>
 

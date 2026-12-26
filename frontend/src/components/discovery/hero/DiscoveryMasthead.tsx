@@ -54,7 +54,6 @@ export default function DiscoveryMasthead({
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
           <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.24em] text-tsl-grey">
-            <span className="h-1.5 w-1.5 rounded-full bg-tsl-blue" />
             The Discovery Lens
           </div>
 

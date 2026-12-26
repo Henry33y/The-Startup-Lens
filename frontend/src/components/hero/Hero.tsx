@@ -58,7 +58,7 @@ export default function Hero() {
 
           <Link
             href="/discover"
-            className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-black-soft border-2 border-tsl-blue text-tsl-white font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300 shadow-[0_0_30px_rgba(0,212,255,0.25)] hover:shadow-[0_0_45px_rgba(0,212,255,0.6)]"
+            className="group relative w-full sm:w-auto inline-flex items-center justify-center btn-hero bg-tsl-black-soft border-2 border-tsl-blue text-tsl-white font-display font-bold text-xs sm:text-sm tracking-widest uppercase rounded-none overflow-hidden transition-all duration-300 hover:"
           >
 
             <span className="absolute inset-0 bg-tsl-blue transition-transform duration-500 ease-out origin-bottom translate-y-full group-hover:translate-y-0 pointer-events-none" />

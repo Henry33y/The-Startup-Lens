@@ -1,0 +1,246 @@
+import { Router, type NextFunction, type Request, type Response } from "express";
+import type pg from "pg";
+import type { AuthConfig } from "../../config/auth/loadAuthConfig.js";
+import { AppError } from "../../http/errors/AppError.js";
+import { requireAdmin } from "../../http/middleware/auth/requireAdmin.js";
+import { successEnvelope } from "../../http/response/envelope.js";
+import { parseJsonObject } from "../../http/validation/parseJsonBody.js";
+
+type FieldType = "boolean" | "string" | "number" | "json" | "stringArray";
+type EntityConfig = {
+  table: string;
+  orderBy: string;
+  searchColumns: string[];
+  patchFields: Record<string, FieldType>;
+  createFields?: Record<string, FieldType>;
+  requiredOnCreate?: string[];
+  deletable: boolean;
+};
+
+// Identifiers below are hardcoded allowlists; user input only ever supplies
+// values, never table or column names.
+export const ADMIN_ENTITIES: Record<string, EntityConfig> = {
+  users: {
+    table: "users", orderBy: "created_at DESC", searchColumns: ["email", "display_name"],
+    patchFields: { role: "string", display_name: "string" }, deletable: false,
+  },
+  builders: {
+    table: "builders", orderBy: "featured DESC, created_at DESC", searchColumns: ["display_name", "username", "startup_name"],
+    patchFields: { featured: "boolean", display_name: "string", role: "string", bio: "string", avatar_url: "string", badges: "stringArray" },
+    deletable: true,
+  },
+  startups: {
+    table: "startups", orderBy: "featured DESC, created_at DESC", searchColumns: ["name", "slug", "tagline"],
+    patchFields: { featured: "boolean", status: "string", name: "string", tagline: "string", description: "string", cover_image_url: "string", logo_url: "string" },
+    deletable: true,
+  },
+  stories: {
+    table: "stories", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "slug"],
+    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", youtube_video_id: "string" },
+    createFields: { title: "string", slug: "string", excerpt: "string", content: "string", cover_image_url: "string", category: "string", reading_time: "number", featured: "boolean", published: "boolean", youtube_video_id: "string" },
+    requiredOnCreate: ["title", "slug", "excerpt", "content", "cover_image_url"],
+    deletable: true,
+  },
+  "founder-drops": {
+    table: "founder_drops", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "founder_name", "startup_name"],
+    patchFields: { featured: "boolean", published: "boolean", title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string" },
+    createFields: { title: "string", slug: "string", quote: "string", founder_name: "string", founder_role: "string", startup_name: "string", avatar_url: "string", video_thumbnail_url: "string", video_url: "string", duration: "string", featured: "boolean", published: "boolean" },
+    requiredOnCreate: ["title", "slug", "quote", "founder_name", "founder_role", "startup_name"],
+    deletable: true,
+  },
+  events: {
+    table: "events", orderBy: "featured DESC, created_at DESC", searchColumns: ["title", "location", "country"],
+    patchFields: { featured: "boolean", published: "boolean", title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string" },
+    createFields: { title: "string", date: "string", time: "string", location: "string", country: "string", type: "string", category: "string", description: "string", flyer_url: "string", registration_url: "string", registration_platform: "string", featured: "boolean", published: "boolean" },
+    requiredOnCreate: ["title", "date", "location", "country", "description"],
+    deletable: true,
+  },
+  submissions: {
+    table: "submissions", orderBy: "created_at DESC", searchColumns: ["title", "submitter_name", "contact_email"],
+    patchFields: { status: "string" }, deletable: true,
+  },
+  contact: {
+    table: "contact_messages", orderBy: "created_at DESC", searchColumns: ["name", "email", "message"],
+    patchFields: {}, deletable: true,
+  },
+  newsletter: {
+    table: "newsletter_subscribers", orderBy: "created_at DESC", searchColumns: ["email", "source"],
+    patchFields: {}, deletable: true,
+  },
+};
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const configFor = (entity: string): EntityConfig => {
+  const config = ADMIN_ENTITIES[entity];
+  if (!config) throw new AppError({ statusCode: 404, code: "ADMIN_ENTITY_NOT_FOUND", message: "Unknown admin section" });
+  return config;
+};
+
+const coerce = (field: string, type: FieldType, value: unknown): unknown => {
+  if (value === null) return null;
+  if (type === "boolean" && typeof value === "boolean") return value;
+  if (type === "string" && typeof value === "string") return value.trim();
+  if (type === "number" && typeof value === "number" && Number.isFinite(value)) return value;
+  if (type === "stringArray" && Array.isArray(value) && value.every((v) => typeof v === "string")) return value;
+  if (type === "json" && typeof value === "object") return JSON.stringify(value);
+  throw new AppError({ statusCode: 400, code: "VALIDATION_ERROR", message: `Field ${field} has the wrong type`, errors: { [field]: ["Wrong type"] } });
+};
+
+const pickFields = (body: Record<string, unknown>, fields: Record<string, FieldType>): [string[], unknown[]] => {
+  const columns: string[] = [];
+  const values: unknown[] = [];
+  for (const [field, type] of Object.entries(fields)) {
+    if (field in body) { columns.push(field); values.push(coerce(field, type, body[field])); }
+  }
+  return [columns, values];
+};
+
+const stripSecrets = (entity: string, row: Record<string, unknown>): Record<string, unknown> => {
+  if (entity !== "users") return row;
+  const { password_hash: _ignored, ...rest } = row;
+  return rest;
+};
+
+export const createAdminRoutes = (pool: pg.Pool, auth: AuthConfig): Router => {
+  const router = Router();
+  router.use(requireAdmin(pool, auth));
+
+  router.get("/overview", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const counts = await pool.query<Record<string, string>>(`
+        SELECT
+          (SELECT COUNT(*) FROM users) AS users,
+          (SELECT COUNT(*) FROM users WHERE role = 'admin') AS admins,
+          (SELECT COUNT(*) FROM builders) AS builders,
+          (SELECT COUNT(*) FROM builders WHERE featured) AS featured_builders,
+          (SELECT COUNT(*) FROM startups) AS startups,
+          (SELECT COUNT(*) FROM startups WHERE status = 'pending') AS pending_startups,
+          (SELECT COUNT(*) FROM startups WHERE status = 'published') AS published_startups,
+          (SELECT COUNT(*) FROM stories) AS stories,
+          (SELECT COUNT(*) FROM stories WHERE published) AS published_stories,
+          (SELECT COUNT(*) FROM founder_drops) AS founder_drops,
+          (SELECT COUNT(*) FROM events) AS events,
+          (SELECT COUNT(*) FROM submissions) AS submissions,
+          (SELECT COUNT(*) FROM submissions WHERE status = 'pending') AS pending_submissions,
+          (SELECT COUNT(*) FROM contact_messages) AS contact_messages,
+          (SELECT COUNT(*) FROM newsletter_subscribers) AS newsletter_subscribers,
+          (SELECT COUNT(*) FROM site_content) AS site_content_sections,
+          (SELECT COUNT(*) FROM media_assets) AS media_assets
+      `);
+      const recent = await pool.query(
+        `SELECT id, email, display_name, provider, role, created_at FROM users ORDER BY created_at DESC LIMIT 8`,
+      );
+      const overview = Object.fromEntries(
+        Object.entries(counts.rows[0] ?? {}).map(([key, value]) => [key, Number(value)]),
+      );
+      res.json(successEnvelope({
+        httpStatus: 200, message: "Admin overview loaded",
+        data: { overview, recentUsers: recent.rows },
+        code: "ADMIN_OVERVIEW_OK", requestId: req.requestId,
+      }));
+    } catch (error) { next(error); }
+  });
+
+  router.get("/:entity", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entity = String(req.params.entity);
+      const config = configFor(entity);
+      const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+      const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 200);
+      const where = q && config.searchColumns.length
+        ? `WHERE (${config.searchColumns.map((c) => `${c} ILIKE '%' || $1 || '%'` ).join(" OR ")})`
+        : "";
+      const params: unknown[] = q ? [q, limit] : [limit];
+      const result = await pool.query(
+        `SELECT * FROM ${config.table} ${where} ORDER BY ${config.orderBy} LIMIT $${params.length}`,
+        params,
+      );
+      res.json(successEnvelope({
+        httpStatus: 200, message: `${entity} loaded`,
+        data: { items: result.rows.map((row) => stripSecrets(entity, row as Record<string, unknown>)) },
+        code: "ADMIN_LIST_OK", requestId: req.requestId,
+        meta: { total: result.rows.length },
+      }));
+    } catch (error) { next(error); }
+  });
+
+  router.post("/:entity", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entity = String(req.params.entity);
+      const config = configFor(entity);
+      if (!config.createFields) throw new AppError({ statusCode: 400, code: "ADMIN_CREATE_UNSUPPORTED", message: `Creating ${entity} here is not supported` });
+      const body = parseJsonObject(req.body);
+      for (const field of config.requiredOnCreate ?? []) {
+        if (typeof body[field] !== "string" || !(body[field] as string).trim()) {
+          throw new AppError({ statusCode: 400, code: "VALIDATION_ERROR", message: `${field} is required`, errors: { [field]: ["Required"] } });
+        }
+      }
+      const [columns, values] = pickFields(body, config.createFields);
+      // Schema defaults for fields the admin form may omit.
+      const defaults: Record<string, Record<string, unknown>> = {
+        stories: { category: "founder", reading_time: 4, author: JSON.stringify({ name: "The Startup Lens", role: "Editorial", avatarUrl: "" }) },
+        "founder-drops": { avatar_url: "", video_thumbnail_url: "", duration: "" },
+        events: { time: "", type: "In-Person", category: "Meetup", flyer_url: "", registration_url: "", registration_platform: "" },
+      };
+      for (const [field, value] of Object.entries(defaults[entity] ?? {})) {
+        if (!columns.includes(field)) { columns.push(field); values.push(value); }
+      }
+      const placeholders = columns.map((_, i) => `$${i + 1}`).join(", ");
+      const result = await pool.query(
+        `INSERT INTO ${config.table} (${columns.join(", ")}) VALUES (${placeholders}) RETURNING *`,
+        values,
+      );
+      res.status(201).json(successEnvelope({
+        httpStatus: 201, message: `${entity} created`,
+        data: { item: stripSecrets(entity, result.rows[0] as Record<string, unknown>) },
+        code: "ADMIN_CREATED", requestId: req.requestId,
+      }));
+    } catch (error) { next(error); }
+  });
+
+  router.patch("/:entity/:id", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entity = String(req.params.entity);
+      const id = String(req.params.id);
+      const config = configFor(entity);
+      if (!UUID_RE.test(id)) throw new AppError({ statusCode: 400, code: "VALIDATION_ERROR", message: "Invalid id" });
+      if (entity === "users" && req.auth?.id === id && parseJsonObject(req.body).role === "builder") {
+        throw new AppError({ statusCode: 400, code: "ADMIN_SELF_DEMOTE", message: "You cannot remove your own admin access" });
+      }
+      const [columns, values] = pickFields(parseJsonObject(req.body), config.patchFields);
+      if (columns.length === 0) throw new AppError({ statusCode: 400, code: "VALIDATION_ERROR", message: "No editable fields supplied" });
+      const assignments = columns.map((column, i) => `${column} = $${i + 2}`).join(", ");
+      const touch = ["builders", "startups", "stories"].includes(entity) ? ", updated_at = now()" : "";
+      const result = await pool.query(
+        `UPDATE ${config.table} SET ${assignments}${touch} WHERE id = $1 RETURNING *`,
+        [id, ...values],
+      );
+      if (!result.rows[0]) throw new AppError({ statusCode: 404, code: "ADMIN_ITEM_NOT_FOUND", message: "Item not found" });
+      res.json(successEnvelope({
+        httpStatus: 200, message: `${entity} updated`,
+        data: { item: stripSecrets(entity, result.rows[0] as Record<string, unknown>) },
+        code: "ADMIN_UPDATED", requestId: req.requestId,
+      }));
+    } catch (error) { next(error); }
+  });
+
+  router.delete("/:entity/:id", async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const entity = String(req.params.entity);
+      const id = String(req.params.id);
+      const config = configFor(entity);
+      if (!config.deletable) throw new AppError({ statusCode: 400, code: "ADMIN_DELETE_UNSUPPORTED", message: `Deleting ${entity} here is not supported` });
+      if (!UUID_RE.test(id)) throw new AppError({ statusCode: 400, code: "VALIDATION_ERROR", message: "Invalid id" });
+      const result = await pool.query(`DELETE FROM ${config.table} WHERE id = $1`, [id]);
+      if ((result.rowCount ?? 0) === 0) throw new AppError({ statusCode: 404, code: "ADMIN_ITEM_NOT_FOUND", message: "Item not found" });
+      res.json(successEnvelope({
+        httpStatus: 200, message: `${entity} deleted`,
+        data: { deleted: true, id },
+        code: "ADMIN_DELETED", requestId: req.requestId,
+      }));
+    } catch (error) { next(error); }
+  });
+
+  return router;
+};
