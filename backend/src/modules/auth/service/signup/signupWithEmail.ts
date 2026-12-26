@@ -4,7 +4,6 @@ import { hashPassword } from "../../password/hashPassword.js";
 import { createUser } from "../../../users/repo/write/createUser.js";
 import { findUserByEmail } from "../../../users/repo/read/findUserByEmail.js";
 import type { User } from "../../../users/model/User.js";
-import { isAdminEmail } from "../admin/promoteAdmin.js";
 
 export type SignupInput = {
   adminEmails?: string[];
@@ -13,7 +12,7 @@ export type SignupInput = {
   displayName: string;
 };
 
-const MIN_PASSWORD_LENGTH = 6;
+const MIN_PASSWORD_LENGTH = 8;
 
 export const signupWithEmail = async (pool: pg.Pool, input: SignupInput): Promise<User> => {
   const email = input.email.trim().toLowerCase();
@@ -46,6 +45,6 @@ export const signupWithEmail = async (pool: pg.Pool, input: SignupInput): Promis
     passwordHash,
     displayName,
     provider: "email",
-    role: isAdminEmail(email, input.adminEmails) ? "admin" : "builder",
+    role: "builder", // Email signup is unverified; ADMIN_EMAILS promotion is Google-verified only.
   });
 };

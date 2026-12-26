@@ -3,7 +3,6 @@ import { AppError } from "../../../../http/errors/AppError.js";
 import { verifyPasswordHash } from "../../password/hashPassword.js";
 import { findUserByEmail } from "../../../users/repo/read/findUserByEmail.js";
 import type { User } from "../../../users/model/User.js";
-import { promoteAdminIfListed } from "../admin/promoteAdmin.js";
 
 export type LoginInput = {
   adminEmails?: string[];
@@ -32,5 +31,5 @@ export const loginWithEmail = async (pool: pg.Pool, input: LoginInput): Promise<
     throw invalidCredentials;
   }
 
-  return promoteAdminIfListed(pool, user, input.adminEmails);
+  return user; // Existing DB role only; unverified email ownership must not grant admin.
 };

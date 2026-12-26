@@ -2,7 +2,6 @@ import type pg from "pg";
 import { AppError } from "../../../../http/errors/AppError.js";
 import { findUserById } from "../../../users/repo/read/findUserById.js";
 import type { User } from "../../../users/model/User.js";
-import { promoteAdminIfListed } from "../admin/promoteAdmin.js";
 
 export const getCurrentUser = async (pool: pg.Pool, userId: string, adminEmails: string[] = []): Promise<User> => {
   const user = await findUserById(pool, userId);
@@ -17,5 +16,5 @@ export const getCurrentUser = async (pool: pg.Pool, userId: string, adminEmails:
     });
   }
 
-  return promoteAdminIfListed(pool, user, adminEmails);
+  return user;
 };

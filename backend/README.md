@@ -55,7 +55,7 @@ Copy `.env.example` to `.env`. `.env` is gitignored.
 | `COOKIE_SAMESITE` | `lax` | `lax`, `strict`, or `none` |
 | `COOKIE_DOMAIN` | unset | Only needed for cross-subdomain cookies |
 | `GOOGLE_CLIENT_ID` | unset | Required for `POST /api/auth/google` |
-| `ADMIN_EMAILS` | unset | Comma-separated emails promoted to `admin` on signup, login, Google sign-in and `/auth/me`. Production: `asiedudennis30@gmail.com,thestartuplens2@gmail.com` |
+| `ADMIN_EMAILS` | unset | Comma-separated emails promoted to `admin` only after Google verifies ownership during Google sign-in. Production: `asiedudennis30@gmail.com,thestartuplens2@gmail.com` |
 
 Google sign-in verifies the ID token against Google's `tokeninfo` endpoint and checks the audience, issuer, subject, and expiry against `GOOGLE_CLIENT_ID`. No Google SDK or client secret is needed for this ID-token flow. Use the same OAuth web client ID as the frontend `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, and add the frontend origins to that client's Authorized JavaScript origins in Google Cloud.
 
@@ -70,7 +70,7 @@ Before deploying, create a production Postgres database (for example Neon, Supab
 - `DATABASE_URL`: the production Postgres connection string
 - `GOOGLE_CLIENT_ID`: the same Google OAuth web client ID used by the frontend
 
-The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app,http://localhost:3000,http://localhost`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`, and sets `ADMIN_EMAILS=asiedudennis30@gmail.com,thestartuplens2@gmail.com` so Dennis can open `/admin/dashboard` after signing in with either email. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
+The Blueprint sets `NODE_ENV=production`, `CORS_ORIGIN=https://the-startup-lens.vercel.app,http://localhost:3000,http://localhost`, `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, and generates `JWT_SECRET`, and sets `ADMIN_EMAILS=asiedudennis30@gmail.com,thestartuplens2@gmail.com` so Dennis can open `/admin/dashboard` after signing in with Google using either email. After Render gives the API a URL such as `https://the-startup-lens-api.onrender.com`, set the frontend host variable `NEXT_PUBLIC_API_URL=https://the-startup-lens-api.onrender.com/api` and redeploy the frontend.
 
 ## API
 
@@ -236,4 +236,4 @@ Each capability splits into small `controller`, `service`, `repo`, `mappers`, an
 - `POST /api/media/avatar` (signed-in): accepts `{contentType, dataBase64}` for a JPEG/PNG/WebP up to 768 KB, verifies the image bytes match the declared type, stores the image in the `media_assets` Postgres table, and points the builder profile at it. `GET /api/media/:id` serves it publicly with immutable cache headers.
 - `GET /api/admin/overview` and `GET/PATCH/POST/DELETE /api/admin/:entity[/:id]` are admin-only (`role = 'admin'`, checked against the database on every request). Entities: users, builders, startups, stories, founder-drops, events, submissions, contact, newsletter. Featured/published/status/role changes and content creation for stories, founder drops and events are supported; deletes require confirmation in the dashboard UI.
 - `GET /api/site-content` is public. `PUT/DELETE /api/site-content/:key` are admin-only and store structured JSON per page section in `site_content`. The homepage hero, footer and contact page read it with built-in fallbacks, so an empty table renders the current site unchanged.
-- Admin bootstrap: set `ADMIN_EMAILS` (comma-separated) on the backend. Listed emails are promoted to admin on signup, email login, Google sign-in and `/auth/me`; no personal email is hardcoded in application logic.
+- Admin bootstrap: set `ADMIN_EMAILS` (comma-separated) on the backend. Listed emails are promoted to admin only after Google verifies ownership during Google sign-in; email/password signup never grants admin; no personal email is hardcoded in application logic.
