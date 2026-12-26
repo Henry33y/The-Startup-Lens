@@ -7,6 +7,7 @@ import type { AppEnv } from "../config/env/loadEnv.js";
 import { errorHandler } from "../http/middleware/errorHandler.js";
 import { notFoundHandler } from "../http/middleware/notFoundHandler.js";
 import { requestId } from "../http/middleware/requestId.js";
+import { rateLimit } from "../http/middleware/rateLimit.js";
 import { healthRoute } from "./health/healthRoute.js";
 import { registerRoutes } from "./routes/registerRoutes.js";
 
@@ -20,6 +21,7 @@ export const createApp = (deps: AppDeps): Express => {
   const app = express();
 
   app.disable("x-powered-by");
+  app.set("trust proxy", 1);
   if (deps.env.nodeEnv === "production") app.set("trust proxy", 1);
   app.use(requestId);
   app.use(
@@ -40,6 +42,11 @@ export const createApp = (deps: AppDeps): Express => {
   app.use(cookieParser());
   // JSON body limit is explicit so large accidental payloads fail fast.
   app.use(express.json({ limit: "1mb" }));
+
+  const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
+  const formLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30 });
+  app.use(["/api/auth/login", "/api/auth/signup", "/api/auth/google"], authLimiter);
+  app.use(["/api/contact", "/api/submissions", "/api/newsletter"], formLimiter);
 
   app.get("/api/health", healthRoute);
   registerRoutes(app, { pool: deps.pool, auth: deps.auth });

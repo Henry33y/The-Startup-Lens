@@ -13,7 +13,7 @@ const MEDIA_ID = "33333333-3333-4333-8333-333333333333";
 const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(64, 7)]);
 
 const users = new Map([
-  [ADMIN_ID, { id: ADMIN_ID, email: "admin@example.com", password_hash: null, display_name: "Admin", provider: "email", role: "builder", created_at: new Date() }],
+  [ADMIN_ID, { id: ADMIN_ID, email: "admin@example.com", password_hash: null, display_name: "Admin", provider: "google", role: "admin", created_at: new Date() }],
   [BUILDER_ID, { id: BUILDER_ID, email: "builder@example.com", password_hash: null, display_name: "Builder", provider: "email", role: "builder", created_at: new Date() }],
 ]);
 let mediaRow: Record<string, unknown> | null = null;
@@ -108,7 +108,7 @@ test("avatar upload requires auth, saves to DB, updates builder, media is public
   assert.equal(Buffer.from(await media.arrayBuffer()).equals(jpeg), true);
 });
 
-test("ADMIN_EMAILS promotes on admin access; non-admin is forbidden", async () => {
+test("admin access requires existing DB admin role; listed builder is forbidden", async () => {
   const forbidden = await fetch(`${base}/api/admin/overview`, { headers: { Cookie: cookieFor(BUILDER_ID) } });
   assert.equal(forbidden.status, 403);
 
