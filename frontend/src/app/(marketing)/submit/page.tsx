@@ -1,5 +1,8 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight, Send, Building2, BookOpen } from "lucide-react";
@@ -8,6 +11,7 @@ import { createSubmissionApi } from "@/lib/api/intake";
 type SubmitType = "startup" | "story";
 
 export default function SubmitPage() {
+  const content = useSiteSection("submit.page", SECTION_DEFAULTS["submit.page"]);
   const [type, setType] = useState<SubmitType>("startup");
   const [title, setTitle] = useState("");
   const [name, setName] = useState("");
@@ -51,13 +55,13 @@ export default function SubmitPage() {
         <div className="space-y-4 text-center">
           <div className="lens-eyebrow">
             <Send className="w-3.5 h-3.5" />
-            <span>Editorial desk</span>
+            <span>{content.eyebrow}</span>
           </div>
           <h1 className="heading-hero text-tsl-white">
-            Submit to the <span className="lens-serif lens-highlight">Lens.</span>
+            {content.headlineLead} <span className="lens-serif">{content.headlineHighlight}</span>
           </h1>
           <p className="text-tsl-white-soft text-base sm:text-lg font-sans">
-            Submit your early-stage African startup for radar tracking or pitch an authentic behind-the-scenes building story to our editorial team.
+            {content.description}
           </p>
         </div>
 
@@ -72,16 +76,16 @@ export default function SubmitPage() {
                 Submission received · In review
               </h2>
               <p className="text-sm text-tsl-white-soft font-sans leading-relaxed">
-                Thank you for submitting <span className="text-tsl-blue font-bold">{title}</span>. Our research and editorial team reviews incoming dispatches within 48 hours.
+                Thank you for submitting <span className="text-tsl-blue font-bold">{title}</span>. We read every submission and reply when there is a fit for coverage or listing.
               </p>
             </div>
 
             <div className="pt-4 border-t border-tsl-dark-grey/60 flex justify-center">
               <Link
-                href="/discover"
+                href="/stories"
                 className="inline-flex min-h-11 items-center px-8 py-3.5 bg-tsl-blue text-tsl-black font-display font-bold text-xs tracking-[0.01em] hover:bg-tsl-white transition-colors"
               >
-                Return to discovery
+                Explore stories
               </Link>
             </div>
           </div>

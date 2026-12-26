@@ -39,12 +39,30 @@ const INBOX_ENTITIES = [
 ] as const;
 
 const CREATE_FIELDS: Record<string, { name: string; label: string; required?: boolean; textarea?: boolean }[]> = {
+  startups: [
+    { name: "name", label: "Name", required: true }, { name: "slug", label: "Slug", required: true },
+    { name: "tagline", label: "Tagline", required: true },
+    { name: "description", label: "Description", required: true, textarea: true },
+    { name: "problem", label: "Problem", textarea: true },
+    { name: "solution", label: "Solution", textarea: true },
+    { name: "category", label: "Category (AI/Fintech/Health/Agriculture/Climate/EdTech/E-Commerce)" },
+    { name: "stage", label: "Stage (Idea/MVP/Launched)" },
+    { name: "country", label: "Country", required: true }, { name: "city", label: "City" },
+    { name: "website_url", label: "Website URL" }, { name: "source_url", label: "Source URL" },
+    { name: "logo_url", label: "Logo URL" }, { name: "cover_image_url", label: "Cover image URL" },
+  ],
+  builders: [
+    { name: "display_name", label: "Display name" }, { name: "role", label: "Role" },
+    { name: "bio", label: "Bio", textarea: true }, { name: "avatar_url", label: "Profile picture URL" },
+  ],
   stories: [
     { name: "title", label: "Title", required: true }, { name: "slug", label: "Slug", required: true },
     { name: "excerpt", label: "Excerpt", required: true, textarea: true },
     { name: "content", label: "Content", required: true, textarea: true },
-    { name: "cover_image_url", label: "Cover image URL", required: true },
+    { name: "cover_image_url", label: "Cover image URL" },
     { name: "category", label: "Category (founder/startup/ecosystem/insight)" },
+    { name: "source_url", label: "Source URL" },
+    { name: "youtube_video_id", label: "YouTube video ID" },
   ],
   "founder-drops": [
     { name: "title", label: "Title", required: true }, { name: "slug", label: "Slug", required: true },
@@ -53,6 +71,9 @@ const CREATE_FIELDS: Record<string, { name: string; label: string; required?: bo
     { name: "founder_role", label: "Founder role", required: true },
     { name: "startup_name", label: "Startup name", required: true },
     { name: "video_url", label: "Video URL" }, { name: "duration", label: "Duration" },
+    { name: "avatar_url", label: "Founder image URL" },
+    { name: "video_thumbnail_url", label: "Thumbnail URL" },
+    { name: "source_url", label: "Source URL" },
   ],
   events: [
     { name: "title", label: "Title", required: true }, { name: "date", label: "Date", required: true },
@@ -60,6 +81,10 @@ const CREATE_FIELDS: Record<string, { name: string; label: string; required?: bo
     { name: "country", label: "Country", required: true },
     { name: "description", label: "Description", required: true, textarea: true },
     { name: "registration_url", label: "Registration URL" },
+    { name: "flyer_url", label: "Flyer image URL" },
+    { name: "source_url", label: "Source URL" },
+    { name: "category", label: "Category (Demo Day/Workshop/Hackathon/Summit/Meetup/Live Showcase)" },
+    { name: "type", label: "Type (In-Person/Virtual)" },
   ],
 };
 
@@ -86,6 +111,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [createValues, setCreateValues] = useState<Record<string, string>>({});
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [contentKey, setContentKey] = useState("home.hero");
   const [contentValues, setContentValues] = useState<Record<string, string>>({});
   const [contentVisible, setContentVisible] = useState(true);
@@ -179,10 +205,25 @@ export default function AdminDashboard() {
   const submitCreate = async (event: React.FormEvent) => {
     event.preventDefault();
     await runAction("create", async () => {
-      await createAdminItemApi(entity, createValues);
+      if (editingId) {
+        await patchAdminItemApi(entity, editingId, createValues);
+      } else {
+        await createAdminItemApi(entity, createValues);
+      }
       setCreateValues({});
       setCreateOpen(false);
-    }, "Created. Review it in the list below.");
+      setEditingId(null);
+    }, editingId ? "Saved. Changes are live on the site." : "Created. Review it in the list below.");
+  };
+
+  const startEdit = (row: AdminRow) => {
+    const values: Record<string, string> = {};
+    for (const field of CREATE_FIELDS[entity] ?? []) {
+      values[field.name] = typeof row[field.name] === "string" ? String(row[field.name]) : "";
+    }
+    setCreateValues(values);
+    setEditingId(row.id);
+    setCreateOpen(true);
   };
 
   const submitContent = async (event: React.FormEvent) => {
@@ -350,8 +391,8 @@ export default function AdminDashboard() {
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search…" className={cn(inputClass, "pl-10")} />
               </label>
               <button type="submit" className="min-h-11 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#12202F]">Search</button>
-              {createFields ? (
-                <button type="button" onClick={() => setCreateOpen((open) => !open)} className="min-h-11 rounded-full bg-[#BFE6FA] px-5 py-2.5 text-sm font-semibold text-[#12202F]">
+              {createFields && entity !== "builders" ? (
+                <button type="button" onClick={() => { setEditingId(null); setCreateValues({}); setCreateOpen((open) => !open); }} className="min-h-11 rounded-full bg-[#BFE6FA] px-5 py-2.5 text-sm font-semibold text-[#12202F]">
                   {createOpen ? "Close form" : "Create new"}
                 </button>
               ) : null}
@@ -371,7 +412,7 @@ export default function AdminDashboard() {
                 ))}
                 <div className="sm:col-span-2">
                   <button type="submit" disabled={busyId === "create"} className="min-h-11 rounded-full bg-[#BFE6FA] px-6 py-2.5 text-sm font-semibold text-[#12202F] disabled:opacity-60">
-                    {busyId === "create" ? "Creating…" : "Create"}
+                    {busyId === "create" ? "Saving…" : editingId ? "Save changes" : "Create"}
                   </button>
                 </div>
               </form>
@@ -421,6 +462,16 @@ export default function AdminDashboard() {
                         <option value="admin">Admin</option>
                       </select>
                     ) : null}
+                    {CREATE_FIELDS[entity] ? (
+                      <button type="button" onClick={() => startEdit(row)} className="min-h-11 rounded-full border border-white/12 px-4 py-2 text-sm text-white/80 hover:bg-white/[0.06]">
+                        Edit
+                      </button>
+                    ) : null}
+                    {typeof row.slug === "string" && ["stories", "startups", "founder-drops"].includes(entity) ? (
+                      <Link href={`/${entity}/${row.slug}`} target="_blank" className="inline-flex min-h-11 items-center rounded-full border border-white/12 px-4 py-2 text-sm text-white/80 hover:bg-white/[0.06]">
+                        View live
+                      </Link>
+                    ) : null}
                     {entity !== "users" ? (
                       <button type="button" disabled={busyId === row.id} onClick={() => remove(row)} aria-label={`Delete ${labelFor(row)}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-red-300/25 px-4 py-2 text-sm text-red-200 hover:bg-red-400/10">
                         <Trash2 className="h-4 w-4" /> Delete
@@ -458,8 +509,8 @@ export default function AdminDashboard() {
             <form onSubmit={submitContent} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-5 sm:p-6">
               <h2 className="text-xl font-semibold">{SITE_CONTENT_SECTIONS.find((s) => s.key === contentKey)?.label}</h2>
               <p className="mt-1 text-sm text-white/55">
-                Leave a field blank to keep the current site wording. Homepage hero, footer and contact are live-wired now;
-                other sections are stored ready for their page wiring.
+                Leave a field blank to keep the current site wording. Every section here is live-wired to its page;
+                changes appear within about a minute.
               </p>
               <label className="mt-5 flex min-h-11 items-center gap-3 text-sm">
                 <input type="checkbox" checked={contentVisible} onChange={(e) => setContentVisible(e.target.checked)} className="h-5 w-5 accent-sky-300" />

@@ -47,20 +47,22 @@ const MarketingHomeContent = async () => {
         drops={drops}
         content={siteContent["home.hero"]}
       />
-      <HubProof builders={builders} startups={startups} />
-      <ManifestoSection />
+      <HubProof builders={builders} startups={startups} content={siteContent["home.proof"]} />
+      <ManifestoSection content={siteContent["home.manifesto"]} />
       <LensesSection
         story={featuredStory}
         builder={primaryBuilder}
         journeys={journeys}
         drop={drops[0]}
+        content={siteContent["home.lenses"]}
       />
-      <JournalSection stories={stories} />
-      <FaqSection />
+      <JournalSection stories={stories} content={siteContent["home.journal"]} />
+      <FaqSection content={siteContent["home.faq"]} />
       <ClosingSection
         builders={builders.length}
         startups={startups.length}
         hubs={hubCount}
+        content={siteContent["home.closing"]}
       />
     </main>
   );

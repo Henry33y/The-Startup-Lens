@@ -40,11 +40,12 @@ export async function generateMetadata({
 
   return {
     title,
+    alternates: { canonical: `/startups/${live.slug}` },
     description,
     openGraph: {
       title,
       description,
-      url: `https://thestartuplens.com/startups/${live.slug}`,
+      url: `/startups/${live.slug}`,
       siteName: "The Startup Lens",
       type: "website",
       images: image ? [{ url: image, alt: live.name }] : undefined,
@@ -90,6 +91,8 @@ export default async function StartupDetailPage({
             description={profile.description}
             problem={profile.problem}
             solution={profile.solution}
+              websiteUrl={live.websiteUrl}
+              sourceUrl={live.sourceUrl}
           />
 
           <StartupFounders founders={profile.founders} />

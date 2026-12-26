@@ -3,4 +3,4 @@
 export const STARTUP_COLUMNS = `id, founder_uid, name, slug, tagline, description,
   problem, solution, category, stage, country, city, founder_ids, founders,
   logo_url, cover_image_url, metrics, needs_right_now, spotify_episode_url,
-  audio_url, cheers_count, featured, status, created_at, updated_at`;
+  audio_url, cheers_count, featured, status, website_url, source_url, created_at, updated_at`;

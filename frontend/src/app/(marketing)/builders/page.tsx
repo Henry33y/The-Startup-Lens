@@ -5,6 +5,7 @@ import BuildersDirectory from "@/components/builders/directory/BuildersDirectory
 import BuildersCTA from "@/components/builders/cta/BuildersCTA";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/builders" },
   title: "Builders on Radar | The Startup Lens",
   description:
     "Discover emerging African founders, engineers, and operators building the next generation of technological infrastructure before everyone else catches on.",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     title: "Builders on Radar | The Startup Lens",
     description:
       "Discover emerging African founders, engineers, and operators building the next generation of tech.",
-    url: "https://thestartuplens.com/builders",
+    url: "/builders",
     siteName: "The Startup Lens",
     images: [
       {

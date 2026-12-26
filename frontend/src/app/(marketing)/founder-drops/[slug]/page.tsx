@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Play, Clock, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Clock, ArrowUpRight } from "lucide-react";
+import VideoEmbed from "@/components/shared/VideoEmbed";
+import { APP_URL } from "@/lib/site";
 import {
   fetchPublicBuilders,
   fetchPublicFounderDropBySlug,
@@ -29,11 +31,12 @@ export async function generateMetadata({
 
   return {
     title,
+    alternates: { canonical: `/founder-drops/${drop.slug}` },
     description: drop.quote,
     openGraph: {
       title,
       description: drop.quote,
-      url: `https://thestartuplens.com/founder-drops/${drop.slug}`,
+      url: `/founder-drops/${drop.slug}`,
       siteName: "The Startup Lens",
       type: "article",
       images: drop.videoThumbnailUrl
@@ -81,7 +84,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
     publisher: {
       "@type": "Organization",
       name: "The Startup Lens",
-      url: "https://thestartuplens.com",
+      url: APP_URL,
     },
   };
 
@@ -117,7 +120,7 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           <div className="flex items-center justify-between pt-6 border-t border-tsl-dark-grey">
             <div className="flex items-center space-x-4">
               <div className="relative h-12 w-12 overflow-hidden rounded-full border border-tsl-dark-grey">
-                <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" />
+                {drop.avatarUrl ? <Image unoptimized src={drop.avatarUrl} alt={drop.founderName} fill className="object-cover" /> : <span className="flex h-full items-center justify-center bg-[#12202F] font-semibold text-white" aria-hidden="true">{drop.founderName.split(" ").map((part) => part[0]).slice(0, 2).join("")}</span>}
               </div>
               <div>
                 <div className="lens-serif text-xl text-tsl-white">{drop.founderName}</div>
@@ -139,28 +142,11 @@ export default async function FounderDropDetailPage({ params }: FounderDropPageP
           </div>
         </div>
 
-        <div className="group relative h-96 w-full overflow-hidden rounded-[2rem] border border-white/10 bg-tsl-surface shadow-[0_28px_60px_-30px_rgba(0,0,0,0.7)] sm:h-[480px]">
-          <Image unoptimized
-            src={drop.videoThumbnailUrl}
-            alt={drop.title}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-tsl-black/40 flex items-center justify-center">
-            <button
-              type="button"
-              className="flex h-20 w-20 items-center justify-center rounded-full bg-[#BFE6FA] text-[#12202F] shadow-[0_18px_40px_-18px_rgba(56,189,248,0.55)] transition-transform hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100"
-              aria-label="Play video"
-            >
-              <Play className="w-8 h-8 fill-current ml-1" />
-            </button>
-          </div>
-        </div>
+        <VideoEmbed videoUrl={drop.videoUrl} thumbnailUrl={drop.videoThumbnailUrl} title={drop.title} />
 
         <div className="surface-card p-8 sm:p-10 border-l-4 border-tsl-blue bg-tsl-surface/60 space-y-4">
           <div className="flex items-center space-x-2 text-xs font-sans text-tsl-blue tracking-[0.01em]">
-            <span>Unfiltered, verbatim</span>
+            <span>From the source video</span>
           </div>
           <blockquote className="text-2xl leading-relaxed text-tsl-white sm:text-3xl">
             &ldquo;{drop.quote}&rdquo;

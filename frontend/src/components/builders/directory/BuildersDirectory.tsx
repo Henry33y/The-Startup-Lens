@@ -190,10 +190,10 @@ export default function BuildersDirectory({
                 className="col-span-full rounded-[28px] bg-tsl-surface-elevated p-10 text-center sm:p-14"
               >
                 <p className="font-display text-xl font-bold text-tsl-white">
-                  No builders match your criteria
+                  No builders match those filters
                 </p>
                 <p className="mt-2 font-inter text-sm text-tsl-grey">
-                  Try loosening yours or searching for another skill.
+                  Try another search — or be the first in this category and claim your profile.
                 </p>
                 <button
                   type="button"

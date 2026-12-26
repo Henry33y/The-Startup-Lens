@@ -26,7 +26,7 @@ const FOOTER_COLUMNS = [
       { name: "About The Lens", href: "/about" },
       { name: "Submit Startup", href: "/submit" },
       { name: "Submit Story", href: "/submit" },
-      { name: "Events & Hubs", href: "/events" },
+      { name: "Events", href: "/events" },
       { name: "Contact Team", href: "/contact" },
     ],
   },
@@ -36,7 +36,7 @@ const FOOTER_COLUMNS = [
       { name: "Create Profile", href: "/signup" },
       { name: "Document Journey", href: "/signup" },
       { name: "Sign In", href: "/login" },
-      { name: "Admin CMS", href: "/admin/dashboard" },
+      { name: "Terms", href: "/terms" },
     ],
   },
 ];
@@ -170,14 +170,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 pt-7 font-sans text-xs text-white/55 sm:flex-row">
-          <p suppressHydrationWarning>© {new Date().getFullYear()} The Startup Lens. Built for African Builders.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} The Startup Lens. Documenting Ghana&apos;s builders first.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5">
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
-              X / Twitter
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
-              LinkedIn
-            </a>
             <a href="https://www.youtube.com/@thestartuplens2" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-white">
               YouTube
             </a>

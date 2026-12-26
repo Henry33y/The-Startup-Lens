@@ -1,5 +1,8 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,7 +27,7 @@ const COMMUNITY_LINKS: Array<{
   external?: boolean;
 }> = [
   { name: "About The Lens", href: "/about", desc: "Mission & story" },
-  { name: "Our Team", href: "/about#team", desc: "People behind TSL" },
+  { name: "Founder & Team", href: "/about#team", desc: "People and open roles" },
   {
     name: "Join Community",
     href: "/community",
@@ -41,6 +44,7 @@ function isRouteActive(pathname: string, href: string) {
 }
 
 export default function Navbar() {
+  const navContent = useSiteSection("global.nav", SECTION_DEFAULTS["global.nav"]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
@@ -292,10 +296,10 @@ export default function Navbar() {
                 Sign In
               </Link>
               <Link
-                href="/signup"
+                href={navContent.ctaHref || "/signup"}
                 className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#BFE6FA] px-5 py-3 font-sans text-sm font-semibold tracking-[-0.01em] text-[#12202F] transition-colors duration-300 hover:bg-white"
               >
-                Join the Lens
+                {navContent.ctaLabel || "Join the Lens"}
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
               </Link>
             </>
@@ -397,11 +401,11 @@ export default function Navbar() {
             ) : (
               <>
                 <Link
-                  href="/signup"
+                  href={navContent.ctaHref || "/signup"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#BFE6FA] px-6 py-4 text-center font-sans text-sm font-semibold text-[#12202F] transition-colors duration-300 hover:bg-white"
                 >
-                  Join the Lens
+                  {navContent.ctaLabel || "Join the Lens"}
                 </Link>
                 <Link
                   href="/login"

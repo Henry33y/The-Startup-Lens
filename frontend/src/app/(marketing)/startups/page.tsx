@@ -6,6 +6,7 @@ import StartupDirectory from "@/components/startups/directory/StartupDirectory";
 import StartupsCTA from "@/components/startups/cta/StartupsCTA";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/startups" },
   title: "Startup Directory • The Stories Shaping Africa | The Startup Lens",
   description:
     "Discover the human grit, everyday realities, and relatable problems African founders are tackling across Accra, Lagos, Nairobi, Tunis, and Kigali.",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     title: "Startup Directory • Stories from the Ground | The Startup Lens",
     description:
       "Discover the human stories, everyday realities, and relatable problems African founders are tackling before everyone else catches on.",
-    url: "https://thestartuplens.com/startups",
+    url: "/startups",
     siteName: "The Startup Lens",
     images: [
       {

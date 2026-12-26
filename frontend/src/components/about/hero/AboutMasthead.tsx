@@ -1,15 +1,15 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Compass, UserPlus } from "lucide-react";
-import LensRotatingText from "@/components/shared/rotating-text/lens/LensRotatingText";
 
 const HERO_IMAGE = "/logos/pexels-kingjulas-10353711 (1).jpg";
-const ROTATING_PHRASES = ["notice.", "document.", "connect."];
-const ROTATION_INTERVAL_MS = 3000;
-const CITIES = ["Accra", "Lagos", "Nairobi", "Kigali", "Tunis"];
+const CITIES = ["Accra", "Ghana first", "Founding cohort"];
 
 const ENTRANCE_DURATION_SECONDS = 0.8;
 const ENTRANCE_OFFSET_PX = 20;
@@ -19,6 +19,8 @@ const META_DELAY_SECONDS = 0.28;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function AboutMasthead() {
+  const content = useSiteSection("about.masthead", SECTION_DEFAULTS["about.masthead"]);
+  if (!content.visible) return null;
   return (
     <section className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
       <div className="lens-fade-y absolute inset-0">
@@ -42,13 +44,13 @@ export default function AboutMasthead() {
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
           <div className="lens-eyebrow">
-            About the Lens
+            {content.eyebrow}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="lens-chip">Vol. 01</span>
             <span className="lens-chip">{new Date().getFullYear()}</span>
-            <span className="lens-chip">Across Africa</span>
+            <span className="lens-chip">Accra-based</span>
           </div>
         </motion.div>
 
@@ -58,12 +60,9 @@ export default function AboutMasthead() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: ENTRANCE_DURATION_SECONDS, ease: EASE }}
         >
-          Built to
+          {content.headlineLead}
           <br />
-          <LensRotatingText
-            texts={ROTATING_PHRASES}
-            rotationInterval={ROTATION_INTERVAL_MS}
-          />
+          <span className="lens-serif">{content.headlineHighlight}</span>
         </motion.h1>
 
         <motion.p
@@ -76,8 +75,7 @@ export default function AboutMasthead() {
             ease: EASE,
           }}
         >
-          The Startup Lens exists to notice the builders, ideas and journeys
-          that are easy to miss, then keep them on the record while they happen.
+          {content.description}
         </motion.p>
 
         <motion.div
@@ -91,11 +89,11 @@ export default function AboutMasthead() {
           }}
         >
           <Link
-            href="/discover"
+            href="/stories"
             className="lens-btn lens-btn-primary group w-full sm:w-auto"
           >
             <Compass className="h-4 w-4" />
-            Explore the Lens
+            Explore stories
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
 

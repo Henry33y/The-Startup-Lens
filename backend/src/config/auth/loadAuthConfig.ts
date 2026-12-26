@@ -38,6 +38,10 @@ export const loadAuthConfig = (env: AppEnv): AuthConfig => {
       ? expiresValue
       : DEFAULT_JWT_EXPIRES_IN_SECONDS;
 
+  if (env.nodeEnv === "production" && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+    throw new Error("JWT_SECRET (at least 32 characters) is required in production");
+  }
+
   return {
     jwtSecret: process.env.JWT_SECRET ?? DEFAULT_JWT_SECRET,
     jwtCookieName: process.env.JWT_COOKIE_NAME ?? DEFAULT_JWT_COOKIE_NAME,

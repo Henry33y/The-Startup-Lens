@@ -7,6 +7,7 @@ import PlatformPillars from "@/components/about/sections/platform/PlatformPillar
 import AboutCTA from "@/components/about/cta/AboutCTA";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "The Startup Lens | About",
   description:
     "Discover what The Startup Lens is, why it exists, and how we're helping make Africa's builders more visible.",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     title: "The Startup Lens | About",
     description:
       "Discover what The Startup Lens is, why it exists, and how we're helping make Africa's builders more visible.",
-    url: "https://thestartuplens.com/about",
+    url: "/about",
     siteName: "The Startup Lens",
     images: [
       {

@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { APP_URL } from "@/lib/site";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -10,10 +11,10 @@ const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "The Startup Lens",
-  url: "https://thestartuplens.com",
-  logo: "https://thestartuplens.com/logos/TheStartUPLens-Logo-white.png",
+  url: APP_URL,
+  logo: `${APP_URL}/logos/TheStartUPLens-Logo-white.png`,
   description:
-    "An African storytelling and ecosystem media platform documenting the people, ideas, and startups building the future.",
+    "A documentary media platform founded in Accra, documenting Ghana's builders first — founders, startups, stories and events.",
   founder: {
     "@type": "Person",
     name: "Dennis Opoku Asiedu",
@@ -26,10 +27,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  metadataBase: new URL(APP_URL),
+  alternates: { canonical: "/" },
   title: "The Startup Lens | See What's Being Built Next",
   description:
-    "The African startup ecosystem platform focused on discovering, documenting, and amplifying early-stage builders before everyone else catches on.",
+    "Documenting Ghana's founders and early-stage startups first — stories, builder profiles, startup index and events, on the record while the work happens.",
   icons: {
     icon: "/logos/shirt-logo.png",
     shortcut: "/logos/shirt-logo.png",
@@ -41,15 +43,15 @@ export const metadata: Metadata = {
     "Build in Public Africa",
     "African Tech Ecosystem",
     "Early stage startups Africa",
-    "Lagos tech",
-    "Nairobi startups",
+    "Accra startups",
+    "Ghana founders",
   ],
-  authors: [{ name: "The Startup Lens Team" }],
+  authors: [{ name: "Dennis Opoku Asiedu" }],
   openGraph: {
     title: "The Startup Lens | See What's Being Built Next",
     description:
-      "Discover early-stage African founders, startups, and progress before everyone else catches on.",
-    url: "https://thestartuplens.com",
+      "Ghana-first stories, builder profiles and startups — documented before the headlines.",
+    url: APP_URL,
     siteName: "The Startup Lens",
     images: [
       {
@@ -59,13 +61,13 @@ export const metadata: Metadata = {
         alt: "The Startup Lens Brand Logo",
       },
     ],
-    locale: "en_US",
+    locale: "en_GH",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "The Startup Lens | See What's Being Built Next",
-    description: "Discover early-stage African builders and raw startup progress.",
+    description: "Ghana-first founder stories and startup progress, documented in public.",
     images: ["/logos/TheStartUPLens-Logo-white.png"],
   },
 };

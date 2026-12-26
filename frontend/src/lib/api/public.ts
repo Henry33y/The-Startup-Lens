@@ -19,7 +19,7 @@ export interface PublicStartup extends Startup {
 async function serverGet<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${getApiBaseUrl()}${path}`, {
-      cache: "no-store",
+      next: { revalidate: 60 },
     });
     if (!res.ok) return null;
     const json = (await res.json()) as ApiSuccessPayload<T>;

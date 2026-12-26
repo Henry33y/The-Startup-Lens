@@ -40,6 +40,8 @@ export type Startup = {
   }[];
   logoUrl?: string;
   coverImageUrl?: string;
+  websiteUrl?: string;
+  sourceUrl?: string;
   featured: boolean;
   metrics?: {
     mrr?: string;
@@ -83,6 +85,7 @@ export type FounderDrop = {
   startupName: string;
   avatarUrl: string;
   videoThumbnailUrl: string;
+  videoUrl?: string;
   duration: string;
   slug: string;
   createdAt: string;

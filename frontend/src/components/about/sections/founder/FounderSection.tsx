@@ -1,5 +1,8 @@
 "use client";
 
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,36 +13,38 @@ import Reveal from "@/components/shared/motion/Reveal";
 const TEAM_ROLES = [
   {
     name: "Dennis Opoku Asiedu",
-    role: "Founder & Executive Producer",
-    focus: "Direction, AI & Engineering",
+    role: "Founder",
+    focus: "Direction, storytelling & product",
   },
   {
-    name: "Editorial & Research",
-    role: "Storytelling Desk",
-    focus: "Founder interviews & field notes",
+    name: "Open role",
+    role: "Videographer / Editor",
+    focus: "Founder interviews & event coverage",
   },
   {
-    name: "Production Crew",
-    role: "Documentary & Video",
-    focus: "Filming, editing & sound",
+    name: "Open role",
+    role: "Content & Research Writer",
+    focus: "Stories, field notes & verification",
   },
   {
-    name: "Ecosystem & Partnerships",
-    role: "Community & Studio",
-    focus: "Events, hubs & brand campaigns",
+    name: "Open role",
+    role: "Partnerships & Events",
+    focus: "Event partners & community",
   },
 ];
 
 export default function FounderSection() {
+  const content = useSiteSection("about.founder", SECTION_DEFAULTS["about.founder"]);
   const [showTeam, setShowTeam] = useState(false);
+  if (!content.visible) return null;
 
   return (
     <section id="team" className="relative py-20 sm:py-28">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <SectionHeading
-          eyebrow="Behind the lens"
-          title="Built by a builder, for builders."
-          description="Making Africa's early-stage work visible before the press releases."
+          eyebrow={content.eyebrow}
+          title={`${content.headlineLead} ${content.headlineHighlight}`}
+          description={content.founderBio}
         />
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
@@ -48,22 +53,34 @@ export default function FounderSection() {
             <div className="relative mx-auto max-w-md">
               <div className="absolute -left-3 -top-3 h-full w-full rounded-[28px] border-2 border-tsl-blue/40" />
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-tsl-surface-border bg-tsl-surface-elevated shadow-xl">
-                <Image
-                  src="/two-men-producing-radio-show-at-home.jpg"
-                  alt="Dennis Opoku Asiedu — Founder of The Startup Lens"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover"
-                />
+                {content.founderImageUrl ? (
+                  <Image
+                    src={content.founderImageUrl}
+                    alt={`${content.founderName} — Founder of The Startup Lens`}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-[#12202F] px-8 text-center">
+                    <div>
+                      <p className="font-display text-7xl font-semibold text-white" aria-hidden="true">
+                        {content.founderName.split(" ").map((part) => part[0]).slice(0, 2).join("")}
+                      </p>
+                      <p className="mt-3 text-sm text-white/65">Founder photo coming with the founding cohort launch.</p>
+                    </div>
+                  </div>
+                )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 text-white">
                   <span className="inline-flex min-h-8 items-center rounded-full bg-[#BFE6FA] px-3 py-1 font-sans text-xs font-semibold text-[#12202F]">
                     Founder
                   </span>
                   <p className="lens-serif mt-2 text-3xl">
-                    Dennis Opoku Asiedu
+                    {content.founderName}
                   </p>
                   <p className="font-sans text-[11px] tracking-[0.01em] text-white/75">
-                    Software Engineer &amp; AI Researcher
+                    {content.founderRole}
                   </p>
                 </div>
               </div>
@@ -79,14 +96,10 @@ export default function FounderSection() {
 
               <div className="mt-4 space-y-4 font-inter text-base leading-relaxed text-tsl-white-soft">
                 <p>
-                  Working across software engineering, AI research, and Ghana&apos;s
-                  tech ecosystem, Dennis Opoku Asiedu saw talented founders
-                  solving real problems with almost zero visibility.
+                  Working across software, media and Ghana&apos;s tech ecosystem, Dennis saw talented founders solving real problems with almost zero visibility.
                 </p>
                 <p>
-                  He launched The Startup Lens to document builders while the
-                  work is still raw &mdash; pairing documentary storytelling with
-                  a living discovery platform.
+                  He launched The Startup Lens to document builders while the work is still raw — starting with Ghana&apos;s founding cohort.
                 </p>
               </div>
 
@@ -98,7 +111,7 @@ export default function FounderSection() {
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-5 py-2.5 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90"
                 >
                   <Users className="h-3.5 w-3.5" />
-                  <span>{showTeam ? "Hide TSL Team" : "Meet the TSL Team"}</span>
+                  <span>{showTeam ? "Hide team & open roles" : "Team & open roles"}</span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform duration-200 ${
                       showTeam ? "rotate-180" : ""

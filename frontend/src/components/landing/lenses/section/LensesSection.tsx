@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   DEFAULT_LENS_VIEW,
@@ -23,6 +24,7 @@ interface LensesSectionProps {
   builder?: Builder;
   journeys?: JourneyEntry[];
   drop?: FounderDrop;
+  content?: Record<string, unknown>;
 }
 
 export default function LensesSection({
@@ -30,27 +32,30 @@ export default function LensesSection({
   builder,
   journeys = [],
   drop,
+  content: remote,
 }: LensesSectionProps) {
+  const content = resolveContent(SECTION_DEFAULTS["home.lenses"], remote);
   const [activeView, setActiveView] = useState<LensViewId>(DEFAULT_LENS_VIEW);
 
   const activeConfig =
     LENS_VIEWS.find((view) => view.id === activeView) ?? LENS_VIEWS[0];
 
+  if (!content.visible) return null;
   return (
     <section className="relative py-24 sm:py-32">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-4">
             <SectionIntro
-              eyebrow="The Lens"
+              eyebrow={content.eyebrow}
               title={
                 <>
-                  One builder.
+                  {content.headlineLead}
                   <br />
-                  <span className="lens-serif lens-highlight text-sky-100">Three ways to see them.</span>
+                  <span className="lens-serif text-sky-100">{content.headlineHighlight}</span>
                 </>
               }
-              description="Stories, build logs, and raw founder audio in one place."
+              description={content.description}
             />
 
             <LensTabs activeView={activeView} onSelect={setActiveView} />

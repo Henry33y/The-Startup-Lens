@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ServicesShowcase from "@/components/services/ServicesShowcase";
+import { fetchPublicSiteContent } from "@/lib/api/public";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/discover" },
   title: "Services & Media Partnerships | The Startup Lens",
   description:
     "Documentary filmmaking, video production, event media, and strategic media partnerships for African founders, organisations, and brands.",
@@ -11,7 +14,7 @@ export const metadata: Metadata = {
     title: "Services & Media Partnerships | The Startup Lens",
     description:
       "The Startup Lens helps businesses, organisations, and innovators tell their stories through documentary filmmaking, content creation, and media coverage.",
-    url: "https://thestartuplens.com/discover",
+    url: "/discover",
     siteName: "The Startup Lens",
     images: [
       {
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Story Discovery",
+    title: "Story discovery",
     detail:
       "We align on your audience, core message, and the real people or milestones worth putting on camera.",
   },
@@ -44,13 +47,13 @@ const PROCESS_STEPS = [
     step: "02",
     title: "Field Production",
     detail:
-      "Our crew handles filming, founder interviews, event capture, and documentary-grade post-production.",
+      "We handle filming, founder interviews, event capture and editing — with a small founding team and trusted collaborators.",
   },
   {
     step: "03",
     title: "Release & Reach",
     detail:
-      "You receive flagship cuts plus social-ready assets distributed across your channels and TSL partner campaigns.",
+      "You receive the main cut plus social-ready clips for your channels. Featured placement on The Startup Lens is labelled.",
   },
 ];
 
@@ -60,11 +63,13 @@ const CLIENT_TYPES = [
   { who: "Event Organisers", focus: "Event media, speaker interviews, highlight films" },
   { who: "NGOs & Development Orgs", focus: "Impact storytelling & project documentation" },
   { who: "Accelerators & Incubators", focus: "Cohort features & programme documentation" },
-  { who: "Universities & Hubs", focus: "Research stories & innovation coverage" },
+  { who: "Universities & Hubs", focus: "Innovation stories & programme coverage" },
   { who: "Brands & Sponsors", focus: "Sponsored content & media partnerships" },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const siteContent = await fetchPublicSiteContent();
+  const content = resolveContent(SECTION_DEFAULTS["discover.page"], siteContent["discover.page"]);
   return (
     <main className="lens-theme-dark min-h-screen bg-tsl-black text-tsl-white">
       {/* Dark Masthead */}
@@ -73,16 +78,14 @@ export default function ServicesPage() {
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="lens-eyebrow">
-                TSL Studio &amp; Services
+                {content.eyebrow}
               </span>
               <h1 className="mt-5 font-inter text-[clamp(2.4rem,5.5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-tsl-white">
-                Stories that build{" "}
-                <span className="lens-serif lens-highlight">visibility and trust.</span>
+                {content.headlineLead}{" "}
+                <span className="lens-serif">{content.headlineHighlight}</span>
               </h1>
               <p className="mt-6 max-w-2xl font-inter text-base leading-relaxed text-tsl-white-soft/80 sm:text-lg">
-                The Startup Lens helps businesses, organisations, and innovators
-                turn ideas, people, and products into documentary-grade stories
-                that connect.
+                {content.description}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
@@ -104,7 +107,7 @@ export default function ServicesPage() {
             <div className="grid grid-cols-3 gap-4 border-t border-tsl-dark-grey/60 pt-6 lg:col-span-4 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               {[
                 { label: "Documentary Craft", value: "Cinema-first" },
-                { label: "Coverage", value: "Pan-African" },
+                { label: "Coverage", value: "Ghana first" },
                 { label: "Boundary", value: "Editorial-safe" },
               ].map((stat) => (
                 <div key={stat.label}>
@@ -202,6 +205,28 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
+          <p className="lens-eyebrow">Starting prices</p>
+          <h2 className="mt-3 font-inter text-3xl font-semibold tracking-[-0.04em] text-tsl-white sm:text-4xl">Honest starting points.</h2>
+          <p className="mt-3 max-w-2xl font-inter text-sm leading-relaxed text-tsl-white-soft/80">Final quotes depend on scope, location and deliverables. A 50% deposit confirms production dates. Editorial coverage is never for sale.</p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { name: "Event coverage", price: "from GH₵800", detail: "Essential event film + clips" },
+              { name: "Founder profile", price: "from GH₵600", detail: "Partner profile, labelled" },
+              { name: "Documentary profile", price: "from GH₵1,200", detail: "Interview-led founder film" },
+              { name: "Featured placement", price: "from GH₵300", detail: "30 days, clearly labelled" },
+            ].map((item) => (
+              <div key={item.name} className="rounded-2xl border border-tsl-dark-grey bg-tsl-surface p-6">
+                <h3 className="font-display text-base font-bold text-tsl-white">{item.name}</h3>
+                <p className="mt-2 font-display text-2xl font-bold text-tsl-blue">{item.price}</p>
+                <p className="mt-2 font-inter text-sm text-tsl-white-soft/75">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Light Who We Work With */}
       <section className="lens-section-light py-20 sm:py-24">
         <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -218,7 +243,7 @@ export default function ServicesPage() {
               href="/contact"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tsl-blue px-6 py-3 font-display text-xs font-bold tracking-[0.01em] text-tsl-black transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsl-blue focus-visible:ring-offset-2 focus-visible:ring-offset-tsl-black"
             >
-              <span>Book a discovery call</span>
+              <span>{content.ctaLabel || "Book a discovery call"}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>

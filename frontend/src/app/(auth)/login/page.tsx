@@ -78,7 +78,7 @@ export default function LoginPage() {
           setError(err.message);
         }
       } else {
-        setError("Unable to reach the backend server. Please ensure it is running on port 4000.");
+        setError("Unable to reach the server. Please check your connection and try again.");
       }
     } finally {
       setLoading(false);
@@ -86,7 +86,9 @@ export default function LoginPage() {
   };
 
   const handleForgotPassword = async () => {
-    setError("Password reset emails are not enabled yet on this backend.");
+    setError(
+      "Password reset by email is not available yet. If you signed up with Google, use Google sign-in. Otherwise contact thestartuplens2@gmail.com from your account email and we will help you recover access."
+    );
   };
 
   return (
@@ -97,7 +99,7 @@ export default function LoginPage() {
             Welcome <span className="lens-serif lens-highlight">back</span>
           </h2>
           <p className="text-xs sm:text-sm text-tsl-grey font-sans">
-            Sign in to access your builder radar, signals, and ecosystem index.
+            Sign in to your builder profile and dashboard.
           </p>
         </div>
 

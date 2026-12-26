@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { resolveContent, SECTION_DEFAULTS } from "@/lib/content/siteContent";
 import { ArrowUpRight } from "lucide-react";
 import SectionIntro from "@/components/landing/shared/SectionIntro";
 import Reveal from "@/components/shared/motion/Reveal";
@@ -9,9 +10,12 @@ const CARD_STAGGER_SECONDS = 0.09;
 
 interface JournalSectionProps {
   stories: Story[];
+  content?: Record<string, unknown>;
 }
 
-export default function JournalSection({ stories }: JournalSectionProps) {
+export default function JournalSection({ stories, content: remote }: JournalSectionProps) {
+  const content = resolveContent(SECTION_DEFAULTS["home.journal"], remote);
+  if (!content.visible) return null;
   const latestStories = stories.slice(0, 3);
 
   return (
@@ -19,15 +23,15 @@ export default function JournalSection({ stories }: JournalSectionProps) {
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionIntro
-            eyebrow="The journal"
+            eyebrow={content.eyebrow}
             title={
               <>
-                Worth your next
+                {content.headlineLead}
                 <br />
-                <span className="lens-serif lens-highlight">five minutes.</span>
+                <span className="lens-serif">{content.headlineHighlight}</span>
               </>
             }
-            description="Latest reported stories and field notes."
+            description={content.description}
           />
 
           <Link
@@ -50,7 +54,7 @@ export default function JournalSection({ stories }: JournalSectionProps) {
         ) : (
           <div className="mt-12 rounded-2xl border border-tsl-dark-grey/60 bg-tsl-surface p-10 text-center">
             <p className="font-inter text-sm text-tsl-grey">
-              No stories published yet.
+              Founding-cohort stories are being published now.
             </p>
           </div>
         )}

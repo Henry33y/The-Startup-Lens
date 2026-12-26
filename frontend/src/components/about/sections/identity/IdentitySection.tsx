@@ -1,3 +1,7 @@
+"use client";
+
+import { SECTION_DEFAULTS } from "@/lib/content/siteContent";
+import { useSiteSection } from "@/lib/content/useSiteSection";
 import SectionHeading from "@/components/shared/section-heading/SectionHeading";
 import Reveal from "@/components/shared/motion/Reveal";
 
@@ -5,19 +9,21 @@ const QUOTE =
   "We don't just cover the ecosystem. We help make it visible.";
 
 const MISSION =
-  "Give early-stage African builders visibility by documenting their journeys and connecting people around the work.";
+  "Give early-stage builders visibility by documenting their journeys and connecting people around the work — Ghana first.";
 
 const VISION =
-  "Become the go-to platform for discovering the founders, startups, and ideas shaping Africa's next generation.";
+  "Grow from Ghana's founding cohort into a trusted record of founders and startups across Africa.";
 
 export default function IdentitySection() {
+  const content = useSiteSection("about.identity", SECTION_DEFAULTS["about.identity"]);
+  if (!content.visible) return null;
   return (
     <section className="relative py-20 sm:py-28">
       <div className="mx-auto w-full max-w-container px-6 sm:px-10 lg:px-16 xl:px-20">
         <SectionHeading
-          eyebrow="What we are"
-          title="A platform for the work before the headlines."
-          description="The Startup Lens is a platform for discovering, documenting, and connecting with the people building Africa's next generation of startups."
+          eyebrow={content.eyebrow}
+          title={`${content.headlineLead} ${content.headlineHighlight}`}
+          description={content.body}
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">

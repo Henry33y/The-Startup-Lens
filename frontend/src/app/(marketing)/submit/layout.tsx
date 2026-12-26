@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/submit" },
   title: "Submit a Startup or Story | The Startup Lens",
   description:
     "Submit your early-stage African startup for radar tracking or pitch an authentic behind-the-scenes builder story.",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
     title: "Submit a Startup or Story | The Startup Lens",
     description:
       "Submit your early-stage African startup for radar tracking or pitch an authentic behind-the-scenes builder story.",
-    url: "https://thestartuplens.com/submit",
+    url: "/submit",
     siteName: "The Startup Lens",
     images: [
       {

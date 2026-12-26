@@ -21,13 +21,18 @@ export const loadEnv = (): AppEnv => {
   // local boot predictable. A NaN port would crash listen() with a vague error.
   const port = Number.isFinite(portValue) && portValue > 0 ? portValue : DEFAULT_PORT;
 
+  const nodeEnv = process.env.NODE_ENV ?? DEFAULT_NODE_ENV;
+  if (nodeEnv === "production" && !process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is required in production");
+  }
+
   return {
     port,
     corsOrigins: (process.env.CORS_ORIGIN ?? DEFAULT_CORS_ORIGIN)
       .split(",")
       .map((origin) => origin.trim())
       .filter(Boolean),
-    nodeEnv: process.env.NODE_ENV ?? DEFAULT_NODE_ENV,
+    nodeEnv,
     databaseUrl: process.env.DATABASE_URL ?? DEFAULT_DATABASE_URL,
   };
 };

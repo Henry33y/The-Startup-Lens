@@ -15,10 +15,10 @@ export interface HeroContent {
 
 export const HERO_DEFAULTS: HeroContent = {
   visible: true,
-  badge: "Documenting Africa's unseen builders",
+  badge: "Ghana-first · founding cohort onboarding",
   headlineLead: "See what's being built before the",
   headlineHighlight: "headlines.",
-  subcopy: "Documenting Africa's founders and early-stage startups while the work is still happening.",
+  subcopy: "Documenting Ghana's founders and early-stage startups first — while the work is still happening, before the headlines.",
   primaryCtaLabel: "Explore Stories",
   primaryCtaHref: "/stories",
   secondaryCtaLabel: "Join the Lens",
@@ -40,8 +40,8 @@ export const FOOTER_DEFAULTS: FooterContent = {
   headlineLead: "Don't miss the",
   headlineHighlight: "signal.",
   subcopy: "Stories, builders and startups worth watching.",
-  blurb: "The Bloomberg + YouTube + LinkedIn for early-stage African builders. We discover, document, and amplify founders shaping Africa's tech future before everyone else catches on.",
-  badge: "African ecosystem, in real time",
+  blurb: "A documentary media platform founded in Accra, documenting Ghana's builders first and growing across Africa with the founding cohort.",
+  badge: "Accra-based · founding cohort",
 };
 
 export interface ContactContent {
@@ -54,12 +54,12 @@ export interface ContactContent {
 }
 
 export const CONTACT_DEFAULTS: ContactContent = {
-  eyebrow: "Communications · Contact desk",
+  eyebrow: "Contact",
   headlineLead: "Contact the",
   headlineHighlight: "team.",
-  description: "Reach our research bureau, editorial reporters, or platform team directly.",
-  editorialEmail: "editorial@thestartuplens.com",
-  partnershipsEmail: "partners@thestartuplens.com",
+  description: "Story tips, partnership enquiries, event coverage, or a correction — write to us and we will reply.",
+  editorialEmail: "thestartuplens2@gmail.com",
+  partnershipsEmail: "thestartuplens2@gmail.com",
 };
 
 export function resolveContent<T extends object>(defaults: T, remote?: Record<string, unknown> | null): T {
@@ -74,7 +74,7 @@ export function resolveContent<T extends object>(defaults: T, remote?: Record<st
 
 export const SITE_CONTENT_SECTIONS: { key: string; label: string; fields: string[] }[] = [
   { key: "home.hero", label: "Home · Hero", fields: ["badge", "headlineLead", "headlineHighlight", "subcopy", "primaryCtaLabel", "primaryCtaHref", "secondaryCtaLabel", "secondaryCtaHref", "proofSuffix"] },
-  { key: "home.proof", label: "Home · Proof / hubs", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
+  { key: "home.proof", label: "Home · Proof", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "home.manifesto", label: "Home · Manifesto", fields: ["eyebrow", "headlineLead", "headlineHighlight", "body"] },
   { key: "home.lenses", label: "Home · Lenses", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "home.journal", label: "Home · Journal", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
@@ -88,17 +88,80 @@ export const SITE_CONTENT_SECTIONS: { key: string; label: string; fields: string
   { key: "startups.cta", label: "Startups · CTA", fields: ["headlineLead", "headlineHighlight", "description", "ctaLabel", "ctaHref"] },
   { key: "events.page", label: "Events · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "founderDrops.page", label: "Founder Drops · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
-  { key: "discover.page", label: "Services / Discover · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description", "ctaLabel", "ctaHref"] },
+  { key: "discover.page", label: "Services · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description", "ctaLabel", "ctaHref"] },
   { key: "discover.services", label: "Services · Offerings", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "community.page", label: "Community · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description", "whatsappCommunityUrl", "whatsappChannelUrl"] },
   { key: "submit.page", label: "Submit · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "about.masthead", label: "About / Team · Masthead", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "about.problem", label: "About · Problem", fields: ["eyebrow", "headlineLead", "headlineHighlight", "body"] },
   { key: "about.identity", label: "About · Identity", fields: ["eyebrow", "headlineLead", "headlineHighlight", "body"] },
-  { key: "about.founder", label: "About · Founder & team", fields: ["eyebrow", "headlineLead", "headlineHighlight", "founderName", "founderRole", "founderBio"] },
+  { key: "about.founder", label: "About · Founder & team", fields: ["eyebrow", "headlineLead", "headlineHighlight", "founderName", "founderRole", "founderBio", "founderImageUrl"] },
   { key: "about.pillars", label: "About · Pillars", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description"] },
   { key: "about.cta", label: "About · CTA", fields: ["headlineLead", "headlineHighlight", "description", "ctaLabel", "ctaHref"] },
   { key: "contact.page", label: "Contact · Page", fields: ["eyebrow", "headlineLead", "headlineHighlight", "description", "editorialEmail", "partnershipsEmail"] },
   { key: "global.footer", label: "Footer", fields: ["headlineLead", "headlineHighlight", "subcopy", "blurb", "badge"] },
   { key: "global.nav", label: "Navigation", fields: ["ctaLabel", "ctaHref"] },
 ];
+
+export interface SectionContent {
+  visible: boolean;
+  eyebrow: string;
+  headlineLead: string;
+  headlineHighlight: string;
+  description: string;
+  body: string;
+  ctaLabel: string;
+  ctaHref: string;
+  founderName: string;
+  founderRole: string;
+  founderBio: string;
+  founderImageUrl: string;
+  whatsappCommunityUrl: string;
+  whatsappChannelUrl: string;
+}
+
+const section = (partial: Partial<SectionContent>): SectionContent => ({
+  visible: true,
+  eyebrow: "",
+  headlineLead: "",
+  headlineHighlight: "",
+  description: "",
+  body: "",
+  ctaLabel: "",
+  ctaHref: "",
+  founderName: "",
+  founderRole: "",
+  founderBio: "",
+  founderImageUrl: "",
+  whatsappCommunityUrl: "",
+  whatsappChannelUrl: "",
+  ...partial,
+});
+
+export const SECTION_DEFAULTS: Record<string, SectionContent> = {
+  "home.proof": section({ eyebrow: "On the record", headlineLead: "Real builders,", headlineHighlight: "real places.", description: "Every profile, startup and story here is sourced or submitted by the people building it. We start in Ghana and grow city by city." }),
+  "home.manifesto": section({ eyebrow: "Why we exist", headlineLead: "The work is happening", headlineHighlight: "before the headlines.", body: "The Startup Lens documents founders while they are still building — the experiments, setbacks and small wins that rarely make the news." }),
+  "home.lenses": section({ eyebrow: "The Lens", headlineLead: "One builder.", headlineHighlight: "Three ways to see them.", description: "Stories, build logs, and founder video in one place." }),
+  "home.journal": section({ eyebrow: "The journal", headlineLead: "Worth your next", headlineHighlight: "five minutes.", description: "Latest reported stories and field notes." }),
+  "home.faq": section({ eyebrow: "Support", headlineLead: "Frequently asked", headlineHighlight: "questions.", description: "The short version of how the Lens works, who it is for, and how to get your work seen." }),
+  "home.closing": section({ eyebrow: "The next story", headlineLead: "The next story is already", headlineHighlight: "being built.", description: "Follow founders shipping before the headlines, or put your own build on the record.", ctaLabel: "Explore stories", ctaHref: "/stories" }),
+  "stories.masthead": section({ eyebrow: "The Journal", headlineLead: "Stories", headlineHighlight: "from the build.", description: "The people, ideas, experiments and lessons behind Ghana's and Africa's emerging startups." }),
+  "stories.cta": section({ eyebrow: "Build in public", headlineLead: "Building something?", description: "Document the journey and share it with the people paying attention.", ctaLabel: "Join the Lens", ctaHref: "/signup" }),
+  "builders.masthead": section({ eyebrow: "Founding cohort", headlineLead: "Builders", headlineHighlight: "in the open.", description: "Founders and operators documenting their work in public. Our founding cohort is onboarding now — claim your profile." }),
+  "builders.cta": section({ eyebrow: "Build in public", headlineLead: "Are you building something?", description: "Create your builder profile, publish milestones, and let people follow the work from the earliest stages.", ctaLabel: "Claim your builder profile", ctaHref: "/signup" }),
+  "startups.masthead": section({ eyebrow: "The Index", headlineLead: "Ideas shaping", headlineHighlight: "everyday life.", description: "The problems people live with, the founders building around them, and the reality on the ground." }),
+  "startups.cta": section({ eyebrow: "Put it on the index", headlineLead: "Building something people need?", description: "Add your venture to the index and show the problem, the people, and the reality behind the build.", ctaLabel: "Submit your startup", ctaHref: "/submit" }),
+  "events.page": section({ eyebrow: "Events", headlineLead: "Events worth", headlineHighlight: "showing up for.", description: "Startup, tech and business gatherings we are tracking and covering — starting in Accra." }),
+  "founderDrops.page": section({ eyebrow: "Founder Drops", headlineLead: "Founders,", headlineHighlight: "in their own words.", description: "Short founder videos and interviews, linked to the original source." }),
+  "discover.page": section({ eyebrow: "Services", headlineLead: "Coverage that", headlineHighlight: "builders can use.", description: "Event coverage, founder profiles and partnership content — produced by The Startup Lens, clearly labelled.", ctaLabel: "Book a discovery call", ctaHref: "/contact" }),
+  "discover.services": section({ eyebrow: "What we offer", headlineLead: "Pick the coverage", headlineHighlight: "that fits.", description: "Editorial coverage is never for sale. Paid work is production and clearly labelled featured placement." }),
+  "community.page": section({ eyebrow: "Community", headlineLead: "Builders,", headlineHighlight: "in conversation.", description: "Our community lives on WhatsApp — daily engagement, event notes and builder introductions." }),
+  "submit.page": section({ eyebrow: "Submit", headlineLead: "Put your build", headlineHighlight: "on the record.", description: "Pitch a startup, a story, or an event for coverage. We read every submission." }),
+  "about.masthead": section({ eyebrow: "About the Lens", headlineLead: "Built to", headlineHighlight: "notice.", description: "The Startup Lens exists to notice the builders, ideas and journeys that are easy to miss, then keep them on the record while they happen." }),
+  "about.problem": section({ eyebrow: "The problem", headlineLead: "Great work goes", headlineHighlight: "unrecorded.", body: "Across Ghana and Africa, founders test ideas every day with little documentation. By the time headlines arrive, the early story is lost." }),
+  "about.identity": section({ eyebrow: "Who we are", headlineLead: "A documentary platform,", headlineHighlight: "founded in Accra.", body: "We are a small, founding-stage media platform. Ghana first, then city by city across Africa as our cohort and coverage grow." }),
+  "about.founder": section({ eyebrow: "Founder", headlineLead: "Meet the", headlineHighlight: "founder.", founderName: "Dennis Opoku Asiedu", founderRole: "Founder, The Startup Lens", founderBio: "Dennis founded The Startup Lens to document Africa's builders before the headlines — starting with Ghana's founding cohort." }),
+  "about.pillars": section({ eyebrow: "How we work", headlineLead: "Notice. Document.", headlineHighlight: "Connect.", description: "Three simple commitments behind everything we publish." }),
+  "about.cta": section({ eyebrow: "Join us", headlineLead: "Your journey deserves to be seen.", description: "Building something? Document it. Share it. Let people follow the work from the earliest stages.", ctaLabel: "Create your builder profile", ctaHref: "/signup" }),
+  "global.nav": section({ ctaLabel: "Join the Lens", ctaHref: "/signup" }),
+};

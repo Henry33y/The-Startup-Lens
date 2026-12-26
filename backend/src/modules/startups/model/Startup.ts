@@ -32,6 +32,8 @@ export type Startup = {
   cheersCount: number;
   featured: boolean;
   status: StartupStatus;
+  websiteUrl?: string;
+  sourceUrl?: string;
   createdAt: IsoDateTimeString;
   updatedAt: IsoDateTimeString;
 };

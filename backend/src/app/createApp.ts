@@ -9,6 +9,10 @@ import { notFoundHandler } from "../http/middleware/notFoundHandler.js";
 import { requestId } from "../http/middleware/requestId.js";
 import { rateLimit } from "../http/middleware/rateLimit.js";
 import { healthRoute } from "./health/healthRoute.js";
+import { AppError } from "../http/errors/AppError.js";
+
+const res403 = (next: (error: unknown) => void) =>
+  next(new AppError({ statusCode: 403, code: "ORIGIN_FORBIDDEN", message: "Origin not allowed" }));
 import { registerRoutes } from "./routes/registerRoutes.js";
 
 type AppDeps = {
@@ -24,6 +28,28 @@ export const createApp = (deps: AppDeps): Express => {
   app.set("trust proxy", 1);
   if (deps.env.nodeEnv === "production") app.set("trust proxy", 1);
   app.use(requestId);
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    next();
+  });
+  // CSRF defence for cookie-authenticated mutations: a browser Origin that
+  // is not allowlisted may not mutate, even though CORS would hide the reply.
+  app.use((req, _res, next) => {
+    const origin = req.headers.origin;
+    if (
+      ["POST", "PUT", "PATCH", "DELETE"].includes(req.method) &&
+      origin &&
+      !deps.env.corsOrigins.includes("*") &&
+      !deps.env.corsOrigins.includes(origin)
+    ) {
+      res403(next);
+      return;
+    }
+    next();
+  });
   app.use(
     cors({
       origin: (origin, callback) => {
@@ -48,7 +74,7 @@ export const createApp = (deps: AppDeps): Express => {
   app.use(["/api/auth/login", "/api/auth/signup", "/api/auth/google"], authLimiter);
   app.use(["/api/contact", "/api/submissions", "/api/newsletter"], formLimiter);
 
-  app.get("/api/health", healthRoute);
+  app.get("/api/health", healthRoute(deps.pool));
   registerRoutes(app, { pool: deps.pool, auth: deps.auth });
 
   // Not-found and error handlers must stay last so they catch every route above.
